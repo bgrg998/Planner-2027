@@ -391,12 +391,12 @@ function AgendaDia({s,up,d,setD}){
  <div class="flex flex-wrap gap-2">${['Tudo','Trabalho','Faculdade','Treino','Saúde e estética','Eventos'].map(c=>html`<button key=${c} class=${'chip '+(fil===c?'on':'')} onClick=${()=>setFil(c)}>${c}</button>`)}</div>
  <div class="flex flex-wrap gap-4 text-sm items-center">${[['Só horários ocupados',so,()=>setSo(!so)],['Folga (sem trabalho e faculdade)',!!s.folga[d],()=>up(x=>{x.folga[d]=!x.folga[d]})],['Respiros entre blocos',s.buf.on,()=>up(x=>{x.buf.on=!x.buf.on})]].map(([l,v,f])=>html`<label key=${l} class="flex gap-2 items-center"><input type="checkbox" checked=${v} onChange=${f}/>${l}</label>`)}<label class="flex gap-2 items-center">Duração<select class="in" value=${s.buf.min} onChange=${e=>up(x=>{x.buf.min=+e.target.value})}>${[15,20,30].map(v=>html`<option key=${v} value=${v}>${v} min</option>`)}</select></label></div>
  <${Card}>${!list.length&&so&&html`<p>Nada neste filtro hoje.</p>`}${Array.from({length:18},(_,i)=>i+6).map(h=>{const ini=list.filter(x=>hora(x)===h), cont=list.filter(x=>hora(x)<h&&x.b>h*60);if(so&&!ini.length)return null;return html`<div key=${h} class="flex gap-3 border-b border-[var(--bd)] py-2"><b class="w-10 text-sm">${h}h</b><div class="flex-1 min-w-0 space-y-2">${cont.map(x=>html`<p key=${x.id} class="text-xs border-l-4 border-[#FFB3C1] pl-2">${x.title} (continua até ${hm(x.b)})</p>`)}${ini.map(x=>html`<div key=${x.id} class=${'rounded-xl p-2 flex flex-wrap gap-2 items-center '+(x.cat==='Respiro'?'border border-dashed border-[var(--bd)] text-sm':'border-l-4 border-[#C9184A] bg-[#FFF5F7]')+(x.conf.length?' ring-2 ring-[#FF4D6D]':'')}><div class="flex-1 basis-40"><b>${x.title}</b><p class="text-xs">${x.time} às ${hm(x.b)}</p>${x.conf.length>0&&html`<p class="text-xs text-[#C9184A] font-bold">Conflito com ${x.conf.join(', ')}</p>`}</div><a class="chip text-xs" target="_blank" rel="noopener" href=${gcal(x)}>Adicionar ao Google Agenda</a></div>`)}</div></div>`})}<//>
- <${Card} t="Novo evento neste dia"><div class="flex flex-wrap gap-2 items-end">${[['title','Título','text'],['time','Início','time'],['dur','Minutos','number']].map(([k,l,t])=>html`<label key=${k} class="text-xs flex flex-col">${l}<${In} type=${t} v=${n[k]} set=${v=>setN({...n,[k]:v})}/></label>`)}<button class="btn" onClick=${()=>{if(!n.title.trim())return setMsg('Dê um título ao evento.');up(x=>{x.ev.push({...n,id:uid(),date:d,desc:''})});setN({...n,title:''});setMsg('Evento adicionado.')}}>Adicionar evento</button></div><p class="text-xs mt-2">Para editar ou excluir, use a visão Calendário.</p><//>
+ <${Card} t="Novo evento neste dia"><div class="flex flex-wrap gap-2 items-end">${[['title','Título','text'],['time','Início','time'],['dur','Minutos','number']].map(([k,l,t])=>html`<label key=${k} class="text-xs flex flex-col">${l}<${In} type=${t} v=${n[k]} set=${v=>setN({...n,[k]:v})}/></label>`)}<button class="btn" onClick=${()=>{if(!n.title.trim())return setMsg('Dê um título ao evento.');up(x=>{x.ev.push({...n,id:uid(),date:d,desc:''})});setN({...n,title:''});setMsg('Evento adicionado.')}}>Adicionar evento</button></div><p class="text-xs mt-2">Para editar ou excluir, use a visão Calendário do planner.</p><//>
  <${Card}><details><summary class="cursor-pointer">Ajustar horários da rotina</summary><div class="flex flex-wrap gap-2 mt-3">${[['ini','Entrada no trabalho','time'],['fim','Saída do trabalho','time'],['treino','Horário do treino','time'],['tdur','Treino (min)','number']].map(([k,l,t])=>html`<label key=${k} class="text-xs flex flex-col">${l}<${In} type=${t} v=${s.rot[k]} set=${v=>rot(k,v)}/></label>`)}</div><p class="text-sm mt-3">Dias de trabalho</p><div class="flex flex-wrap gap-2">${SEM.map((x,i)=>html`<button key=${x} aria-pressed=${s.rot.dias.includes(i)} class=${'chip '+(s.rot.dias.includes(i)?'on':'')} onClick=${()=>rot('dias',s.rot.dias.includes(i)?s.rot.dias.filter(y=>y!==i):[...s.rot.dias,i])}>${x}</button>`)}</div></details><//></div>`;
 }
 function AgendaTab(p){
- const [v,setV]=useState('Agenda do dia');
- return html`<div><div class="flex gap-2 mb-4">${['Agenda do dia','Calendário','Google Calendar'].map(x=>html`<button key=${x} class=${'chip '+(v===x?'on':'')} onClick=${()=>setV(x)}>${x}</button>`)}</div>${h(v==='Google Calendar'?GoogleCal:v==='Calendário'?Agenda:AgendaDia,p)}</div>`;
+ const [v,setV]=useState('Google Calendar');
+ return html`<div><div class="flex gap-2 mb-4">${['Google Calendar','Agenda do dia','Calendário do planner'].map(x=>html`<button key=${x} class=${'chip '+(v===x?'on':'')} onClick=${()=>setV(x)}>${x}</button>`)}</div>${h(v==='Google Calendar'?GoogleCal:v==='Calendário do planner'?Agenda:AgendaDia,p)}</div>`;
 }
 
 const TABS=[['Início','LayoutDashboard',DashL],['Calendário','Calendar',AgendaTab],['Hábitos','CheckSquare',HabitsL],['Ciclo','Heart',Cycle],['Alimentação','Apple',Refeicoes],['Treino','Dumbbell',Gym],['Metas','Target',Goals],['Estudos','GraduationCap',Estudos],['Saúde','Stethoscope',Health],['Financeiro','Wallet',Finance],['Exames','Activity',Exams],['Casa','Home',Casa],['Vision board','Image',Vision],['Viagem','Plane',Viagem],['Sono','Moon',Sono],['Notas','NotebookPen',Notas],['Bipolaridade','Brain',Monitor]];
@@ -676,10 +676,12 @@ const G_API='https://www.googleapis.com/calendar/v3', G_TZ='America/Sao_Paulo';
 const G_ESCOPOS=['https://www.googleapis.com/auth/calendar.events','https://www.googleapis.com/auth/calendar.readonly'];
 
 // ---------- 1. CONECTAR ----------
-// Guardado só neste aparelho: {token, vence, email}
+// Guardado só neste aparelho: planner2027_google = {token, vence, email} e planner2027_google_ocultas = agendas desligadas
 const gLer=()=>{try{return JSON.parse(localStorage.getItem('planner2027_google'))||{}}catch(e){return {}}};
 const gSalvar=o=>{try{localStorage.setItem('planner2027_google',JSON.stringify(o))}catch(e){}};
+const gOcultas=()=>{try{return JSON.parse(localStorage.getItem('planner2027_google_ocultas'))||[]}catch(e){return []}};
 const gToken=()=>{const g=gLer();return g.token&&g.vence>Date.now()+6e4?g.token:null};
+const gVencendo=()=>{const g=gLer();return !!g.token&&g.vence<Date.now()+6e5}; // faltam menos de 10 min
 const gErro=(msg,reconectar=false)=>Object.assign(new Error(msg),{reconectar});
 // Chamar SEMPRE dentro de um clique, senão o navegador bloqueia a janela do Google
 const gConectar=()=>new Promise((ok,no)=>{
@@ -695,30 +697,33 @@ const gConectar=()=>new Promise((ok,no)=>{
   error_callback:e=>no(gErro(e.type==='popup_closed'?'A janela do Google foi fechada antes de terminar.':e.type==='popup_failed_to_open'?'O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente de novo.':'Não consegui abrir o login do Google.'))
  }).requestAccessToken({prompt:''});
 });
-const gDesconectar=()=>{const {token}=gLer();localStorage.removeItem('planner2027_google');try{if(token)google.accounts.oauth2.revoke(token)}catch(e){}};
+const gDesconectar=()=>{const {token}=gLer();localStorage.removeItem('planner2027_google');localStorage.removeItem('planner2027_google_ocultas');try{if(token)google.accounts.oauth2.revoke(token)}catch(e){}};
 
 // ---------- 2. LER ----------
-async function gPedir(caminho,params={}){
+async function gPedir(caminho,params={},metodo='GET',corpo){
  const token=gToken();if(!token)throw gErro('A conexão com o Google venceu.',true);
- let r;try{r=await fetch(G_API+caminho+'?'+new URLSearchParams(params),{headers:{Authorization:'Bearer '+token}})}catch(e){throw gErro('Sem conexão com o Google. Verifique a internet.')}
+ let r;try{r=await fetch(G_API+caminho+'?'+new URLSearchParams(params),{method:metodo,headers:{Authorization:'Bearer '+token,...(corpo?{'Content-Type':'application/json'}:{})},...(corpo?{body:JSON.stringify(corpo)}:{})})}catch(e){throw gErro('Sem conexão com o Google. Verifique a internet.')}
  if(r.status===401){const g=gLer();if(g.token===token)gSalvar({email:g.email});throw gErro('A conexão com o Google venceu.',true)}
- if(!r.ok){const e=await r.json().catch(()=>({}));throw gErro('O Google respondeu com erro '+r.status+(e.error?.message?': '+e.error.message:'.'))}
- return r.json();
+ if(metodo==='DELETE'&&(r.status===404||r.status===410))return null; // já estava apagado
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw gErro((r.status===403&&metodo!=='GET'?'O Google não permitiu essa alteração':'O Google respondeu com erro '+r.status)+(e.error?.message?': '+e.error.message:'.'))}
+ return r.status===204?null:r.json();
 }
 async function gTudo(caminho,params){
  const itens=[];let pageToken;
  do{const r=await gPedir(caminho,pageToken?{...params,pageToken}:params);itens.push(...(r.items||[]));pageToken=r.nextPageToken}while(pageToken);
  return itens;
 }
-const gAgendas=async()=>(await gTudo('/users/me/calendarList',{maxResults:250})).map(a=>({id:a.id,nome:a.primary?'Minha agenda':a.summaryOverride||a.summary||'Sem nome',cor:a.backgroundColor||'#C9184A',principal:!!a.primary,edita:['owner','writer'].includes(a.accessRole)}));
+const gAgendas=async()=>(await gTudo('/users/me/calendarList',{maxResults:250})).map(a=>({id:a.id,nome:a.primary?'Minha agenda':a.summaryOverride||a.summary||'Sem nome',cor:a.backgroundColor||'#C9184A',principal:!!a.primary,edita:['owner','writer'].includes(a.accessRole)})).sort((a,b)=>b.principal-a.principal||b.edita-a.edita||a.nome.localeCompare(b.nome));
 // Data e hora sempre no horário de Brasília, seja qual for o fuso do evento
 const gFmt=new Intl.DateTimeFormat('en-CA',{timeZone:G_TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const gLocal=x=>{const p=Object.fromEntries(gFmt.formatToParts(new Date(x)).map(y=>[y.type,y.value]));return {dia:p.year+'-'+p.month+'-'+p.day,hora:p.hour+':'+p.minute}};
-function gEvento(e,a){
- const base={id:e.id,agenda:a,titulo:e.summary||'(Sem título)'};
- if(e.start.date)return {...base,diaTodo:true,dia:e.start.date,ate:add(e.end.date,-1),ini:'',fim:''}; // o Google manda o dia seguinte ao último
- const i=gLocal(e.start.dateTime),f=gLocal(e.end.dateTime);
- return {...base,diaTodo:false,dia:i.dia,ate:f.hora==='00:00'&&f.dia>i.dia?add(f.dia,-1):f.dia,ini:i.hora,fim:f.hora};
+const gLocal=x=>{const p=Object.fromEntries(gFmt.formatToParts(new Date(x)).map(y=>[y.type,y.value]));return {dia:p.year+'-'+p.month+'-'+p.day,min:p.hour*60+ +p.minute}};
+const gPuro=t=>t?(new DOMParser().parseFromString(t,'text/html').body.textContent||'').slice(0,400):'';
+// Formato usado na tela: dia inteiro = dia até "ate"; com hora = "ini" (minutos do dia) e "dur" (minutos)
+function gEvento(e,agenda){
+ const base={id:e.id,agenda,serie:e.recurringEventId||'',titulo:e.summary||'(Sem título)',desc:gPuro(e.description),local:e.location||'',link:String(e.htmlLink||'').startsWith('https://')?e.htmlLink:''};
+ if(e.start.date)return {...base,diaTodo:true,dia:e.start.date,ate:add(e.end.date,-1),ini:0,dur:0}; // o Google manda o dia seguinte ao último
+ const i=gLocal(e.start.dateTime);
+ return {...base,diaTodo:false,dia:i.dia,ini:i.min,dur:Math.max(0,Math.round((new Date(e.end.dateTime)-new Date(e.start.dateTime))/6e4))};
 }
 // Eventos de "de" (incluído) até "ate" (não incluído)
 async function gCarregar(de,ate){
@@ -727,33 +732,175 @@ async function gCarregar(de,ate){
  const falhas=r.filter(x=>x.status==='rejected').map(x=>x.reason), venceu=falhas.find(x=>x.reconectar);
  if(venceu)throw venceu;
  if(falhas.length&&falhas.length===agendas.length)throw falhas[0];
- return {agendas,falhas:agendas.filter((_,i)=>r[i].status==='rejected').map(a=>a.nome),eventos:r.flatMap((x,i)=>x.status==='fulfilled'?x.value.filter(e=>e.status!=='cancelled'&&e.start&&e.end).map(e=>gEvento(e,agendas[i])):[])};
+ return {agendas,falhas:agendas.filter((_,i)=>r[i].status==='rejected'),eventos:r.flatMap((x,i)=>x.status==='fulfilled'?x.value.filter(e=>e.status!=='cancelled'&&e.start&&e.end).map(e=>gEvento(e,agendas[i].id)):[])};
 }
 
-// ---------- 3. TELA (etapa 1: conectar e listar a semana, só leitura) ----------
+// ---------- 3. GRAVAR ----------
+const gCaminho=(agenda,id)=>'/calendars/'+encodeURIComponent(agenda)+'/events'+(id?'/'+encodeURIComponent(id):'');
+const gInstante=(dia,m)=>({dateTime:add(dia,Math.floor(m/1440))+'T'+hm(m%1440)+':00',timeZone:G_TZ});
+// Ao editar (patch), os campos do outro formato vão como null, para trocar entre "dia todo" e "com hora"
+function gHorario(e,patch){
+ if(e.diaTodo){const n=patch?{dateTime:null,timeZone:null}:{};return {start:{date:e.dia,...n},end:{date:add(e.ate,1),...n}}}
+ const n=patch?{date:null}:{};return {start:{...gInstante(e.dia,e.ini),...n},end:{...gInstante(e.dia,e.ini+e.dur),...n}};
+}
+const G_REP=[['nao','Não repete'],['dia','Todo dia'],['semana','Toda semana'],['mes','Todo mês'],['uteis','Dias úteis (seg a sex)']];
+const gRegra=(rep,dia)=>['RRULE:'+{dia:'FREQ=DAILY',semana:'FREQ=WEEKLY;BYDAY='+['SU','MO','TU','WE','TH','FR','SA'][dt(dia).getDay()],mes:'FREQ=MONTHLY;BYMONTHDAY='+ +dia.slice(8),uteis:'FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'}[rep]];
+const gCriar=(agenda,corpo)=>gPedir(gCaminho(agenda),{},'POST',corpo);
+const gAlterar=(agenda,id,corpo)=>gPedir(gCaminho(agenda,id),{},'PATCH',corpo);
+const gExcluir=(agenda,id)=>gPedir(gCaminho(agenda,id),{},'DELETE');
+const gMudarAgenda=(de,id,para)=>gPedir(gCaminho(de,id)+'/move',{destination:para},'POST');
+
+// ---------- 4. CONTAS DA TELA ----------
+const G_ALT=48; // altura de 1 hora em pixels
+const gK=e=>e.agenda+'|'+e.id;
+const gDif=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const gDur=n=>{const a=Math.floor(n/60),m=n%60;return (a?a+'h':'')+(m?m+'m':'')||'0m'};
+const gLerDur=t=>{const m=String(t).toLowerCase().replace(/\s/g,'').match(/^(?:(\d{1,3})h)?(?:(\d{1,4})(?:m|min)?)?$/), n=m?(+m[1]||0)*60+(+m[2]||0):0;return n>0&&n<=20160?n:null};
+const gFaixa=e=>e.diaTodo||e.dur>=1440; // vai para a faixa "dia todo"
+const gUltimo=e=>e.diaTodo?e.ate:add(e.dia,Math.floor((e.ini+Math.max(e.dur,1)-1)/1440));
+const gNoDia=(e,k)=>e.dia<=k&&gUltimo(e)>=k;
+const gTexto=cor=>{const n=parseInt(cor.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150?'#3b1f27':'#fff'};
+// Eventos no mesmo horário dividem a largura da coluna
+function gColunas(eventos,k){
+ const l=eventos.map(e=>{const o=gDif(e.dia,k)*1440,fim=e.ini+e.dur-o;return {e,a:Math.max(0,e.ini-o),b:Math.min(1440,fim),ultimo:fim<=1440}}).sort((x,y)=>x.a-y.a||y.b-x.b);
+ let grupo=[],fimG=-1;const fecha=()=>{const n=Math.max(0,...grupo.map(x=>x.col+1));grupo.forEach(x=>x.n=n);grupo=[];fimG=-1};
+ l.forEach(x=>{const v=Math.max(x.b,x.a+25);if(grupo.length&&x.a>=fimG)fecha();const usadas=grupo.filter(y=>Math.max(y.b,y.a+25)>x.a).map(y=>y.col);x.col=0;while(usadas.includes(x.col))x.col++;grupo.push(x);fimG=Math.max(fimG,v)});
+ fecha();return l;
+}
+
+// ---------- 5. FORMULÁRIO ----------
+function GForm({f,setF,agendas,salvar,fechar,on,conectar,erro,busy}){
+ const [dur,setDur]=useState(gDur(f.dur)), serie=!!f.orig?.serie, fim=f.ini+f.dur;
+ useEffect(()=>{if(gLerDur(dur)!==f.dur)setDur(gDur(f.dur))},[f.dur]);
+ useEffect(()=>{const x=e=>e.key==='Escape'&&fechar();addEventListener('keydown',x);return()=>removeEventListener('keydown',x)},[]);
+ const campo=(l,c)=>html`<label class="flex flex-col text-xs">${l}${c}</label>`, set=o=>setF({...f,...o});
+ return html`<div class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3"><form role="dialog" aria-label=${f.orig?'Editar evento':'Novo evento'} class="card w-full max-w-md max-h-[90%] overflow-y-auto space-y-3" onSubmit=${e=>{e.preventDefault();salvar()}}>
+  <h3>${f.orig?(serie?'Editar este evento':'Editar evento'):'Novo evento'}</h3>
+  ${campo('Título',html`<input class="in" autoFocus value=${f.titulo} onChange=${e=>set({titulo:e.target.value})}/>`)}
+  <label class="flex gap-2 items-center text-sm"><input type="checkbox" checked=${f.diaTodo} onChange=${()=>set({diaTodo:!f.diaTodo,ate:f.ate<f.dia?f.dia:f.ate,dur:f.dur||60})}/>Dia todo</label>
+  <div class="grid grid-cols-2 gap-2">${campo('Dia',html`<${In} type="date" v=${f.dia} set=${v=>v&&set({dia:v,ate:add(v,Math.max(0,gDif(f.dia,f.ate)))})}/>`)}
+  ${f.diaTodo?campo('Até o dia',html`<${In} type="date" min=${f.dia} v=${f.ate} set=${v=>v&&set({ate:v})}/>`):html`${campo('Duração (45m, 1h, 1h30m)',html`<input class="in" value=${dur} onChange=${e=>{setDur(e.target.value);const n=gLerDur(e.target.value);if(n)set({dur:n})}} onBlur=${()=>setDur(gDur(f.dur))}/>`)}
+  ${campo('Início',html`<${In} type="time" v=${hm(f.ini)} set=${v=>v&&set({ini:min(v)})}/>`)}
+  ${campo('Fim'+(fim>=1440?' ('+br_(add(f.dia,Math.floor(fim/1440)))+')':''),html`<${In} type="time" v=${hm(fim%1440)} set=${v=>{if(!v)return;const n=min(v)-f.ini;set({dur:n>0?n:n+1440})}}/>`)}`}</div>
+  ${serie?html`<p class="text-xs">Este evento se repete. A mudança vale só para este dia.</p>`:html`<div class="grid grid-cols-2 gap-2">${campo('Agenda',html`<select class="in" value=${f.agenda} onChange=${e=>set({agenda:e.target.value})}>${agendas.filter(a=>a.edita).map(a=>html`<option key=${a.id} value=${a.id}>${a.nome}</option>`)}</select>`)}${campo('Repetição',html`<select class="in" value=${f.rep} onChange=${e=>set({rep:e.target.value})}>${G_REP.map(([v,l])=>html`<option key=${v} value=${v}>${l}</option>`)}</select>`)}</div>`}
+  ${erro&&html`<p role="alert" class="text-sm rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}
+  <div class="flex flex-wrap gap-2">${on?html`<button class="btn" type="submit" disabled=${busy}>${busy?'Salvando…':'Salvar'}</button>`:html`<button class="btn" type="button" onClick=${conectar}>Reconectar Google</button>`}<button class="chip" type="button" onClick=${fechar}>Cancelar</button></div></form></div>`;
+}
+
+// ---------- 6. TELA E SINCRONIZAÇÃO ----------
 function GoogleCal(){
- const hoje=gLocal(Date.now()).dia, domingo=k=>add(k,-dt(k).getDay());
- const [on,setOn]=useState(()=>!!gToken()), [email,setEmail]=useState(()=>gLer().email||''), [sem,setSem]=useState(()=>domingo(hoje)), [dados,setDados]=useState(null), [erro,setErro]=useState(''), [busy,setBusy]=useState(false), pedido=React.useRef(0);
- const carregar=async()=>{
-  const n=++pedido.current;setBusy(true);
-  try{const x=await gCarregar(sem,add(sem,7));if(n!==pedido.current)return;
-   setDados({...x,sem});setErro(x.falhas.length?'Não consegui ler: '+x.falhas.join(', ')+'.':'');
+ const domingo=k=>add(k,-dt(k).getDay()), dia1=k=>k.slice(0,8)+'01';
+ const [agora,setAgora]=useState(()=>gLocal(Date.now())), hoje=agora.dia;
+ const [on,setOn]=useState(()=>!!gToken()), [vencendo,setVencendo]=useState(gVencendo), [email,setEmail]=useState(()=>gLer().email||''), [erro,setErro]=useState(''), [busy,setBusy]=useState(false), [salvando,setSalvando]=useState(false);
+ const [visao,setVisao]=useState('Semana'), [ref,setRef]=useState(hoje), [agendas,setAgendas]=useState([]), [eventos,setEventos]=useState([]), [janela,setJanela]=useState(null), [ocultas,setOcultas]=useState(gOcultas);
+ const [balao,setBalao]=useState(null), [form,setForm]=useState(null), [arr,setArr]=useState(null);
+ const pedido=React.useRef(0), emVoo=React.useRef(false), gravando=React.useRef(0), arrasto=React.useRef(null), arrastou=React.useRef(false), rolagem=React.useRef(null), colunas=React.useRef(null), solta=React.useRef(null);
+ const ini=visao==='Semana'?domingo(ref):domingo(dia1(ref));
+ const nDias=visao==='Semana'?7:Math.ceil((gDif(ini,dia1(ref))+new Date(+ref.slice(0,4),+ref.slice(5,7),0).getDate())/7)*7;
+ const dias=Array.from({length:nDias},(_,i)=>add(ini,i)), coberto=!!janela&&janela.de<=ini&&janela.ate>=add(ini,nDias);
+
+ // Ler do Google. Se falhar, o que já estava na tela continua.
+ const carregar=async(quieto)=>{
+  const n=++pedido.current, de=add(ref,-50), ate=add(ref,80);emVoo.current=true;if(!quieto)setBusy(true);
+  try{const x=await gCarregar(de,ate);if(n!==pedido.current)return;
+   const ruins=x.falhas.map(a=>a.id);setAgendas(x.agendas);setEventos(l=>[...x.eventos,...l.filter(e=>ruins.includes(e.agenda))]);setJanela({de,ate});
+   setErro(x.falhas.length?'Não consegui ler: '+x.falhas.map(a=>a.nome).join(', ')+'.':'');
    const p=x.agendas.find(a=>a.principal);if(p){setEmail(p.id);gSalvar({...gLer(),email:p.id})}}
   catch(e){if(n!==pedido.current)return;setErro(e.message);if(e.reconectar)setOn(false)}
-  setBusy(false)};
- useEffect(()=>{if(on)carregar()},[on,sem]);
- useEffect(()=>()=>{pedido.current++},[]);
- useEffect(()=>{if(!on)return;const i=setInterval(()=>{if(!gToken()){setOn(false);setErro('A conexão com o Google venceu.')}},2e4);return()=>clearInterval(i)},[on]);
- const conectar=()=>{setErro('');gConectar().then(()=>setOn(true),e=>setErro(e.message))};
- const sair=()=>{pedido.current++;gDesconectar();setOn(false);setEmail('');setDados(null);setErro('');setBusy(false)};
- const dias=[0,1,2,3,4,5,6].map(i=>add(sem,i)), visivel=dados?.sem===sem;
- const doDia=k=>dados.eventos.filter(e=>e.dia<=k&&e.ate>=k).sort((a,b)=>(b.diaTodo-a.diaTodo)||(a.dia+a.ini).localeCompare(b.dia+b.ini));
- const hora=(e,k)=>e.diaTodo?'Dia todo':e.dia===e.ate?e.ini+' às '+e.fim:k===e.dia?'a partir das '+e.ini:k===e.ate?'até '+e.fim:'Dia todo';
+  emVoo.current=false;setBusy(false)};
+ // Gravar no Google. Uma leitura que estava no meio é descartada, para não trazer dados velhos.
+ const gravar=async fn=>{
+  let reler=emVoo.current,ok=true;pedido.current++;emVoo.current=false;setBusy(false);gravando.current++;setSalvando(true);setErro('');
+  try{if(await fn()==='reler')reler=true}catch(e){ok=false;setErro(e.message);if(e.reconectar)setOn(false)}
+  gravando.current--;if(!gravando.current)setSalvando(false);
+  if((reler||emVoo.current)&&gToken())carregar(true);
+  return ok};
+ const trocar=(e,novo)=>setEventos(l=>l.map(x=>gK(x)===gK(e)?novo:x));
+
+ useEffect(()=>{if(on&&!coberto)carregar()},[on,ini,nDias]);
+ useEffect(()=>{if(on&&coberto)carregar(true)},[on]);
+ // Sincroniza a cada 60 s e ao voltar para a aba, mas nunca atrapalha uma edição
+ const sinc=React.useRef(null);
+ sinc.current=()=>{if(on&&gToken()&&!document.hidden&&!balao&&!form&&!arrasto.current&&!emVoo.current&&!gravando.current)carregar(true)};
+ useEffect(()=>{const f=()=>sinc.current(),i=setInterval(f,6e4);document.addEventListener('visibilitychange',f);return()=>{clearInterval(i);document.removeEventListener('visibilitychange',f)}},[]);
+ useEffect(()=>{const i=setInterval(()=>{setAgora(gLocal(Date.now()));setVencendo(gVencendo());if(on&&!gToken()){setOn(false);setErro('A conexão com o Google venceu.')}},2e4);return()=>clearInterval(i)},[on]);
+ useEffect(()=>()=>{pedido.current++;solta.current?.()},[]);
+ useEffect(()=>{if(visao==='Semana'&&rolagem.current)rolagem.current.scrollTop=7*G_ALT},[visao,!!janela]);
+ useEffect(()=>{if(!balao)return;const x=e=>e.key==='Escape'&&setBalao(null);addEventListener('keydown',x);return()=>removeEventListener('keydown',x)},[balao]);
+
+ const conectar=()=>{setErro('');gConectar().then(()=>{setVencendo(false);setOn(true)},e=>setErro(e.message))};
+ const sair=()=>{pedido.current++;emVoo.current=false;gDesconectar();setOn(false);setEmail('');setAgendas([]);setEventos([]);setJanela(null);setOcultas([]);setErro('');setBusy(false);setBalao(null)};
+ const alterna=id=>{const l=ocultas.includes(id)?ocultas.filter(x=>x!==id):[...ocultas,id];setOcultas(l);localStorage.setItem('planner2027_google_ocultas',JSON.stringify(l))};
+ const anda=n=>{if(visao==='Semana')return setRef(add(ref,7*n));const x=dt(dia1(ref));x.setMonth(x.getMonth()+n);setRef(iso(x))};
+ const porId=Object.fromEntries(agendas.map(a=>[a.id,a])), minha=agendas.find(a=>a.principal&&a.edita)||agendas.find(a=>a.edita);
+ const novo=(dia,o={})=>{if(!minha)return setErro('Nenhuma agenda sua permite criar eventos.');setErro('');setForm({orig:null,titulo:'',dia,ate:dia,ini:540,dur:60,diaTodo:false,agenda:minha.id,rep:'nao',...o})};
+ const editar=e=>{setBalao(null);setErro('');setForm({orig:e,titulo:e.titulo,dia:e.dia,ate:e.diaTodo?e.ate:e.dia,ini:e.diaTodo?540:e.ini,dur:e.diaTodo?60:e.dur||15,diaTodo:e.diaTodo,agenda:e.agenda,rep:'nao'})};
+
+ const salvar=async()=>{
+  const f={...form,titulo:form.titulo.trim()}, o=f.orig;
+  if(!f.titulo)return setErro('Escreva um título para o evento.');
+  if(f.diaTodo&&f.ate<f.dia)return setErro('O último dia não pode ser antes do primeiro.');
+  if(f.rep==='uteis')while([0,6].includes(dt(f.dia).getDay())){f.dia=add(f.dia,1);f.ate=add(f.ate,1)}
+  const ok=await gravar(async()=>{
+   if(!o){
+    const r=await gCriar(f.agenda,{summary:f.titulo,...gHorario(f),...(f.rep!=='nao'?{recurrence:gRegra(f.rep,f.dia)}:{})});
+    if(f.rep!=='nao')return 'reler';
+    setEventos(l=>[...l,gEvento(r,f.agenda)]);return;
+   }
+   if(f.agenda!==o.agenda){await gMudarAgenda(o.agenda,o.id,f.agenda);trocar(o,{...o,agenda:f.agenda});setForm(x=>x&&({...x,orig:{...o,agenda:f.agenda}}))}
+   const mudou=f.diaTodo!==o.diaTodo||f.dia!==o.dia||(f.diaTodo?f.ate!==o.ate:f.ini!==o.ini||f.dur!==o.dur)||f.rep!=='nao';
+   const corpo={...(f.titulo!==o.titulo?{summary:f.titulo}:{}),...(mudou?gHorario(f,true):{}),...(f.rep!=='nao'?{recurrence:gRegra(f.rep,f.dia)}:{})};
+   if(Object.keys(corpo).length){const r=await gAlterar(f.agenda,o.id,corpo);if(f.rep!=='nao')return 'reler';trocar({...o,agenda:f.agenda},gEvento(r,f.agenda))}
+  });
+  if(ok){setForm(null);if(ocultas.includes(f.agenda))alterna(f.agenda);if(!dias.includes(f.dia))setRef(f.dia)}
+ };
+ const apagar=(e,todos)=>{setBalao(null);gravar(async()=>{await gExcluir(e.agenda,todos?e.serie:e.id);setEventos(l=>l.filter(x=>!(x.agenda===e.agenda&&(todos?x.serie===e.serie||x.id===e.serie:x.id===e.id))))})};
+ const mover=(e,n)=>gravar(async()=>{trocar(e,n);try{const r=await gAlterar(e.agenda,e.id,gHorario(n,true));trocar(n,gEvento(r,e.agenda))}catch(x){trocar(n,e);throw x}});
+
+ // Arrastar (mouse): começa depois de 4 px, em passos de 15 min
+ const pega=(ev,e,k,tipo)=>{
+  if(ev.button||ev.pointerType==='touch'||!on||!porId[e.agenda]?.edita)return;
+  ev.stopPropagation();solta.current?.();
+  const larg=colunas.current.getBoundingClientRect().width/7, col=gDif(ini,k), topo=rolagem.current.scrollTop, g={x:ev.clientX,y:ev.clientY,novo:null};
+  const passo=v=>Math.round(v/15)*15;
+  const move=m=>{
+   if(!arrasto.current){if(Math.hypot(m.clientX-g.x,m.clientY-g.y)<4)return;arrasto.current=g;setBalao(null)}
+   const dy=(m.clientY-g.y+rolagem.current.scrollTop-topo)/G_ALT*60, dx=Math.max(-col,Math.min(6-col,Math.round((m.clientX-g.x)/larg)));
+   if(tipo==='fim')g.novo={...e,dur:Math.max(15,passo(e.ini+e.dur+dy)-e.ini)};
+   else if(gFaixa(e))g.novo={...e,dia:add(e.dia,dx),...(e.diaTodo?{ate:add(e.ate,dx)}:{})};
+   else g.novo={...e,dia:add(e.dia,dx),ini:Math.abs(dy)<7.5?e.ini:Math.max(0,Math.min(1425,passo(e.ini+dy)))};
+   setArr(g.novo)};
+  const fim=grava=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',cancela);solta.current=null;
+   if(!arrasto.current)return;arrasto.current=null;setArr(null);arrastou.current=true;setTimeout(()=>arrastou.current=false,50);
+   const n=g.novo;if(grava&&n&&(n.dia!==e.dia||n.ini!==e.ini||n.dur!==e.dur))mover(e,n)};
+  const up=()=>fim(true), cancela=()=>fim(false);
+  addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',cancela);solta.current=cancela};
+ const abre=(ev,e)=>{ev.stopPropagation();if(arrastou.current)return;const r=ev.currentTarget.getBoundingClientRect(),x=ev.clientX||r.left,y=ev.clientY||r.top;setBalao({e,x:Math.max(8,Math.min(x,innerWidth-316)),y:Math.max(8,Math.min(y,innerHeight-320))})};
+ const toque=(e,k)=>({role:'button',tabIndex:0,onClick:ev=>abre(ev,e),onKeyDown:ev=>{if(ev.key==='Enter'){ev.preventDefault();abre(ev,e)}},title:e.titulo,...(k?{onPointerDown:ev=>pega(ev,e,k,'mover')}:{})});
+ const cores=e=>{const c=porId[e.agenda]?.cor||'#C9184A';return {background:c,color:gTexto(c)}};
+ const quando=e=>e.diaTodo?br_(e.dia)+(e.ate>e.dia?' a '+br_(e.ate):'')+', dia todo':br_(e.dia)+', '+hm(e.ini)+' às '+hm((e.ini+e.dur)%1440)+' ('+gDur(e.dur)+')';
+
+ const vis=eventos.filter(e=>porId[e.agenda]&&!ocultas.includes(e.agenda)).map(e=>arr&&gK(arr)===gK(e)?arr:e);
+ const ordena=l=>[...l].sort((a,b)=>gFaixa(b)-gFaixa(a)||(a.dia+hm(a.ini)).localeCompare(b.dia+hm(b.ini)));
+ const chip=(e,k)=>html`<div key=${gK(e)} ...${toque(e,k)} class="truncate rounded px-1 text-[11px] leading-5 cursor-pointer" style=${cores(e)}>${gFaixa(e)?'':hm(e.ini)+' '}${e.titulo}</div>`;
+
+ const semana=()=>html`<div ref=${rolagem} data-g="rolagem" class="overflow-auto border border-[var(--bd)] rounded-xl select-none" style=${{height:'min(70vh,680px)'}}><div class="min-w-[640px]">
+  <div class="sticky top-0 z-10 bg-white border-b border-[var(--bd)] grid" style=${{gridTemplateColumns:'48px repeat(7,minmax(0,1fr))'}}><small class="self-end text-[10px] p-1">dia todo</small>${dias.map(k=>html`<div key=${k} class="border-l border-[var(--bd)] min-w-0"><div class=${'text-center py-1 text-sm '+(k===hoje?'on rounded-b-xl':'')}>${SEM[dt(k).getDay()]} <b>${+k.slice(8)}</b></div><div data-faixa=${k} class="min-h-[26px] max-h-[88px] overflow-y-auto p-[2px] space-y-[2px] cursor-pointer" onClick=${()=>!arrastou.current&&on&&novo(k,{diaTodo:true})}>${vis.filter(e=>gFaixa(e)&&gNoDia(e,k)).map(e=>chip(e,k))}</div></div>`)}</div>
+  <div class="flex"><div class="w-[48px] flex-none">${Array.from({length:24},(_,i)=>html`<div key=${i} class="text-[11px] text-right pr-1" style=${{height:G_ALT}}>${i}h</div>`)}</div>
+  <div ref=${colunas} class="flex-1 grid relative" style=${{gridTemplateColumns:'repeat(7,minmax(0,1fr))',height:24*G_ALT,backgroundImage:'linear-gradient(var(--bd) 1px,transparent 1px)',backgroundSize:'100% '+G_ALT+'px'}}>${dias.map(k=>html`<div key=${k} data-dia=${k} class=${'relative border-l border-[var(--bd)] cursor-pointer min-w-0 '+(k===hoje?'bg-[#FFB3C1]/20':'')} onClick=${ev=>{if(arrastou.current||!on)return;const m=(ev.clientY-ev.currentTarget.getBoundingClientRect().top)/G_ALT*60;novo(k,{ini:Math.max(0,Math.min(1410,Math.floor(m/30)*30))})}}>
+   ${gColunas(vis.filter(e=>!gFaixa(e)&&gNoDia(e,k)),k).map(({e,a,b,col,n,ultimo})=>html`<div key=${gK(e)} ...${toque(e,k)} class=${'absolute overflow-hidden rounded-lg px-1 text-[11px] leading-tight border border-white '+(arr&&gK(arr)===gK(e)?'opacity-80 z-[5] shadow-lg':'')} style=${{...cores(e),top:a/60*G_ALT,height:Math.max(20,(b-a)/60*G_ALT),left:col/n*100+'%',width:100/n+'%',cursor:porId[e.agenda].edita?'grab':'pointer'}}><b>${e.titulo}</b> <span class="text-[10px]">(${gDur(e.dur)})</span>${b-a>=45&&html`<div class="text-[10px]">${hm(e.ini)}</div>`}${ultimo&&porId[e.agenda].edita&&html`<div data-puxa class="absolute bottom-0 inset-x-0 h-[6px]" style=${{cursor:'ns-resize'}} onPointerDown=${ev=>pega(ev,e,k,'fim')}></div>`}</div>`)}
+   ${k===hoje&&html`<div data-agora class="absolute inset-x-0 border-t-2 border-[#C9184A] pointer-events-none z-[6]" style=${{top:agora.min/60*G_ALT}}><i class="absolute -left-1 -top-[5px] w-2 h-2 rounded-full bg-[#C9184A]"></i></div>`}</div>`)}</div></div></div></div>`;
+ const mes=()=>html`<div class="grid grid-cols-7 gap-1">${SEM.map(x=>html`<b key=${x} class="text-center text-xs">${x}</b>`)}${dias.map(k=>{const l=ordena(vis.filter(e=>gNoDia(e,k)));return html`<div key=${k} data-mes=${k} role="button" tabIndex="0" aria-label=${'Abrir a semana de '+br_(k)} class=${'min-h-[84px] min-w-0 rounded-lg border border-[var(--bd)] p-1 space-y-[2px] cursor-pointer '+(k.slice(0,7)===ref.slice(0,7)?'':'opacity-50')} onClick=${()=>{setRef(k);setVisao('Semana')}} onKeyDown=${ev=>{if(ev.key==='Enter'&&ev.target===ev.currentTarget){setRef(k);setVisao('Semana')}}}><span class=${'text-xs inline-block px-1 rounded-full '+(k===hoje?'on':'')}>${+k.slice(8)}</span>${l.slice(0,3).map(e=>chip(e))}${l.length>3&&html`<p class="text-[10px]">+ ${l.length-3}</p>`}</div>`})}</div>`;
+ const b=balao?.e, ag=b&&porId[b.agenda];
  return html`<div class="space-y-4">
- <${Card} t="Google Calendar"><div class="flex flex-wrap gap-2 items-center">${on?html`<span class="text-sm">Conectado${email?': ':''}<b>${email}</b></span>`:html`<button class="btn" onClick=${conectar}>${email?'Reconectar Google':'Conectar Google Calendar'}</button>${email&&html`<span class="text-sm">${email}</span>`}`}${(on||email)&&html`<button class="chip" onClick=${sair}>Desconectar</button>`}</div>
- ${erro&&html`<p role="alert" class="text-sm mt-3 rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}${!on&&!email&&html`<p class="text-sm mt-3">Conecte para ver os seus eventos do Google aqui.</p>`}<//>
- ${(on||dados)&&html`<${Card}><div class="flex flex-wrap gap-2 items-center mb-3"><button class="chip" onClick=${()=>setSem(domingo(hoje))}>Hoje</button><button class="chip" aria-label="Semana anterior" onClick=${()=>setSem(add(sem,-7))}>‹</button><button class="chip" aria-label="Próxima semana" onClick=${()=>setSem(add(sem,7))}>›</button><h3>${br_(sem)} a ${br_(add(sem,6))}</h3><span role="status" class="text-sm">${busy?'Carregando…':''}</span></div>
- ${!visivel?!busy&&html`<p class="text-sm">Esta semana ainda não foi carregada.</p>`:dias.map(k=>{const l=doDia(k);return html`<div key=${k} class="flex gap-3 py-2 border-b border-[var(--bd)]"><b class=${'w-20 flex-none text-sm '+(k===hoje?'text-[#C9184A] underline':'')}>${SEM[dt(k).getDay()]} ${k.slice(8)}/${k.slice(5,7)}</b><div class="flex-1 min-w-0 space-y-1">${!l.length&&html`<p class="text-sm">Sem eventos.</p>`}${l.map(e=>html`<div key=${e.agenda.id+e.id} class="text-sm rounded-lg bg-[#FFF5F7] px-3 py-1 break-words" style=${{borderLeft:'4px solid '+e.agenda.cor}}><b>${e.titulo}</b><p class="text-xs">${hora(e,k)} · ${e.agenda.nome}</p></div>`)}</div></div>`})}<//>`}
+ <${Card}><div class="flex flex-wrap gap-2 items-center">${on?html`<span class="text-sm">Google conectado: <b>${email}</b></span>${vencendo&&html`<button class="btn" onClick=${conectar}>Renovar conexão</button>`}`:html`<button class="btn" onClick=${conectar}>${email?'Reconectar Google':'Conectar Google Calendar'}</button>${email&&html`<span class="text-sm">${email}</span>`}`}${(on||email)&&html`<button class="chip" onClick=${sair}>Desconectar</button>`}<span role="status" class="text-xs ml-auto">${salvando?'Salvando…':busy?'Carregando…':''}</span></div>
+ ${erro&&!form&&html`<p role="alert" class="text-sm mt-3 rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}${!on&&!email&&html`<p class="text-sm mt-3">Conecte para ver, criar e editar os seus eventos do Google aqui.</p>`}<//>
+ ${(on||janela)&&html`<${Card}><div class="flex flex-wrap gap-2 items-center mb-3"><button class="chip" onClick=${()=>setRef(hoje)}>Hoje</button><button class="chip" aria-label="Anterior" onClick=${()=>anda(-1)}>‹</button><button class="chip" aria-label="Próximo" onClick=${()=>anda(1)}>›</button><h3 class="flex-1">${visao==='Mês'?MES[+ref.slice(5,7)-1]+' '+ref.slice(0,4):br_(ini)+' a '+br_(add(ini,6))}</h3>${['Semana','Mês'].map(v=>html`<button key=${v} class=${'chip '+(visao===v?'on':'')} onClick=${()=>setVisao(v)}>${v}</button>`)}${on&&minha&&html`<button class="btn" onClick=${()=>novo(visao==='Semana'&&dias.includes(hoje)?hoje:visao==='Semana'?ini:ref)}>+ Evento</button>`}</div>
+ ${agendas.length>0&&html`<div class="flex flex-wrap gap-2 mb-3">${agendas.map(a=>{const v=!ocultas.includes(a.id);return html`<button key=${a.id} class="chip !text-xs" aria-pressed=${v} style=${{opacity:v?1:.45}} onClick=${()=>alterna(a.id)}><i class="w-3 h-3 rounded-full" style=${{background:v?a.cor:'transparent',border:'2px solid '+a.cor}}></i>${a.nome}</button>`})}</div>`}
+ ${visao==='Semana'?semana():mes()}<//>`}
+ ${b&&ag&&html`<div class="fixed inset-0 z-40" onClick=${()=>setBalao(null)}><div role="dialog" aria-label="Detalhes do evento" class="card absolute w-[300px] max-h-[312px] overflow-y-auto shadow-xl" style=${{left:balao.x,top:balao.y}} onClick=${ev=>ev.stopPropagation()}><h3 class="break-words">${b.titulo}</h3><p class="text-sm">${quando(b)}</p><p class="text-xs flex gap-2 items-center my-1"><i class="w-3 h-3 rounded-full flex-none" style=${{background:ag.cor}}></i>${ag.nome}${ag.edita?'':' · só leitura'}</p>${b.local&&html`<p class="text-xs break-words">${b.local}</p>`}${b.desc&&html`<p class="text-xs break-words whitespace-pre-wrap my-1">${b.desc}</p>`}
+ <div class="flex flex-wrap gap-2 mt-2">${ag.edita&&html`<button class="btn" onClick=${()=>editar(b)}>${b.serie?'Editar este':'Editar'}</button><${Confirma} texto=${b.serie?'Excluir este':'Excluir'} pergunta="Confirmar exclusão?" fn=${()=>apagar(b)}/>${b.serie&&html`<${Confirma} texto="Excluir todos" pergunta="Excluir a série toda?" fn=${()=>apagar(b,true)}/>`}`}${b.link&&html`<a class="chip" target="_blank" rel="noopener" href=${b.link}>Abrir no Google</a>`}<button class="chip" onClick=${()=>setBalao(null)}>Fechar</button></div></div></div>`}
+ ${form&&html`<${GForm} f=${form} setF=${setForm} agendas=${agendas} salvar=${salvar} fechar=${()=>{setForm(null);setErro('')}} on=${on} conectar=${conectar} erro=${erro} busy=${salvando}/>`}
  </div>`;
 }
 // ==================== GOOGLE CALENDAR: FIM ====================
