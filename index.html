@@ -60,6 +60,7 @@ addEventListener('error',function(e){var t=e.target;avisa(t&&t.src?'não carrego
 const SUPABASE_URL='https://hrntiwlqdijlgpocoxsq.supabase.co';
 const SUPABASE_KEY='sb_publishable_K19EGCBcxwLbIpOSAOWuBA_q-mzaUeu'; // somente a chave "publishable". NUNCA a "secret".
 </script>
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
@@ -395,7 +396,7 @@ function AgendaDia({s,up,d,setD}){
 }
 function AgendaTab(p){
  const [v,setV]=useState('Agenda do dia');
- return html`<div><div class="flex gap-2 mb-4">${['Agenda do dia','Calendário'].map(x=>html`<button key=${x} class=${'chip '+(v===x?'on':'')} onClick=${()=>setV(x)}>${x}</button>`)}</div>${h(v==='Calendário'?Agenda:AgendaDia,p)}</div>`;
+ return html`<div><div class="flex gap-2 mb-4">${['Agenda do dia','Calendário','Google Calendar'].map(x=>html`<button key=${x} class=${'chip '+(v===x?'on':'')} onClick=${()=>setV(x)}>${x}</button>`)}</div>${h(v==='Google Calendar'?GoogleCal:v==='Calendário'?Agenda:AgendaDia,p)}</div>`;
 }
 
 const TABS=[['Início','LayoutDashboard',DashL],['Calendário','Calendar',AgendaTab],['Hábitos','CheckSquare',HabitsL],['Ciclo','Heart',Cycle],['Alimentação','Apple',Refeicoes],['Treino','Dumbbell',Gym],['Metas','Target',Goals],['Estudos','GraduationCap',Estudos],['Saúde','Stethoscope',Health],['Financeiro','Wallet',Finance],['Exames','Activity',Exams],['Casa','Home',Casa],['Vision board','Image',Vision],['Viagem','Plane',Viagem],['Sono','Moon',Sono],['Notas','NotebookPen',Notas],['Bipolaridade','Brain',Monitor]];
@@ -668,6 +669,94 @@ function Monitor({s,up,d,setD}){
   <${Card} t="Ciclo e lítio"><p class="text-sm">Dia ${phase(s,d).n} do ciclo, fase estimada: ${phase(s,d).nome}.</p><p class="text-sm">Dias com fluxo registrado no período: ${dias.filter(k=>s.log[k]?.fluxo).length}.</p><p class="text-sm mt-2">Último lítio: ${li?li.li+' em '+br_(li.date):'nenhum valor nos exames'}.</p>${li?.liobs&&html`<p class="text-sm">${li.liobs}</p>`}<//></div>
  <${Card} t="Resumo para consulta"><button class="btn" onClick=${copiar}>Copiar resumo para o psiquiatra</button><p role="status" class="text-sm">${msg}</p>${texto&&html`<textarea class="in w-full mt-2" rows="10" readOnly value=${texto}></textarea>`}<//></div>`;
 }
+// ==================== GOOGLE CALENDAR: INÍCIO ====================
+// Só o Client ID (público) fica aqui. NUNCA colocar o Client Secret.
+const G_CLIENT_ID='633370131611-f9iqaqr3b14l6542nef3r23c23fee0gj.apps.googleusercontent.com';
+const G_API='https://www.googleapis.com/calendar/v3', G_TZ='America/Sao_Paulo';
+const G_ESCOPOS=['https://www.googleapis.com/auth/calendar.events','https://www.googleapis.com/auth/calendar.readonly'];
+
+// ---------- 1. CONECTAR ----------
+// Guardado só neste aparelho: {token, vence, email}
+const gLer=()=>{try{return JSON.parse(localStorage.getItem('planner2027_google'))||{}}catch(e){return {}}};
+const gSalvar=o=>{try{localStorage.setItem('planner2027_google',JSON.stringify(o))}catch(e){}};
+const gToken=()=>{const g=gLer();return g.token&&g.vence>Date.now()+6e4?g.token:null};
+const gErro=(msg,reconectar=false)=>Object.assign(new Error(msg),{reconectar});
+// Chamar SEMPRE dentro de um clique, senão o navegador bloqueia a janela do Google
+const gConectar=()=>new Promise((ok,no)=>{
+ const o=window.google?.accounts?.oauth2;
+ if(!o)return no(gErro('O login do Google ainda não carregou. Espere alguns segundos e tente de novo. Se continuar, desative o bloqueador de anúncios.'));
+ const {email}=gLer();
+ o.initTokenClient({client_id:G_CLIENT_ID,scope:G_ESCOPOS.join(' '),...(email?{login_hint:email}:{}),
+  callback:r=>{
+   if(r.error)return no(gErro(r.error==='access_denied'?'O acesso não foi autorizado no Google.':'O Google não conectou ('+r.error+').'));
+   if(!o.hasGrantedAllScopes(r,...G_ESCOPOS))return no(gErro('Faltou permissão. Conecte de novo e marque todas as caixas na tela do Google.'));
+   gSalvar({email,token:r.access_token,vence:Date.now()+r.expires_in*1000});ok();
+  },
+  error_callback:e=>no(gErro(e.type==='popup_closed'?'A janela do Google foi fechada antes de terminar.':e.type==='popup_failed_to_open'?'O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente de novo.':'Não consegui abrir o login do Google.'))
+ }).requestAccessToken({prompt:''});
+});
+const gDesconectar=()=>{const {token}=gLer();localStorage.removeItem('planner2027_google');try{if(token)google.accounts.oauth2.revoke(token)}catch(e){}};
+
+// ---------- 2. LER ----------
+async function gPedir(caminho,params={}){
+ const token=gToken();if(!token)throw gErro('A conexão com o Google venceu.',true);
+ let r;try{r=await fetch(G_API+caminho+'?'+new URLSearchParams(params),{headers:{Authorization:'Bearer '+token}})}catch(e){throw gErro('Sem conexão com o Google. Verifique a internet.')}
+ if(r.status===401){const g=gLer();if(g.token===token)gSalvar({email:g.email});throw gErro('A conexão com o Google venceu.',true)}
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw gErro('O Google respondeu com erro '+r.status+(e.error?.message?': '+e.error.message:'.'))}
+ return r.json();
+}
+async function gTudo(caminho,params){
+ const itens=[];let pageToken;
+ do{const r=await gPedir(caminho,pageToken?{...params,pageToken}:params);itens.push(...(r.items||[]));pageToken=r.nextPageToken}while(pageToken);
+ return itens;
+}
+const gAgendas=async()=>(await gTudo('/users/me/calendarList',{maxResults:250})).map(a=>({id:a.id,nome:a.primary?'Minha agenda':a.summaryOverride||a.summary||'Sem nome',cor:a.backgroundColor||'#C9184A',principal:!!a.primary,edita:['owner','writer'].includes(a.accessRole)}));
+// Data e hora sempre no horário de Brasília, seja qual for o fuso do evento
+const gFmt=new Intl.DateTimeFormat('en-CA',{timeZone:G_TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const gLocal=x=>{const p=Object.fromEntries(gFmt.formatToParts(new Date(x)).map(y=>[y.type,y.value]));return {dia:p.year+'-'+p.month+'-'+p.day,hora:p.hour+':'+p.minute}};
+function gEvento(e,a){
+ const base={id:e.id,agenda:a,titulo:e.summary||'(Sem título)'};
+ if(e.start.date)return {...base,diaTodo:true,dia:e.start.date,ate:add(e.end.date,-1),ini:'',fim:''}; // o Google manda o dia seguinte ao último
+ const i=gLocal(e.start.dateTime),f=gLocal(e.end.dateTime);
+ return {...base,diaTodo:false,dia:i.dia,ate:f.hora==='00:00'&&f.dia>i.dia?add(f.dia,-1):f.dia,ini:i.hora,fim:f.hora};
+}
+// Eventos de "de" (incluído) até "ate" (não incluído)
+async function gCarregar(de,ate){
+ const agendas=await gAgendas();
+ const r=await Promise.allSettled(agendas.map(a=>gTudo('/calendars/'+encodeURIComponent(a.id)+'/events',{singleEvents:true,orderBy:'startTime',maxResults:2500,timeMin:de+'T00:00:00-03:00',timeMax:ate+'T00:00:00-03:00'})));
+ const falhas=r.filter(x=>x.status==='rejected').map(x=>x.reason), venceu=falhas.find(x=>x.reconectar);
+ if(venceu)throw venceu;
+ if(falhas.length&&falhas.length===agendas.length)throw falhas[0];
+ return {agendas,falhas:agendas.filter((_,i)=>r[i].status==='rejected').map(a=>a.nome),eventos:r.flatMap((x,i)=>x.status==='fulfilled'?x.value.filter(e=>e.status!=='cancelled'&&e.start&&e.end).map(e=>gEvento(e,agendas[i])):[])};
+}
+
+// ---------- 3. TELA (etapa 1: conectar e listar a semana, só leitura) ----------
+function GoogleCal(){
+ const hoje=gLocal(Date.now()).dia, domingo=k=>add(k,-dt(k).getDay());
+ const [on,setOn]=useState(()=>!!gToken()), [email,setEmail]=useState(()=>gLer().email||''), [sem,setSem]=useState(()=>domingo(hoje)), [dados,setDados]=useState(null), [erro,setErro]=useState(''), [busy,setBusy]=useState(false), pedido=React.useRef(0);
+ const carregar=async()=>{
+  const n=++pedido.current;setBusy(true);
+  try{const x=await gCarregar(sem,add(sem,7));if(n!==pedido.current)return;
+   setDados({...x,sem});setErro(x.falhas.length?'Não consegui ler: '+x.falhas.join(', ')+'.':'');
+   const p=x.agendas.find(a=>a.principal);if(p){setEmail(p.id);gSalvar({...gLer(),email:p.id})}}
+  catch(e){if(n!==pedido.current)return;setErro(e.message);if(e.reconectar)setOn(false)}
+  setBusy(false)};
+ useEffect(()=>{if(on)carregar()},[on,sem]);
+ useEffect(()=>()=>{pedido.current++},[]);
+ useEffect(()=>{if(!on)return;const i=setInterval(()=>{if(!gToken()){setOn(false);setErro('A conexão com o Google venceu.')}},2e4);return()=>clearInterval(i)},[on]);
+ const conectar=()=>{setErro('');gConectar().then(()=>setOn(true),e=>setErro(e.message))};
+ const sair=()=>{pedido.current++;gDesconectar();setOn(false);setEmail('');setDados(null);setErro('');setBusy(false)};
+ const dias=[0,1,2,3,4,5,6].map(i=>add(sem,i)), visivel=dados?.sem===sem;
+ const doDia=k=>dados.eventos.filter(e=>e.dia<=k&&e.ate>=k).sort((a,b)=>(b.diaTodo-a.diaTodo)||(a.dia+a.ini).localeCompare(b.dia+b.ini));
+ const hora=(e,k)=>e.diaTodo?'Dia todo':e.dia===e.ate?e.ini+' às '+e.fim:k===e.dia?'a partir das '+e.ini:k===e.ate?'até '+e.fim:'Dia todo';
+ return html`<div class="space-y-4">
+ <${Card} t="Google Calendar"><div class="flex flex-wrap gap-2 items-center">${on?html`<span class="text-sm">Conectado${email?': ':''}<b>${email}</b></span>`:html`<button class="btn" onClick=${conectar}>${email?'Reconectar Google':'Conectar Google Calendar'}</button>${email&&html`<span class="text-sm">${email}</span>`}`}${(on||email)&&html`<button class="chip" onClick=${sair}>Desconectar</button>`}</div>
+ ${erro&&html`<p role="alert" class="text-sm mt-3 rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}${!on&&!email&&html`<p class="text-sm mt-3">Conecte para ver os seus eventos do Google aqui.</p>`}<//>
+ ${(on||dados)&&html`<${Card}><div class="flex flex-wrap gap-2 items-center mb-3"><button class="chip" onClick=${()=>setSem(domingo(hoje))}>Hoje</button><button class="chip" aria-label="Semana anterior" onClick=${()=>setSem(add(sem,-7))}>‹</button><button class="chip" aria-label="Próxima semana" onClick=${()=>setSem(add(sem,7))}>›</button><h3>${br_(sem)} a ${br_(add(sem,6))}</h3><span role="status" class="text-sm">${busy?'Carregando…':''}</span></div>
+ ${!visivel?!busy&&html`<p class="text-sm">Esta semana ainda não foi carregada.</p>`:dias.map(k=>{const l=doDia(k);return html`<div key=${k} class="flex gap-3 py-2 border-b border-[var(--bd)]"><b class=${'w-20 flex-none text-sm '+(k===hoje?'text-[#C9184A] underline':'')}>${SEM[dt(k).getDay()]} ${k.slice(8)}/${k.slice(5,7)}</b><div class="flex-1 min-w-0 space-y-1">${!l.length&&html`<p class="text-sm">Sem eventos.</p>`}${l.map(e=>html`<div key=${e.agenda.id+e.id} class="text-sm rounded-lg bg-[#FFF5F7] px-3 py-1 break-words" style=${{borderLeft:'4px solid '+e.agenda.cor}}><b>${e.titulo}</b><p class="text-xs">${hora(e,k)} · ${e.agenda.nome}</p></div>`)}</div></div>`})}<//>`}
+ </div>`;
+}
+// ==================== GOOGLE CALENDAR: FIM ====================
 const nuvem=SUPABASE_URL&&SUPABASE_KEY?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const lerMeta=()=>{try{return JSON.parse(localStorage.getItem('planner2027_sync'))||{}}catch(e){return {}}};
 function Sync({s,setS}){

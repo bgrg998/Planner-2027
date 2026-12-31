@@ -3,3 +3,6 @@ documentation.md
 .claude
 planner-*.json
 *backup*.json
+
+# Credenciais do Google
+client_secret*.json

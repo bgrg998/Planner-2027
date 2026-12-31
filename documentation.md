@@ -53,6 +53,7 @@ Depois crie o usuário em **Authentication > Users** e desative novos cadastros.
   - `planner2027_sync`: controle da sincronização
   - `planner2027_copia`: cópia anterior do aparelho
   - `planner2027_clima`: cache do clima
+  - `planner2027_google`: conexão com o Google Calendar (só neste aparelho)
   - `planner2027`: chave antiga, lida na primeira abertura
 - Dado novo entra no objeto `SEED` com um valor inicial. Não mudar o formato dos campos existentes.
 - A interface usa React 18 com `htm` (não é JSX). Listas editáveis usam o componente `Rows`.
@@ -76,4 +77,4 @@ Depois crie o usuário em **Authentication > Users** e desative novos cadastros.
 |---|---|
 | Assistente (conversa) | Só na versão do claude.ai. Na Vercel, as anotações funcionam. |
 | Clima | Funciona fora do claude.ai. |
-| Google Agenda | Há links "Adicionar ao Google Agenda" e exportação `.ICS`. A integração automática **ainda não foi implementada**. |
+| Google Calendar | Em **Calendário > Google Calendar**, só no endereço publicado (o login não funciona no teste local). Por enquanto só lê os eventos da semana. O código fica entre os comentários `GOOGLE CALENDAR: INÍCIO` e `FIM`. |

@@ -7,3 +7,6 @@ planner-*.json
 
 # Vercel
 .vercel
+
+# Credenciais do Google
+client_secret*.json
