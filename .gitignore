@@ -1,0 +1,6 @@
+# Backups do planner (dados de saude e financas)
+planner-*.json
+*backup*.json
+
+# Segredos
+.env*
