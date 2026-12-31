@@ -4,3 +4,6 @@ planner-*.json
 
 # Segredos
 .env*
+
+# Vercel
+.vercel
