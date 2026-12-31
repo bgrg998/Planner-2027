@@ -218,6 +218,21 @@ Tudo fica em `js/google/`. A tela principal é `GoogleCal`, em `tela.js`, aberta
 | Assistente: conversa | Não | Não | Sim |
 | Assistente: anotações | Sim | Sim | Sim |
 
+## Skills do Claude Code
+
+Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em outro, copie os arquivos para a mesma pasta de lá.
+
+| Skill | Para que serve |
+|---|---|
+| `/preview-mockups` | Ver uma ideia antes, em computador e celular |
+| `/qa-push` | Conferir tudo e publicar depois do ok |
+
+## Ainda falta testar
+
+- `/preview-mockups` e `/qa-push`, que ainda não foram usadas.
+- Google Calendar com a conta real: criar, arrastar e excluir um evento, e ver um evento criado no Google aparecer no planner.
+- Sincronização entre computador e celular.
+- O arquivo único dentro do claude.ai.
 ## Ideias para depois
 
 - Mostrar os eventos do Google na tela **Início**.
