@@ -176,6 +176,7 @@ export const SEED = {
   rot: {ini: '08:00', fim: '17:00', dias: [1, 2, 3, 4, 5], treino: '06:00', tdur: 60},
   buf: {on: false, min: 15},
   folga: {},
+  noGoogle: {},
   hidr: {meta: 1800, horas: '07:00, 08:30, 10:00, 11:00, 14:30, 16:00, 17:00, 19:00, 21:00'},
   blk: {},
   low: {},

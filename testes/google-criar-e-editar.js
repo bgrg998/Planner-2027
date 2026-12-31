@@ -27,7 +27,7 @@ window.fetch=async(u,i={})=>{u=String(u);if(!u.includes('googleapis.com/calendar
 document.querySelectorAll('.topnav button')[1].click();await W(200);
 ok('Google e a visao principal',!!B('Conectar Google Calendar'));
 B('Conectar Google Calendar').click();await W(500);
-const q=(s,r=document)=>r.querySelector(s),col=k=>q('[data-dia="'+k+'"]'),ev=(k,t)=>[...(col(k)?.querySelectorAll('[role=button]')||[])].find(x=>x.innerText.includes(t));
+const q=(s,r=document)=>r.querySelector(s),faixa=k=>q('[data-cabdia="'+k+'"] i')?.title||'',col=k=>q('[data-dia="'+k+'"]'),ev=(k,t)=>[...(col(k)?.querySelectorAll('[role=button]')||[])].find(x=>x.innerText.includes(t));
 const R=x=>x.getBoundingClientRect(),dlg=()=>q('main [role=dialog]'),campo=t=>[...dlg().querySelectorAll('label')].find(l=>l.innerText.startsWith(t))?.querySelector('input,select');
 const por=(el,v)=>{const pr=el.tagName==='SELECT'?HTMLSelectElement:HTMLInputElement;Object.getOwnPropertyDescriptor(pr.prototype,'value').set.call(el,v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));return W(40)};
 const sinc=async()=>{document.dispatchEvent(new Event('visibilitychange'));await W(200)},ult=m=>[...reqs].reverse().find(r=>r.m===m);
@@ -45,8 +45,8 @@ const c=col(add(S,6)),r=R(c);c.dispatchEvent(new MouseEvent('click',{bubbles:tru
  ev(add(S,6),'Novo').click();await W(50);B('Editar').click();await W(60);await por(campo('Título'),'Trocado');await por(campo('Agenda'),'casa');B('Salvar').click();await W(250);
  ok('troca de agenda e titulo',db.casa.some(e=>e.summary==='Trocado')&&!!ev(add(S,6),'Trocado')&&!ult('PATCH').body.start);
  ev(add(S,6),'Trocado').click();await W(50);B('Editar').click();await W(60);[...dlg().querySelectorAll('input[type=checkbox]')][0].click();await W(40);B('Salvar').click();await W(200);x=ult('PATCH');
- ok('vira dia todo (fim no dia seguinte)',x.body.start.date===add(S,6)&&x.body.end.date===add(S,7)&&x.body.start.dateTime===null&&q('[data-faixa="'+add(S,6)+'"]').innerText.includes('Trocado'));
- B('+ Evento').click();await W(60);await por(campo('Título'),'Util');await por(dlg().querySelector('input[type=date]'),add(S,6));await por(campo('Repetição'),'uteis');const g0=reqs.filter(r=>r.p.includes('calendarList')).length;B('Salvar').click();await W(300);x=ult('POST');
+ ok('vira dia todo (fim no dia seguinte)',x.body.start.date===add(S,6)&&x.body.end.date===add(S,7)&&x.body.start.dateTime===null&&faixa(add(S,6)).includes('Trocado'));
+ B('Evento').click();await W(60);await por(campo('Título'),'Util');await por(dlg().querySelector('input[type=date]'),add(S,6));await por(campo('Repetição'),'uteis');const g0=reqs.filter(r=>r.p.includes('calendarList')).length;B('Salvar').click();await W(300);x=ult('POST');
  ok('dias uteis comeca na segunda e rele',x.body.recurrence[0]==='RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR'&&x.body.start.dateTime.startsWith(add(S,8))&&reqs.filter(r=>r.p.includes('calendarList')).length>g0);
  ok('regras',gRegra('semana','2027-01-06')[0]==='RRULE:FREQ=WEEKLY;BYDAY=WE'&&gRegra('mes','2027-01-16')[0]==='RRULE:FREQ=MONTHLY;BYMONTHDAY=16'&&gRegra('dia','2027-01-16')[0]==='RRULE:FREQ=DAILY');
  ok('ler duracao',[['45m',45],['1h',60],['1h30m',90],['1h30',90],['90',90],['x',null],['',null]].every(([t,v])=>gLerDur(t)===v));
@@ -55,11 +55,11 @@ const c=col(add(S,6)),r=R(c);c.dispatchEvent(new MouseEvent('click',{bubbles:tru
  let e=ev(add(S,2),'Beta');const pu=q('[data-puxa]',e),n2=reqs.length;await arrasta(pu,0,-24);x=ult('PATCH');ok('puxa a borda',reqs.length>n2&&x.body.start.dateTime.endsWith('10:30:00')&&x.body.end.dateTime.endsWith('11:30:00')&&!dlg(),JSON.stringify(x.body));
  const n3=reqs.length;e=ev(add(S,1),'Alfa');const rr=R(e);pd(e,'pointerdown',rr.left+4,rr.top+4);pd(window,'pointermove',rr.left+6,rr.top+5);pd(window,'pointerup',rr.left+6,rr.top+5);e.click();await W(80);ok('clique tremido abre balao',!!dlg()&&reqs.length===n3);B('Fechar').click();await W(40);
  modo='grava403';await arrasta(ev(add(S,1),'Alfa'),0,96);ok('erro no arrasto volta e avisa',ev(add(S,1),'Alfa').innerText.includes('09:00')&&q('main [role=alert]')?.innerText.includes('não permitiu'));modo='ok';
- const el=q('[data-faixa="'+add(S,4)+'"] [role=button]'),n4=reqs.length;await arrasta(el,L,0);ok('so leitura nao arrasta',reqs.length===n4);if(dlg()){B('Fechar').click();await W(40)}
+ db['fer#h'].push({id:'fh',summary:'FerHora',start:D(add(S,4),'20:00'),end:D(add(S,4),'21:00')});await sinc();const el=ev(add(S,4),'FerHora'),n4=reqs.length;await arrasta(el,L,0);ok('so leitura nao arrasta',reqs.length===n4);if(dlg()){B('Fechar').click();await W(40)}
  ev(add(S,2),'Serie').click();await W(50);ok('balao da serie',!!B('Editar este')&&!!B('Excluir este')&&!!B('Excluir todos'));B('Excluir este').click();await W(40);B('Confirmar exclusão?').click();await W(200);ok('exclui so este',ult('DELETE').p.endsWith('/r_1')&&!ev(add(S,2),'Serie')&&!!ev(add(S,3),'Serie'));
  ev(add(S,3),'Serie').click();await W(50);B('Excluir todos').click();await W(40);B('Excluir a série toda?').click();await W(200);ok('exclui serie',ult('DELETE').p.endsWith('/r')&&!ev(add(S,3),'Serie'));
  modo='410';ev(add(S,1),'Alfa').click();await W(50);B('Excluir').click();await W(40);B('Confirmar exclusão?').click();await W(200);ok('410 conta como apagado',!ev(add(S,1),'Alfa')&&!q('main [role=alert]'));modo='ok';db['eu@x.com']=db['eu@x.com'].filter(e=>e.id!=='a');
  // leitura antiga no meio de uma gravação não pode apagar o evento novo
- atraso=300;document.dispatchEvent(new Event('visibilitychange'));await W(50);B('+ Evento').click();await W(60);await por(campo('Título'),'Corrida');await por(dlg().querySelector('input[type=date]'),add(S,1));B('Salvar').click();await W(1500);atraso=0;ok('sincronizacao nao apaga evento recem-criado',!!ev(add(S,1),'Corrida'));
+ atraso=300;document.dispatchEvent(new Event('visibilitychange'));await W(50);B('Evento').click();await W(60);await por(campo('Título'),'Corrida');await por(dlg().querySelector('input[type=date]'),add(S,1));B('Salvar').click();await W(1500);atraso=0;ok('sincronizacao nao apaga evento recem-criado',!!ev(add(S,1),'Corrida'));
  await sinc();ok('continua apos sincronizar',!!ev(add(S,1),'Corrida'));
 });

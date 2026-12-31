@@ -36,7 +36,7 @@ Só front-end: não há `npm`, build nem servidor próprio. O navegador lê os a
 | `js/menu.js` | Lista das abas e menu do celular |
 | `js/config.js` | Endereços e chaves públicas |
 | `js/abas/` | Um arquivo por aba |
-| `js/google/` | Google Calendar: conectar, ler, gravar, contas, formulário, tela |
+| `js/google/` | Calendário: tela, formulário, rotina, compromissos do planner e conexão com o Google |
 | `js/dados/` | Dados iniciais, contas, sincronização e backup |
 | `js/componentes/` | Peças visuais usadas em várias abas |
 | `js/assistente/` | Assistente |
@@ -135,19 +135,24 @@ Depois, crie o usuário em **Authentication > Users** e desative novos cadastros
 
 ## Google Calendar
 
-É a visão principal do menu **Calendário**.
+O menu **Calendário** tem uma tela só: a semana (ou o mês) e, ao lado, o dia escolhido. Em tela estreita, o dia fica embaixo.
 
-- **Criar:** clicar em um horário vazio ou em **+ Evento**.
+- **Criar:** clicar em um horário vazio (no computador), em **Evento** ou no **+** do painel do dia.
 - **Editar e excluir:** clicar no evento. Nos repetidos, **Editar este** e **Excluir este** mudam só aquele dia, e **Excluir todos** apaga a série.
-- **Mover e mudar a duração:** arrastar o evento ou puxar a borda de baixo (só com mouse).
+- **Mover e mudar a duração:** arrastar o evento ou puxar a borda de baixo (só com mouse). Evento de dia todo muda por **Editar**.
+- **Dia todo:** aparece como uma bolinha ao lado do dia e no alto do painel.
+- **Rotina:** trabalho, faculdade e treino aparecem como fundo rosa. Os horários, os respiros, a unha e a sobrancelha ficam em **Ajustar rotina**. **Marcar folga** fica no painel do dia.
+- **Compromissos do planner:** eventos antigos, consultas, unha e sobrancelha aparecem tracejados até você clicar em **Enviar para o Google**. Uma consulta remarcada na aba Saúde pode ser enviada de novo e atualiza o mesmo evento.
 - **Agendas:** ligar e desligar pela legenda. Agendas de outras pessoas e feriados são só leitura.
 - **Sincronização:** o que muda no planner vai na hora para o Google. O que muda no Google aparece em até 60 segundos com a aba aberta, ou ao voltar para ela.
 
 Limites:
 
 - A conexão dura cerca de 1 hora. Depois, é preciso clicar em **Reconectar Google**, porque o site não tem servidor para renovar sozinho.
-- Os eventos, consultas, trabalho e faculdade cadastrados no planner **não** vão para o Google. Ficam em **Agenda do dia** e **Calendário do planner**.
-- A tela **Início** ainda não mostra os eventos do Google.
+- Nada vai para o Google sozinho: é preciso clicar em **Enviar para o Google**. A rotina (trabalho, faculdade e treino) nunca vai.
+- Unha e sobrancelha entram no aviso de envio só nos próximos 30 dias.
+- Um evento apagado direto no Google continua no **Início**. Apagando pela tela do planner, ele sai dos dois.
+- A tela **Início** mostra só o que nasceu no planner, não os outros eventos do Google.
 
 ### Configuração no Google Cloud
 
@@ -168,7 +173,7 @@ Limites:
 
 ### No código
 
-Tudo fica em `js/google/`. A tela principal é `GoogleCal`, em `tela.js`, aberta por `js/abas/calendario.js`.
+Tudo fica em `js/google/`. A tela principal é `GoogleCal`, em `tela.js`, aberta por `js/abas/calendario.js`. O que vem do planner fica em `compromissos.js`. O campo `noGoogle`, nos dados, guarda o que já foi enviado, para não duplicar.
 
 ## Regras para não quebrar nada
 
@@ -229,11 +234,10 @@ Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em o
 
 ## Ainda falta testar
 
-- `/preview-mockups` e `/qa-push`, que ainda não foram usadas.
-- Google Calendar com a conta real: criar, arrastar e excluir um evento, e ver um evento criado no Google aparecer no planner.
+- Google Calendar com a conta real: criar, arrastar e excluir um evento, enviar um compromisso do planner, e ver um evento criado no Google aparecer no planner.
 - Sincronização entre computador e celular.
 - O arquivo único dentro do claude.ai.
 ## Ideias para depois
 
 - Mostrar os eventos do Google na tela **Início**.
-- Botão **Enviar para o Google** nos eventos e consultas do planner.
+- Trocar o botão **Adicionar ao Google Agenda**, das abas Saúde e Ciclo, por um envio direto.

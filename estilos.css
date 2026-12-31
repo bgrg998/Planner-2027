@@ -268,3 +268,138 @@ main > * {
     height: 44px;
   }
 }
+/* Calendário */
+.cal-seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+}
+.cal-cheia {
+  background: #fff0f3;
+  color: #c9184a;
+}
+.cal-trio,
+.cal-seg {
+  display: inline-flex;
+  align-items: center;
+  background: #fff0f3;
+  border-radius: 999px;
+  padding: 3px;
+}
+.cal-trio button:not(.cal-seta) {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.cal-trio button:hover {
+  background: #fff;
+  color: #c9184a;
+}
+.cal-seg button {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.cal-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: #c9184a;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #590d2222;
+}
+.cal-leve {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cal-leve:hover,
+.cal-dia:hover,
+.cal-cheia:hover {
+  background: #ffe3e9;
+}
+.cal-dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-width: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cal-sel {
+  background: #fff0f3;
+  box-shadow: inset 0 -2px #c9184a;
+}
+.cal-hoje {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #c9184a;
+  color: #fff;
+}
+.cal-rotina {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+  padding: 1px 4px;
+  background: #ffe9ee99;
+  border-left: 3px solid #ffb3c1;
+  color: #7a3b4b;
+  font-size: 10px;
+  line-height: 14px;
+  pointer-events: none;
+}
+.cal-respiro {
+  background: none;
+  border: 1px dashed #ffb3c1;
+}
+.cal-grade {
+  scrollbar-width: thin;
+  scrollbar-color: #f1b9c5 transparent;
+}
+.cal-grade [role="button"] b {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.cal-barra :disabled,
+[data-pend] :disabled,
+[data-painel] :disabled {
+  opacity: 0.5;
+}
+@media (max-width: 768px) {
+  .cal-seta {
+    width: 44px;
+    height: 44px;
+  }
+  .cal-seg,
+  .cal-seg button {
+    flex: 1;
+  }
+  .cal-dia {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .cal-legenda {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cal-legenda > * {
+    flex: none;
+  }
+}

@@ -1,14 +1,18 @@
-// Google Calendar: semana, mês, arrastar e sincronização automática.
+// Tela do Calendário: semana ou mês, painel do dia, arrastar e sincronização automática.
 import {MES, SEM, add, br_, dt, hm, iso} from '../base/datas.js';
 import {html, useEffect, useState} from '../base/react.js';
-import {Card, Confirma} from '../componentes/basicos.js';
+import {Card, Confirma, I, useMob} from '../componentes/basicos.js';
+import {CAMADAS, gApagaDoPlanner, gDoPlanner, gMarcaEnviado, gMudados, gPendentes} from './compromissos.js';
 import {gConectar, gDesconectar, gLer, gOcultas, gSalvar, gToken, gVencendo} from './conectar.js';
 import {G_ALT, gColunas, gDif, gDur, gFaixa, gK, gNoDia, gTexto} from './contas.js';
 import {GForm} from './formulario.js';
 import {gAlterar, gCriar, gExcluir, gHorario, gMudarAgenda, gRegra} from './gravar.js';
 import {gCarregar, gEvento, gLocal} from './ler.js';
+import {AjustarRotina} from './rotina.js';
 
-export function GoogleCal() {
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+export function GoogleCal({s, up, d}) {
   const domingo = k => add(k, -dt(k).getDay()),
     dia1 = k => k.slice(0, 8) + '01';
   const [agora, setAgora] = useState(() => gLocal(Date.now())),
@@ -27,7 +31,11 @@ export function GoogleCal() {
     [ocultas, setOcultas] = useState(gOcultas);
   const [balao, setBalao] = useState(null),
     [form, setForm] = useState(null),
-    [arr, setArr] = useState(null);
+    [arr, setArr] = useState(null),
+    [aviso, setAviso] = useState(''),
+    [ajustes, setAjustes] = useState(false),
+    [conta, setConta] = useState(false),
+    mob = useMob();
   const pedido = React.useRef(0),
     emVoo = React.useRef(false),
     gravando = React.useRef(0),
@@ -35,7 +43,9 @@ export function GoogleCal() {
     arrastou = React.useRef(false),
     rolagem = React.useRef(null),
     colunas = React.useRef(null),
-    solta = React.useRef(null);
+    solta = React.useRef(null),
+    painel = React.useRef(null),
+    diaTopo = React.useRef(d);
   const ini = visao === 'Semana' ? domingo(ref) : domingo(dia1(ref));
   const nDias =
     visao === 'Semana'
@@ -145,7 +155,7 @@ export function GoogleCal() {
     [],
   );
   useEffect(() => {
-    if (visao === 'Semana' && rolagem.current) rolagem.current.scrollTop = 7 * G_ALT;
+    if (visao === 'Semana' && rolagem.current) rolagem.current.scrollTop = 6.7 * G_ALT; // um pouco antes das 7h
   }, [visao, !!janela]);
   useEffect(() => {
     if (!balao) return;
@@ -153,6 +163,28 @@ export function GoogleCal() {
     addEventListener('keydown', x);
     return () => removeEventListener('keydown', x);
   }, [balao]);
+
+  useEffect(() => {
+    if (!aviso) return;
+    const i = setTimeout(() => setAviso(''), 5000);
+    return () => clearTimeout(i);
+  }, [aviso]);
+  // O campo "Dia", no alto da página, também leva o calendário para a data
+  useEffect(() => {
+    if (d !== diaTopo.current) setRef(d);
+    diaTopo.current = d;
+  }, [d]);
+  // Compromissos do planner que já estão no Google acompanham o que mudou lá
+  useEffect(() => {
+    const l = gMudados(s, eventos);
+    if (l.length)
+      up(x =>
+        l.forEach(({novo, agenda, g}) => {
+          x.ev = x.ev.map(e => (e.id === novo.id ? novo : e));
+          gMarcaEnviado(x, novo, agenda, g);
+        }),
+      );
+  }, [eventos]);
 
   const conectar = () => {
     setErro('');
@@ -177,6 +209,7 @@ export function GoogleCal() {
     setErro('');
     setBusy(false);
     setBalao(null);
+    setConta(false);
   };
   const alterna = id => {
     const l = ocultas.includes(id) ? ocultas.filter(x => x !== id) : [...ocultas, id];
@@ -275,6 +308,7 @@ export function GoogleCal() {
     setBalao(null);
     gravar(async () => {
       await gExcluir(e.agenda, todos ? e.serie : e.id);
+      up(x => gApagaDoPlanner(x, e.agenda, todos ? e.serie : e.id));
       setEventos(l =>
         l.filter(x => !(x.agenda === e.agenda && (todos ? x.serie === e.serie || x.id === e.serie : x.id === e.id))),
       );
@@ -311,7 +345,6 @@ export function GoogleCal() {
       const dy = ((m.clientY - g.y + rolagem.current.scrollTop - topo) / G_ALT) * 60,
         dx = Math.max(-col, Math.min(6 - col, Math.round((m.clientX - g.x) / larg)));
       if (tipo === 'fim') g.novo = {...e, dur: Math.max(15, passo(e.ini + e.dur + dy) - e.ini)};
-      else if (gFaixa(e)) g.novo = {...e, dia: add(e.dia, dx), ...(e.diaTodo ? {ate: add(e.ate, dx)} : {})};
       else
         g.novo = {
           ...e,
@@ -375,66 +408,176 @@ export function GoogleCal() {
     .map(e => (arr && gK(arr) === gK(e) ? arr : e));
   const ordena = l =>
     [...l].sort((a, b) => gFaixa(b) - gFaixa(a) || (a.dia + hm(a.ini)).localeCompare(b.dia + hm(b.ini)));
-  const chip = (e, k) =>
-    html`<div key=${gK(e)} ...${toque(e, k)} class="truncate rounded px-1 text-[11px] leading-5 cursor-pointer" style=${cores(e)}>${gFaixa(e) ? '' : hm(e.ini) + ' '}${e.titulo}</div>`;
+  // Camadas do planner junto com os eventos do Google
+  CAMADAS.forEach(a => (porId[a.id] = a));
+  const mostra = id => !ocultas.includes(id),
+    semAgenda = on && !minha,
+    prontos = {};
+  const noDia = k =>
+    (prontos[k] ||= [
+      ...vis.filter(e => gNoDia(e, k)),
+      ...gDoPlanner(s, k, !!janela).filter(e => mostra(e.agenda)),
+    ]);
+  const pend = gPendentes(s, hoje);
+  // Envia para a agenda principal. O que já tinha ido e foi remarcado é atualizado, não duplicado.
+  const enviar = async lista => {
+    setBalao(null);
+    if (!on) return conectar();
+    const ok = await gravar(async () => {
+      for (const e of lista) {
+        const corpo = {summary: e.titulo, description: e.desc},
+          ja = s.noGoogle[e.id];
+        let r,
+          agenda = ja?.a || minha.id;
+        if (ja)
+          try {
+            r = await gAlterar(agenda, ja.g, {...corpo, ...gHorario(e, true), status: 'confirmed'});
+          } catch (x) {
+            if (!/erro 4(04|10)|\b(Not Found|deleted)\b/i.test(x.message)) throw x;
+          }
+        if (!r) {
+          agenda = minha.id;
+          r = await gCriar(agenda, {...corpo, ...gHorario(e)});
+        }
+        const novoEv = gEvento(r, agenda);
+        setEventos(l => [...l.filter(x => gK(x) !== gK(novoEv)), novoEv]);
+        up(x => gMarcaEnviado(x, e, agenda, r.id));
+      }
+    });
+    if (ok)
+      setAviso(
+        lista.length > 1
+          ? lista.length + ' compromissos enviados para o Google.'
+          : '“' + lista[0].titulo + '” enviado para o Google.',
+      );
+  };
+  const criar = k => (on ? novo(k) : conectar());
+  // Em tela estreita o painel do dia fica embaixo: rola um pouco para ele aparecer
+  const abreDia = k => {
+    setRef(k);
+    const p = painel.current?.getBoundingClientRect();
+    if (p && innerWidth < 1024 && p.top > innerHeight - 200)
+      scrollBy({top: p.top - innerHeight * 0.55, behavior: 'smooth'});
+  };
 
-  const semana =
-    () => html`<div ref=${rolagem} data-g="rolagem" class="overflow-auto border border-[var(--bd)] rounded-xl select-none" style=${{height: 'min(70vh,680px)'}}><div class="min-w-[640px]">
-  <div class="sticky top-0 z-10 bg-white border-b border-[var(--bd)] grid" style=${{gridTemplateColumns: '48px repeat(7,minmax(0,1fr))'}}><small class="self-end text-[10px] p-1">dia todo</small>${dias.map(k => html`<div key=${k} class="border-l border-[var(--bd)] min-w-0"><div class=${'text-center py-1 text-sm ' + (k === hoje ? 'on rounded-b-xl' : '')}>${SEM[dt(k).getDay()]} <b>${+k.slice(8)}</b></div><div data-faixa=${k} class="min-h-[26px] max-h-[88px] overflow-y-auto p-[2px] space-y-[2px] cursor-pointer" onClick=${() => !arrastou.current && on && novo(k, {diaTodo: true})}>${vis.filter(e => gFaixa(e) && gNoDia(e, k)).map(e => chip(e, k))}</div></div>`)}</div>
-  <div class="flex"><div class="w-[48px] flex-none">${Array.from({length: 24}, (_, i) => html`<div key=${i} class="text-[11px] text-right pr-1" style=${{height: G_ALT}}>${i}h</div>`)}</div>
-  <div ref=${colunas} class="flex-1 grid relative" style=${{gridTemplateColumns: 'repeat(7,minmax(0,1fr))', height: 24 * G_ALT, backgroundImage: 'linear-gradient(var(--bd) 1px,transparent 1px)', backgroundSize: '100% ' + G_ALT + 'px'}}>${dias.map(
-    k => html`<div key=${k} data-dia=${k} class=${'relative border-l border-[var(--bd)] cursor-pointer min-w-0 ' + (k === hoje ? 'bg-[#FFB3C1]/20' : '')} onClick=${ev => {
-      if (arrastou.current || !on) return;
-      const m = ((ev.clientY - ev.currentTarget.getBoundingClientRect().top) / G_ALT) * 60;
-      novo(k, {ini: Math.max(0, Math.min(1410, Math.floor(m / 30) * 30))});
-    }}>
+  const num = k => +k.slice(8),
+    m3 = k => MES[+k.slice(5, 7) - 1].slice(0, 3).toLowerCase(),
+    fimS = add(ini, 6);
+  const titulo =
+    visao === 'Mês'
+      ? MES[+ref.slice(5, 7) - 1] + ' ' + ref.slice(0, 4)
+      : num(ini) +
+        (m3(ini) !== m3(fimS) ? ' ' + m3(ini) : '') +
+        ' a ' +
+        num(fimS) +
+        ' ' +
+        m3(fimS) +
+        ' ' +
+        fimS.slice(0, 4);
+  const seta = (n, rotulo) =>
+    html`<button class="cal-seta" aria-label=${rotulo} onClick=${() => anda(n)}><${I} n=${n < 0 ? 'ChevronLeft' : 'ChevronRight'} s=${20}/></button>`;
+  const estilo = e =>
+    e.agenda === 'pl-so' ? {background: '#fff', color: '#C9184A', border: '1.5px dashed #C9184A'} : cores(e);
+
+  const conexao = html`<div class="relative">${
+    on
+      ? html`<button class="cal-leve" aria-expanded=${conta} onClick=${() => setConta(!conta)}><i class="w-2 h-2 rounded-full bg-[#2E9E5B]"></i>Google<${I} n="ChevronDown" s=${14}/></button>`
+      : html`<button class="btn" onClick=${conectar}>${email ? 'Reconectar Google' : 'Conectar Google Calendar'}</button>`
+  }${conta && html`<div class="fixed inset-0 z-30" onClick=${() => setConta(false)}></div><div class="card fixed inset-x-3 bottom-24 md:absolute md:inset-auto md:left-0 md:top-full md:mt-1 z-40 md:w-[230px] text-sm shadow-xl"><p class="mb-2 break-words">Conectado como <b>${email}</b></p><button class="chip" onClick=${sair}>Desconectar</button></div>`}</div>
+ ${vencendo && on && html`<button class="btn" onClick=${conectar}>Renovar conexão</button>`}${!on && email && html`<button class="chip" onClick=${sair}>Desconectar</button>`}`;
+  const legenda = [...agendas, ...CAMADAS].map(a => {
+    const v = mostra(a.id),
+      so = a.id === 'pl-so';
+    return html`<button key=${a.id} class="cal-leve" aria-pressed=${v} style=${{opacity: v ? 1 : 0.45}} onClick=${() => alterna(a.id)}><i class=${'w-3 h-3 rounded-full ' + (so ? 'border-2 border-dashed' : '')} style=${so ? {borderColor: a.cor} : {background: v ? a.cor : 'transparent', border: '2px solid ' + a.cor}}></i>${a.nome}</button>`;
+  });
+
+  const semana = () => {
+    const lado = mob ? 26 : 44;
+    return html`<div ref=${rolagem} data-g="rolagem" class="cal-grade overflow-auto border border-[var(--bd)] rounded-xl select-none" style=${{height: mob ? '46vh' : 'min(68vh,680px)'}}>
+  <div data-cab class="sticky top-0 z-10 bg-white border-b border-[var(--bd)] grid" style=${{gridTemplateColumns: lado + 'px repeat(7,minmax(0,1fr))'}}><span></span>${dias.map(
+    k => {
+      const f = noDia(k).filter(gFaixa),
+        nome = SEM[dt(k).getDay()];
+      return html`<div key=${k} data-cabdia=${k} role="button" tabIndex="0" aria-pressed=${k === ref} aria-label=${'Ver ' + DIAS[dt(k).getDay()] + ', ' + num(k) + (f.length ? '. Dia todo: ' + f.map(e => e.titulo).join(', ') : '')} class=${'cal-dia ' + (k === ref ? 'cal-sel' : '')} onClick=${() => abreDia(k)} onKeyDown=${e => e.key === 'Enter' && abreDia(k)}><span>${mob ? nome[0] : nome}</span><b class=${k === hoje ? 'cal-hoje' : ''}>${num(k)}</b>${f.length > 0 && html`<i title=${'Dia todo: ' + f.map(e => e.titulo).join(', ')} class="w-2 h-2 rounded-full flex-none" style=${{background: porId[f[0].agenda].cor}}></i>`}</div>`;
+    },
+  )}</div>
+  <div class="grid" style=${{gridTemplateColumns: lado + 'px minmax(0,1fr)'}}><div>${Array.from({length: 24}, (_, i) => html`<div key=${i} class="text-[11px] text-right pr-1" style=${{height: G_ALT}}>${i}h</div>`)}</div>
+  <div ref=${colunas} class="grid relative" style=${{gridTemplateColumns: 'repeat(7,minmax(0,1fr))', height: 24 * G_ALT, backgroundImage: 'linear-gradient(var(--bd) 1px,transparent 1px)', backgroundSize: '100% ' + G_ALT + 'px'}}>${dias.map(
+    k => {
+      const l = noDia(k).filter(e => !gFaixa(e));
+      return html`<div key=${k} data-dia=${k} class="relative border-l border-[var(--bd)] cursor-pointer min-w-0" onClick=${ev => {
+        if (arrastou.current) return;
+        if (mob) return abreDia(k); // no celular a coluna é estreita: o toque escolhe o dia
+        if (!on) return;
+        const m = ((ev.clientY - ev.currentTarget.getBoundingClientRect().top) / G_ALT) * 60;
+        novo(k, {ini: Math.max(0, Math.min(1410, Math.floor(m / 30) * 30))});
+      }}>
+   ${l.filter(e => e.agenda === 'pl-rotina').map(e => html`<div key=${e.id} data-rotina class=${'cal-rotina ' + (e.cat === 'Respiro' ? 'cal-respiro' : '')} style=${{top: (e.ini / 60) * G_ALT, height: (e.dur / 60) * G_ALT}}>${mob || e.dur < 30 ? '' : e.titulo}</div>`)}
    ${gColunas(
-     vis.filter(e => !gFaixa(e) && gNoDia(e, k)),
+     l.filter(e => e.agenda !== 'pl-rotina'),
      k,
    ).map(
      ({e, a, b, col, n, ultimo}) =>
-       html`<div key=${gK(e)} ...${toque(e, k)} class=${'absolute overflow-hidden rounded-lg px-1 text-[11px] leading-tight border border-white ' + (arr && gK(arr) === gK(e) ? 'opacity-80 z-[5] shadow-lg' : '')} style=${{...cores(e), top: (a / 60) * G_ALT, height: Math.max(20, ((b - a) / 60) * G_ALT), left: (col / n) * 100 + '%', width: 100 / n + '%', cursor: porId[e.agenda].edita ? 'grab' : 'pointer'}}><b>${e.titulo}</b> <span class="text-[10px]">(${gDur(e.dur)})</span>${b - a >= 45 && html`<div class="text-[10px]">${hm(e.ini)}</div>`}${ultimo && porId[e.agenda].edita && html`<div data-puxa class="absolute bottom-0 inset-x-0 h-[6px]" style=${{cursor: 'ns-resize'}} onPointerDown=${ev => pega(ev, e, k, 'fim')}></div>`}</div>`,
+       html`<div key=${gK(e)} ...${toque(e, k)} class=${'absolute overflow-hidden rounded-lg px-1 text-[11px] leading-tight border border-white ' + (arr && gK(arr) === gK(e) ? 'opacity-80 z-[5] shadow-lg' : '')} style=${{...estilo(e), top: (a / 60) * G_ALT, height: Math.max(20, ((b - a) / 60) * G_ALT), left: (col / n) * 100 + '%', width: 100 / n + '%', cursor: porId[e.agenda].edita ? 'grab' : 'pointer'}}><b>${e.titulo}</b>${!mob && html` <span class="text-[10px]">(${gDur(e.dur)})</span>${b - a >= 45 && html`<div class="text-[10px]">${hm(e.ini)}</div>`}`}${ultimo && porId[e.agenda].edita && html`<div data-puxa class="absolute bottom-0 inset-x-0 h-[6px]" style=${{cursor: 'ns-resize'}} onPointerDown=${ev => pega(ev, e, k, 'fim')}></div>`}</div>`,
    )}
-   ${k === hoje && html`<div data-agora class="absolute inset-x-0 border-t-2 border-[#C9184A] pointer-events-none z-[6]" style=${{top: (agora.min / 60) * G_ALT}}><i class="absolute -left-1 -top-[5px] w-2 h-2 rounded-full bg-[#C9184A]"></i></div>`}</div>`,
-  )}</div></div></div></div>`;
+   ${k === hoje && html`<div data-agora class="absolute inset-x-0 border-t-2 border-[#C9184A] pointer-events-none z-[6]" style=${{top: (agora.min / 60) * G_ALT}}><i class="absolute -left-1 -top-[5px] w-2 h-2 rounded-full bg-[#C9184A]"></i></div>`}</div>`;
+    },
+  )}</div></div></div>`;
+  };
   const mes = () =>
     html`<div class="grid grid-cols-7 gap-1">${SEM.map(x => html`<b key=${x} class="text-center text-xs">${x}</b>`)}${dias.map(
       k => {
-        const l = ordena(vis.filter(e => gNoDia(e, k)));
-        return html`<div key=${k} data-mes=${k} role="button" tabIndex="0" aria-label=${'Abrir a semana de ' + br_(k)} class=${'min-h-[84px] min-w-0 rounded-lg border border-[var(--bd)] p-1 space-y-[2px] cursor-pointer ' + (k.slice(0, 7) === ref.slice(0, 7) ? '' : 'opacity-50')} onClick=${() => {
-          setRef(k);
-          setVisao('Semana');
-        }} onKeyDown=${ev => {
-          if (ev.key === 'Enter' && ev.target === ev.currentTarget) {
-            setRef(k);
-            setVisao('Semana');
-          }
-        }}><span class=${'text-xs inline-block px-1 rounded-full ' + (k === hoje ? 'on' : '')}>${+k.slice(8)}</span>${l.slice(0, 3).map(e => chip(e))}${l.length > 3 && html`<p class="text-[10px]">+ ${l.length - 3}</p>`}</div>`;
+        const l = ordena(noDia(k).filter(e => e.agenda !== 'pl-rotina' || e.diaTodo));
+        return html`<div key=${k} data-mes=${k} role="button" tabIndex="0" aria-pressed=${k === ref} aria-label=${'Ver ' + br_(k)} class=${'min-h-[84px] min-w-0 rounded-lg border p-1 space-y-[2px] cursor-pointer ' + (k === ref ? 'border-[#C9184A] ' : 'border-[var(--bd)] ') + (k.slice(0, 7) === ref.slice(0, 7) ? '' : 'opacity-50')} onClick=${() => abreDia(k)} onKeyDown=${ev => ev.key === 'Enter' && ev.target === ev.currentTarget && abreDia(k)}><span class=${'text-xs ' + (k === hoje ? 'cal-hoje' : '')}>${num(k)}</span>${l.slice(0, 3).map(e => html`<div key=${gK(e)} ...${toque(e)} class="truncate rounded px-1 text-[11px] leading-5 cursor-pointer" style=${estilo(e)}>${gFaixa(e) || mob ? '' : hm(e.ini) + ' '}${e.titulo}</div>`)}${l.length > 3 && html`<p class="text-[10px]">+ ${l.length - 3}</p>`}</div>`;
       },
     )}</div>`;
+
+  // Painel do dia escolhido
+  const lista = () => {
+    const l = ordena(noDia(ref)),
+      soltos = l.filter(e => !gFaixa(e) && e.agenda !== 'pl-rotina');
+    if (!l.length) return html`<p class="text-sm py-2">Nada marcado neste dia.</p>`;
+    return html`<div class="divide-y divide-[var(--bd)]">${l.map(e => {
+      const cheio = gFaixa(e),
+        rotina = e.agenda === 'pl-rotina',
+        so = e.agenda === 'pl-so',
+        conf =
+          cheio || rotina ? [] : soltos.filter(y => y !== e && y.ini < e.ini + e.dur && e.ini < y.ini + y.dur);
+      return html`<div key=${gK(e)} data-item class="flex gap-2 items-start py-2"><span class=${'w-12 flex-none ' + (cheio ? 'text-xs' : 'text-sm')}>${cheio ? 'dia todo' : hm(e.ini)}</span><i class=${'w-1 self-stretch rounded-full flex-none ' + (so ? 'border-l-2 border-dashed border-[#C9184A]' : '')} style=${so ? {} : {background: porId[e.agenda].cor}}></i><div class="flex-1 min-w-0 break-words"><div ...${rotina ? {} : toque(e)} class=${rotina ? '' : 'cursor-pointer'}>${rotina ? e.titulo : html`<b>${e.titulo}</b>`}<p class="text-xs">${cheio ? '' : 'até ' + hm((e.ini + e.dur) % 1440) + ' · '}${e.enviado ? 'Já no Google' : porId[e.agenda].nome}</p>${conf.length > 0 && html`<p class="text-xs font-bold text-[#C9184A]">No mesmo horário: ${conf.map(y => y.titulo).join(', ')}</p>`}</div>${so && !e.enviado && html`<button class="chip !text-xs mt-1" disabled=${salvando || semAgenda} onClick=${() => enviar([e])}>Enviar para o Google</button>`}</div></div>`;
+    })}</div>`;
+  };
+  const folga = !!s.folga[ref];
+
   const b = balao?.e,
-    ag = b && porId[b.agenda];
-  return html`<div class="space-y-4">
- <${Card}><div class="flex flex-wrap gap-2 items-center">${on ? html`<span class="text-sm">Google conectado: <b>${email}</b></span>${vencendo && html`<button class="btn" onClick=${conectar}>Renovar conexão</button>`}` : html`<button class="btn" onClick=${conectar}>${email ? 'Reconectar Google' : 'Conectar Google Calendar'}</button>${email && html`<span class="text-sm">${email}</span>`}`}${(on || email) && html`<button class="chip" onClick=${sair}>Desconectar</button>`}<span role="status" class="text-xs ml-auto">${salvando ? 'Salvando…' : busy ? 'Carregando…' : ''}</span></div>
- ${erro && !form && html`<p role="alert" class="text-sm mt-3 rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}${!on && !email && html`<p class="text-sm mt-3">Conecte para ver, criar e editar os seus eventos do Google aqui.</p>`}<//>
- ${
-   (on || janela) &&
-   html`<${Card}><div class="flex flex-wrap gap-2 items-center mb-3"><button class="chip" onClick=${() => setRef(hoje)}>Hoje</button><button class="chip" aria-label="Anterior" onClick=${() => anda(-1)}>‹</button><button class="chip" aria-label="Próximo" onClick=${() => anda(1)}>›</button><h3 class="flex-1">${visao === 'Mês' ? MES[+ref.slice(5, 7) - 1] + ' ' + ref.slice(0, 4) : br_(ini) + ' a ' + br_(add(ini, 6))}</h3>${['Semana', 'Mês'].map(v => html`<button key=${v} class=${'chip ' + (visao === v ? 'on' : '')} onClick=${() => setVisao(v)}>${v}</button>`)}${on && minha && html`<button class="btn" onClick=${() => novo(visao === 'Semana' && dias.includes(hoje) ? hoje : visao === 'Semana' ? ini : ref)}>+ Evento</button>`}</div>
- ${
-   agendas.length > 0 &&
-   html`<div class="flex flex-wrap gap-2 mb-3">${agendas.map(a => {
-     const v = !ocultas.includes(a.id);
-     return html`<button key=${a.id} class="chip !text-xs" aria-pressed=${v} style=${{opacity: v ? 1 : 0.45}} onClick=${() => alterna(a.id)}><i class="w-3 h-3 rounded-full" style=${{background: v ? a.cor : 'transparent', border: '2px solid ' + a.cor}}></i>${a.nome}</button>`;
-   })}</div>`
- }
- ${visao === 'Semana' ? semana() : mes()}<//>`
- }
+    ag = b && porId[b.agenda],
+    doEv = b && ag?.id === 'pl-so' && s.ev.some(e => e.id === b.id);
+  return html`<div class="space-y-3">
+ ${erro && !form && html`<p role="alert" class="text-sm rounded-xl bg-[#FFF0F3] p-3">${erro}</p>`}
+ ${!on && !email && html`<p class="text-sm rounded-xl bg-[#FFF5F7] p-3">Conecte o Google para ver e criar os seus eventos. Enquanto isso, aqui aparece o que está no planner.</p>`}
+ ${pend.length > 0 && html`<div data-pend class="flex flex-wrap items-center gap-2 rounded-2xl bg-[#FFF5F7] px-3 py-2 text-sm"><span class="flex-1 basis-48"><b>${pend.length} ${pend.length > 1 ? 'compromissos ainda não estão' : 'compromisso ainda não está'} no Google.</b> Próximo: ${pend[0].titulo}, ${num(pend[0].dia)} ${m3(pend[0].dia)}.</span><button class="chip bg-white" disabled=${salvando || semAgenda} onClick=${() => enviar(pend)}>${pend.length > 1 ? 'Enviar todos para o Google' : 'Enviar para o Google'}</button></div>`}
+ <div class="grid lg:grid-cols-[minmax(0,1fr)_270px] gap-4 items-start"><${Card}>
+ <div class="cal-barra flex flex-wrap gap-x-3 gap-y-2 items-center mb-2"><div class="cal-trio">${seta(-1, 'Anterior')}<button onClick=${() => setRef(hoje)}>Hoje</button>${seta(1, 'Próximo')}</div><h3 class="flex-1 whitespace-nowrap">${titulo}</h3><div class="cal-seg" role="group" aria-label="Visão">${['Semana', 'Mês'].map(v => html`<button key=${v} aria-pressed=${visao === v} onClick=${() => setVisao(v)}>${v}</button>`)}</div><button class="btn" disabled=${semAgenda} onClick=${() => criar(ref)}><${I} n="Plus" s=${16}/>Evento</button></div>
+ <div class="cal-legenda flex flex-wrap gap-1 items-center mb-2">${conexao}${legenda}<button class="cal-leve" onClick=${() => setAjustes(true)}><${I} n="SlidersHorizontal" s=${15}/>Ajustar rotina</button></div>
+ <p role="status" class="text-xs min-h-[16px] mb-1">${salvando ? 'Salvando…' : busy ? 'Carregando…' : aviso}</p>
+ ${visao === 'Semana' ? semana() : mes()}<//>
+ <div ref=${painel} data-painel=${ref}><${Card}><div class="flex items-center gap-1"><h3 class="flex-1 whitespace-nowrap">${DIAS[dt(ref).getDay()]}, ${num(ref)} ${m3(ref)}</h3><button class="cal-seta cal-cheia" aria-label="Novo evento neste dia" disabled=${semAgenda} onClick=${() => criar(ref)}><${I} n="Plus" s=${17}/></button></div>
+ ${ref.startsWith('2027') && html`<button class="cal-leve -ml-2" aria-pressed=${folga} title="Esconde trabalho e faculdade neste dia" onClick=${() =>
+   up(x => {
+     x.folga[ref] = !x.folga[ref];
+   })}><${I} n=${folga ? 'Check' : 'Coffee'} s=${15}/>${folga ? 'Dia de folga' : 'Marcar folga'}</button>`}${lista()}<//></div></div>
  ${
    b &&
    ag &&
-   html`<div class="fixed inset-0 z-40" onClick=${() => setBalao(null)}><div role="dialog" aria-label="Detalhes do evento" class="card absolute w-[300px] max-h-[312px] overflow-y-auto shadow-xl" style=${{left: balao.x, top: balao.y}} onClick=${ev => ev.stopPropagation()}><h3 class="break-words">${b.titulo}</h3><p class="text-sm">${quando(b)}</p><p class="text-xs flex gap-2 items-center my-1"><i class="w-3 h-3 rounded-full flex-none" style=${{background: ag.cor}}></i>${ag.nome}${ag.edita ? '' : ' · só leitura'}</p>${b.local && html`<p class="text-xs break-words">${b.local}</p>`}${b.desc && html`<p class="text-xs break-words whitespace-pre-wrap my-1">${b.desc}</p>`}
- <div class="flex flex-wrap gap-2 mt-2">${ag.edita && html`<button class="btn" onClick=${() => editar(b)}>${b.serie ? 'Editar este' : 'Editar'}</button><${Confirma} texto=${b.serie ? 'Excluir este' : 'Excluir'} pergunta="Confirmar exclusão?" fn=${() => apagar(b)}/>${b.serie && html`<${Confirma} texto="Excluir todos" pergunta="Excluir a série toda?" fn=${() => apagar(b, true)}/>`}`}${b.link && html`<a class="chip" target="_blank" rel="noopener" href=${b.link}>Abrir no Google</a>`}<button class="chip" onClick=${() => setBalao(null)}>Fechar</button></div></div></div>`
+   html`<div class="fixed inset-0 z-40" onClick=${() => setBalao(null)}><div role="dialog" aria-label="Detalhes do evento" class="card absolute w-[300px] max-h-[312px] overflow-y-auto shadow-xl" style=${{left: balao.x, top: balao.y}} onClick=${ev => ev.stopPropagation()}><h3 class="break-words">${b.titulo}</h3><p class="text-sm">${quando(b)}</p><p class="text-xs flex gap-2 items-center my-1"><i class="w-3 h-3 rounded-full flex-none" style=${{background: ag.cor}}></i>${b.enviado ? 'Já no Google' : ag.nome}${ag.edita || ag.planner ? '' : ' · só leitura'}</p>${b.local && html`<p class="text-xs break-words">${b.local}</p>`}${b.desc && html`<p class="text-xs break-words whitespace-pre-wrap my-1">${b.desc}</p>`}${ag.id === 'pl-so' && !b.enviado && html`<p class="text-xs my-1">${doEv ? 'Para editar, envie para o Google.' : /^(unha|sob)\d/.test(b.id) ? 'Para mudar, use Ajustar rotina.' : 'Para mudar, use a aba Saúde.'}</p>`}
+ <div class="flex flex-wrap gap-2 mt-2">${ag.id === 'pl-so' && !b.enviado && html`<button class="btn" disabled=${salvando || semAgenda} onClick=${() => enviar([b])}>Enviar para o Google</button>`}${doEv && !b.enviado && html`<${Confirma} texto="Excluir" pergunta="Confirmar exclusão?" fn=${() => {
+   setBalao(null);
+   up(x => {
+     x.ev = x.ev.filter(e => e.id !== b.id);
+     delete x.noGoogle[b.id];
+   });
+ }}/>`}${ag.edita && html`<button class="btn" onClick=${() => editar(b)}>${b.serie ? 'Editar este' : 'Editar'}</button><${Confirma} texto=${b.serie ? 'Excluir este' : 'Excluir'} pergunta="Confirmar exclusão?" fn=${() => apagar(b)}/>${b.serie && html`<${Confirma} texto="Excluir todos" pergunta="Excluir a série toda?" fn=${() => apagar(b, true)}/>`}`}${b.link && html`<a class="chip" target="_blank" rel="noopener" href=${b.link}>Abrir no Google</a>`}<button class="chip" onClick=${() => setBalao(null)}>Fechar</button></div></div></div>`
  }
+ ${ajustes && html`<${AjustarRotina} s=${s} up=${up} fechar=${() => setAjustes(false)}/>`}
  ${
    form &&
    html`<${GForm} f=${form} setF=${setForm} agendas=${agendas} salvar=${salvar} fechar=${() => {

@@ -6,7 +6,7 @@ rodar(async () => {
   const main = () => document.querySelector('main');
   const salvo = () => JSON.parse(localStorage.getItem('planner2027_v1'));
   const SUB = {
-    Calendário: ['Agenda do dia', 'Calendário do planner', 'Anual', 'Semanal', 'Mensal'],
+    Calendário: ['Mês', 'Semana', 'Ajustar rotina', 'Fechar'],
     Alimentação: ['Semana'],
     Estudos: ['Cursos Extras', 'Fila de Leitura'],
     Exames: ['Exames de sangue'],
@@ -18,6 +18,7 @@ rodar(async () => {
     const vazia = () => !main() || main().innerText.length < 20 || main().innerText.includes('Esta aba teve um problema');
     ok('aba ' + TABS[i][0], !vazia(), main()?.innerText.slice(0, 200));
     for (const nome of SUB[TABS[i][0]] || []) {
+      ok('  existe ' + nome, !!B(nome));
       B(nome)?.click();
       await W(150);
       ok('  ' + nome, !vazia());
