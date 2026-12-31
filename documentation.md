@@ -12,17 +12,46 @@ Planner digital pessoal de 2027: calendário ligado ao Google, hábitos, ciclo, 
 
 O endereço `planner-three-black.vercel.app` é a versão antiga e não recebe atualizações.
 
+## Para pedir uma mudança
+
+Abra o Claude Code nesta pasta e peça em português, do seu jeito. Exemplos:
+
+- "Quero um campo de observação na aba Casa"
+- "Deixa o cartão de água mais para cima no Início"
+- "A aba Sono está com erro", junto com um print
+
+O Claude faz a mudança, testa e pergunta antes de publicar. Para ver uma ideia antes, use `/preview-mockups`. Para conferir e publicar, use `/qa-push`.
+
+O resto deste guia é a parte técnica.
+
 ## Como o projeto funciona
 
-O app inteiro fica em um único arquivo, `index.html`. Não há `npm`, build nem servidor próprio. As bibliotecas (React 18, htm, Tailwind, Recharts, Lucide, Supabase, login do Google) vêm da internet, então é preciso conexão para abrir.
+Só front-end: não há `npm`, build nem servidor próprio. O navegador lê os arquivos direto. As bibliotecas (React 18, htm, Tailwind, Recharts, Lucide, Supabase, login do Google) vêm da internet, então é preciso conexão para abrir.
 
-| Arquivo | Para que serve |
+| Onde | O que tem |
 |---|---|
-| `index.html` | O app |
-| `documentation.md` | Este guia |
-| `.gitignore` | Impede o envio de backups, credenciais e arquivos locais ao GitHub |
-| `.vercelignore` | Impede que a documentação e arquivos locais sejam publicados no site |
+| `index.html` | Página inicial, que chama o resto |
+| `estilos.css` | Visual |
+| `js/app.js` | Começo de tudo |
+| `js/menu.js` | Lista das abas e menu do celular |
+| `js/config.js` | Endereços e chaves públicas |
+| `js/abas/` | Um arquivo por aba |
+| `js/google/` | Google Calendar: conectar, ler, gravar, contas, formulário, tela |
+| `js/dados/` | Dados iniciais, contas, sincronização e backup |
+| `js/componentes/` | Peças visuais usadas em várias abas |
+| `js/assistente/` | Assistente |
+| `js/base/` | Datas, textos e arquivos |
+| `testes/` | Verificações automáticas |
+| `ferramentas/` | Comandos de teste e do arquivo único |
+| `arquivo-unico/` | O planner em um HTML só, gerado automaticamente |
+| `CLAUDE.md` | Instruções que o Claude segue neste projeto |
+| `.gitignore` e `.vercelignore` | O que não vai para o GitHub e para o site |
 
+### Arquivo único
+
+`arquivo-unico/planner-2027.html` é o backup do app e a versão para usar no claude.ai, onde a conversa do Assistente funciona. Não edite esse arquivo: mude os arquivos em `js/` e gere de novo.
+
+Ele guarda o **app**, não os seus registros. Para os registros, use **Exportar Backup** no site.
 Onde ficam os dados:
 
 - **Registros do planner:** no navegador e, com login feito, no Supabase.
@@ -31,12 +60,18 @@ Onde ficam os dados:
 
 ## Fazer uma mudança
 
-1. Edite o `index.html`.
-2. Teste no computador (próxima seção).
-3. Envie para o GitHub:
+1. Edite o arquivo da aba em `js/abas/`.
+2. Teste e gere o arquivo único:
 
    ```powershell
-   git add index.html documentation.md
+   node ferramentas/testar.mjs
+   node ferramentas/gerar-arquivo-unico.mjs
+   ```
+
+3. Envie para o GitHub, citando os arquivos que mudaram:
+
+   ```powershell
+   git add js/abas/casa.js arquivo-unico/planner-2027.html
    git commit -m "Descreva a mudança"
    git push
    ```
@@ -47,18 +82,27 @@ Antes de uma mudança grande, use **Exportar Backup** no site. Guarde o arquivo 
 
 Se algo quebrar, em **Deployments**, na Vercel, abra o menu da publicação anterior e escolha **Instant Rollback**. Depois de um rollback, os envios seguintes podem não ir ao ar até você promover uma publicação nova.
 
+## Quando algo dá errado
+
+- **Uma aba quebra:** só ela mostra "Esta aba teve um problema", com um texto para copiar. O texto diz o arquivo e a linha do erro.
+- **O planner não abre:** a tela mostra o motivo. Também dá para ver em **F12 > Console**.
+- **Para conferir tudo:** `node ferramentas/testar.mjs`. Os testes usam o Chrome com um perfil vazio e um Google de mentira, sem tocar nos dados reais.
+- **Para testar o arquivo único:** `node ferramentas/testar.mjs unico`.
+- **Para ver as telas:** `node ferramentas/testar.mjs fotos`.
+
 ## Testar no computador
 
 1. No VS Code, instale a extensão **Live Server**.
 2. Clique com o botão direito no `index.html` e em **Open with Live Server**.
 
+- Abrir o `index.html` com dois cliques **não funciona**. Use o Live Server ou, sem ele, o arquivo único.
 - O endereço local guarda dados separados do site. Eles só ficam iguais com login nos dois, ou com **Exportar** e **Importar Backup**.
 - Com o login feito, as mudanças do teste vão para os **dados reais**.
 - O login do Google **não funciona** no endereço local. Teste essa parte no site publicado.
 
 ## Sincronização (Supabase)
 
-Já está configurada. As duas constantes ficam no `index.html`:
+Já está configurada. As duas constantes ficam em `js/config.js`:
 
 - `SUPABASE_URL`: endereço do projeto
 - `SUPABASE_KEY`: chave **publishable**, que pode ficar visível. Nunca usar a `secret`.
@@ -124,7 +168,7 @@ Limites:
 
 ### No código
 
-Tudo fica entre os comentários `GOOGLE CALENDAR: INÍCIO` e `GOOGLE CALENDAR: FIM`, dividido em: conectar, ler, gravar, contas da tela, formulário, tela e sincronização. O componente principal é `GoogleCal`, aberto por `AgendaTab`.
+Tudo fica em `js/google/`. A tela principal é `GoogleCal`, em `tela.js`, aberta por `js/abas/calendario.js`.
 
 ## Regras para não quebrar nada
 
@@ -140,9 +184,10 @@ Tudo fica entre os comentários `GOOGLE CALENDAR: INÍCIO` e `GOOGLE CALENDAR: F
   | `planner2027_google_ocultas` | Agendas desligadas na legenda |
   | `planner2027` | Chave antiga, lida na primeira abertura |
 
-- Dado novo entra no objeto `SEED` com um valor inicial. Não mudar o formato dos campos existentes.
+- Dado novo entra no objeto `SEED` (`js/dados/dados-iniciais.js`) com um valor inicial. Não mudar o formato dos campos existentes.
 - A interface usa React 18 com `htm` (não é JSX). Listas editáveis usam o componente `Rows`.
-- Abas novas entram no array `TABS`.
+- Aba nova: criar o arquivo em `js/abas/` e incluir em `TABS`, no `js/menu.js`.
+- Dois arquivos não podem usar o mesmo nome de função, por causa do arquivo único. O gerador avisa se acontecer.
 - Nunca colocar no código, nem nesta pasta, chave `secret`, Client Secret, senha ou dados pessoais de saúde.
 - Fazer uma mudança por vez, testar e só então publicar.
 

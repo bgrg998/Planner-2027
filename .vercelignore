@@ -6,3 +6,9 @@ planner-*.json
 
 # Credenciais do Google
 client_secret*.json
+
+# So para desenvolvimento
+CLAUDE.md
+ferramentas
+testes
+arquivo-unico

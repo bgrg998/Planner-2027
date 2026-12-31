@@ -1,0 +1,270 @@
+/* Visual do planner. Cores principais: cereja #C9184A, rosa #FF4D6D, vinho #590D22, rosa pastel #FFB3C1. */
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --tx: #4a2a33;
+  --bd: #f1d5dc;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.q {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: #fff;
+  color: #fff;
+  font-weight: 700;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  display: block;
+}
+.q[aria-pressed="true"] {
+  background: #c9184a;
+  border-color: #c9184a;
+}
+@media (min-width: 768px) {
+  .q {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: "DM Sans", sans-serif;
+}
+h1,
+h2,
+h3,
+.serif {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+}
+h3 {
+  font-size: 1.4rem !important;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 16px;
+  min-width: 0;
+}
+.in {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 6px 8px;
+  min-width: 0;
+  font-size: 14px;
+}
+.btn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: #c9184a;
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.chip {
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 14px;
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.on {
+  background: #c9184a;
+  color: #fff;
+  border-color: #c9184a;
+}
+input[type="checkbox"] {
+  accent-color: #c9184a;
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.card {
+  box-shadow: 0 6px 22px #590d220d;
+  border-radius: 24px !important;
+}
+@media (min-width: 769px) {
+  .topnav {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    bottom: 12px;
+    width: 200px;
+    flex-direction: column !important;
+    overflow-y: auto;
+    background: #fff5f7;
+    border-radius: 24px;
+    padding: 16px !important;
+  }
+  .topnav::before {
+    content: "Planner 2027";
+    font:
+      28px "Instrument Serif",
+      serif;
+    color: #c9184a;
+    margin-bottom: 8px;
+  }
+  .topnav .chip {
+    border-color: transparent;
+    flex: none;
+  }
+  .app {
+    margin-left: 224px !important;
+  }
+}
+.bnav,
+.gmob {
+  display: none;
+}
+@media (max-width: 768px) {
+  .cmini {
+    display: none;
+  }
+  body:has(textarea:focus) .bnav,
+  body:has(textarea:focus) .fab {
+    display: none;
+  }
+}
+button,
+.chip,
+.btn {
+  transition:
+    transform 0.12s,
+    background-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+button:active:not(:disabled),
+label.chip:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) {
+  .btn:hover,
+  .chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #c9184a33;
+  }
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+input[type="checkbox"]:checked,
+button[aria-pressed="true"] {
+  animation: pop 0.25s ease;
+}
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+main > * {
+  animation: sobe 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  box-shadow: 0 4px 16px #c9184a55;
+}
+@media (max-width: 768px) {
+  .fab {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 768px) {
+  .topnav,
+  .gdesk {
+    display: none !important;
+  }
+  .gmob {
+    display: block;
+  }
+  .bnav {
+    display: block;
+  }
+  .app {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .card {
+    padding: 12px;
+  }
+  button,
+  .chip,
+  .btn,
+  summary,
+  select,
+  input.in {
+    min-height: 44px;
+  }
+  button,
+  .chip,
+  .btn {
+    min-width: 44px;
+    justify-content: center;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+  }
+  .grid-cols-7 button {
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea,
+  .in {
+    font-size: 16px !important;
+  }
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 44px;
+    border: 10px solid transparent;
+    border-radius: 14px;
+    background: #f1d5dc padding-box;
+    position: relative;
+  }
+  input[type="checkbox"]:checked {
+    background-color: #c9184a;
+  }
+  input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    color: #fff;
+    font: 700 17px/24px sans-serif;
+    text-align: center;
+  }
+  .q {
+    width: 44px;
+    height: 44px;
+  }
+}
