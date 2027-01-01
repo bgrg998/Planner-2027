@@ -2,25 +2,32 @@
 import {add} from '../base/datas.js';
 import {html, useState} from '../base/react.js';
 import {Card, In, isM} from '../componentes/basicos.js';
+import {MedidorSono} from '../componentes/medidor-sono.js';
 import {horas, media} from '../dados/calculos.js';
 
+const MARCAS = ['acordei à noite', 'sonhos intensos', 'descansada', 'Clonazepam'];
 export function SonoForm({s, up, d}) {
   const r = s.sono[d] || {},
-    set = (k, v) =>
+    tags = r.tags || [],
+    grava = o =>
       up(x => {
-        x.sono[d] = {...x.sono[d], [k]: v, ex: false};
-      });
-  return html`<div class="space-y-2"><p class="text-xs">Noite que terminou em ${d.split('-').reverse().join('/')}</p><div class="flex flex-wrap gap-2 items-end">${[
-    ['deitou', 'Deitei'],
-    ['acordou', 'Acordei'],
-  ].map(
-    ([k, l]) =>
-      html`<label key=${k} class="flex flex-col text-xs">${l}<${In} type="time" v=${r[k]} set=${v => set(k, v)}/></label>`,
-  )}<p class="serif text-3xl text-[#C9184A]">${horas(r) != null ? horas(r) + ' h' : '-- h'}</p></div>
- <div class="flex gap-1 items-center flex-wrap"><span class="text-xs">Qualidade</span>${[1, 2, 3, 4, 5].map(n => html`<button key=${n} class=${'chip ' + (r.q === n ? 'on' : '')} aria-pressed=${r.q === n} onClick=${() => set('q', n)}>${n}</button>`)}</div>
- <div class="flex gap-1 flex-wrap">${['acordei à noite', 'sonhos intensos', 'descansada', 'lítio/medicação'].map(g => {
-   const on = r.tags?.includes(g);
-   return html`<button key=${g} class=${'chip text-xs ' + (on ? 'on' : '')} aria-pressed=${!!on} onClick=${() => set('tags', on ? r.tags.filter(y => y !== g) : [...(r.tags || []), g])}>${g}</button>`;
+        x.sono[d] = {...x.sono[d], ...o, ex: false};
+      }),
+    metaMin = (+s.metaSono.min || 7) * 60,
+    metaMax = Math.max(metaMin, (+s.metaSono.max || 8) * 60);
+  return html`<div class="space-y-3"><p class="text-xs">Noite que terminou em ${d.split('-').reverse().join('/')}</p>
+ <${MedidorSono} key=${d} deitou=${r.deitou} acordou=${r.acordou} metaMin=${metaMin} metaMax=${metaMax} grava=${grava}/>
+ <div class="grid grid-cols-2 gap-3">${[
+   ['deitou', 'Deitei'],
+   ['acordou', 'Acordei'],
+ ].map(
+   ([k, l]) =>
+     html`<label key=${k} class="flex flex-col text-sm gap-1">${l}<${In} type="time" v=${r[k]} set=${v => grava({[k]: v})}/></label>`,
+ )}</div>
+ <div class="flex gap-1 items-center flex-wrap"><span class="text-sm mr-1">Qualidade</span>${[1, 2, 3, 4, 5].map(n => html`<button key=${n} class=${'chip ' + (r.q === n ? 'on' : '')} aria-pressed=${r.q === n} onClick=${() => grava({q: n})}>${n}</button>`)}</div>
+ <div class="flex gap-1 flex-wrap">${MARCAS.map(g => {
+   const on = tags.includes(g);
+   return html`<button key=${g} class=${'chip text-xs ' + (on ? 'on' : '')} aria-pressed=${on} onClick=${() => grava({tags: on ? tags.filter(y => y !== g) : [...tags, g]})}>${g}</button>`;
  })}</div></div>`;
 }
 export function SonoCard({s, up, d, go}) {
@@ -41,7 +48,7 @@ export function Sono({s, up, d, setD}) {
       })}>Apagar noites de exemplo</button>`
   }<//>
  <${Card} t="Evolução"><div class="flex gap-2 mb-2">${[7, 30].map(v => html`<button key=${v} class=${'chip ' + (n === v ? 'on' : '')} onClick=${() => setN(v)}>${v} dias</button>`)}</div><${R_.ResponsiveContainer} width="100%" height=${240}><${R_.ComposedChart} data=${data}><${R_.XAxis} dataKey="dia" tick=${{fontSize: 11}}/><${R_.YAxis} width=${28} domain=${[0, 12]}/><${R_.ReferenceArea} y1=${+s.metaSono.min} y2=${+s.metaSono.max} fill="#FFB3C1" fillOpacity=${0.4}/><${R_.Tooltip} trigger=${isM() ? 'click' : 'hover'}/><${R_.Line} dataKey="horas" name="Horas" stroke="#C9184A" strokeWidth=${3} connectNulls=${false} dot=${true}/><//><//>
- <p class="text-sm">Média semanal: ${media(s, d, 7)}. Faixa rosa: sua meta.</p><div class="flex gap-2 mt-2">${[
+ <p class="text-sm">Média semanal: ${media(s, d, 7)}. Faixa rosa: sua meta.</p><div class="grid grid-cols-2 gap-2 mt-2">${[
    ['min', 'Meta mínima (h)'],
    ['max', 'Meta máxima (h)'],
  ].map(

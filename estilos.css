@@ -403,3 +403,65 @@ main > * {
     flex: none;
   }
 }
+/* Medidor de sono */
+.sono-noite {
+  position: relative;
+  overflow: hidden;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 22px 18px 16px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(100deg, #3b0a1a, #7d1230 55%, #c2385c);
+}
+.sono-noite svg {
+  overflow: visible;
+}
+.sono-noite line {
+  transition: stroke-opacity 0.15s;
+}
+.sono-alca {
+  cursor: grab;
+  outline: none;
+}
+.sono-pegou .sono-alca {
+  cursor: grabbing;
+}
+.sono-bola {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.sono-alca:hover .sono-bola {
+  transform: scale(1.15);
+}
+.sono-alca:focus-visible .sono-bola {
+  stroke: #ffb3c1;
+  stroke-width: 4;
+}
+.sono-total {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2%;
+  text-align: center;
+  font-size: 56px;
+  line-height: 1;
+  pointer-events: none;
+}
+.sono-estrela {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9px;
+  background: #fff;
+  animation: sono-brilha 3.2s ease-in-out infinite;
+}
+@keyframes sono-brilha {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}

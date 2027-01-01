@@ -133,6 +133,16 @@ Depois, crie o usuário em **Authentication > Users** e desative novos cadastros
 
 </details>
 
+## Sono
+
+O medidor aparece na aba **Sono**, no **Início** e no modo Baixa Energia.
+
+- **Registrar:** arraste a lua para a hora em que deitou e o sol para a hora em que acordou, de 15 em 15 minutos. Também dá para digitar os horários.
+- **Faixa do medidor:** das 18h às 12h. Para outros horários, digite em **Deitei** e **Acordei**.
+- **Marcas da noite:** a lista `MARCAS` fica em `js/abas/sono.js`. Uma marca que sai da lista some da tela, mas continua guardada nas noites que já a tinham.
+
+O desenho fica em `js/componentes/medidor-sono.js`.
+
 ## Google Calendar
 
 O menu **Calendário** tem uma tela só: a semana (ou o mês) e, ao lado, o dia escolhido. Em tela estreita, o dia fica embaixo.

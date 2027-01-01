@@ -413,6 +413,68 @@ main > * {
     flex: none;
   }
 }
+/* Medidor de sono */
+.sono-noite {
+  position: relative;
+  overflow: hidden;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 22px 18px 16px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(100deg, #3b0a1a, #7d1230 55%, #c2385c);
+}
+.sono-noite svg {
+  overflow: visible;
+}
+.sono-noite line {
+  transition: stroke-opacity 0.15s;
+}
+.sono-alca {
+  cursor: grab;
+  outline: none;
+}
+.sono-pegou .sono-alca {
+  cursor: grabbing;
+}
+.sono-bola {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.sono-alca:hover .sono-bola {
+  transform: scale(1.15);
+}
+.sono-alca:focus-visible .sono-bola {
+  stroke: #ffb3c1;
+  stroke-width: 4;
+}
+.sono-total {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2%;
+  text-align: center;
+  font-size: 56px;
+  line-height: 1;
+  pointer-events: none;
+}
+.sono-estrela {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9px;
+  background: #fff;
+  animation: sono-brilha 3.2s ease-in-out infinite;
+}
+@keyframes sono-brilha {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
 </style></head><body><div id="root"><p style="padding:24px">Carregando o Planner 2027… Se esta mensagem não sumir, abra no Chrome ou no Safari com internet. A pré-visualização de arquivos do celular não executa o app.</p></div>
 <script>
 function avisa(m){var r=document.getElementById('root');if(r&&!r.querySelector('main'))r.innerHTML='<p style="padding:24px"></p>',r.firstChild.textContent='O planner não conseguiu abrir: '+m+'. Envie esta mensagem para quem está ajustando o app.'}
@@ -2069,26 +2131,176 @@ function Refeicoes(p) {
   return html`<div><div class="flex gap-2 mb-4">${['Registro do dia', 'Semana'].map(x => html`<button key=${x} class=${'chip ' + (v === x ? 'on' : '')} onClick=${() => setV(x)}>${x}</button>`)}</div>${h(v === 'Semana' ? Semana : Food, p)}</div>`;
 }
 
+// ===== js/componentes/medidor-sono.js =====
+// Medidor de sono: a noite das 18h às 12h, com a lua (deitei) e o sol (acordei) para arrastar.
+
+const NOITE = 1080, // minutos entre 18h e 12h
+  PASSO = 15,
+  MEIO_X = 160,
+  MEIO_Y = 162;
+const sonoMin = (deitou, acordou) =>
+  deitou && acordou ? (min(acordou) - min(deitou) + 1440) % 1440 : null;
+const sonoTexto = m => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+const sonoFrase = (m, a, b) => {
+  const meta = a / 60 + ' a ' + b / 60 + 'h';
+  if (m >= a && m <= b) return 'Na meta: ' + meta;
+  return (m < a - 60 ? 'Noite curta' : m < a ? 'Quase lá' : 'Acima da meta') + ' · meta ' + meta;
+};
+// Lugar no arco, de 0 (18h) a 1080 (12h). Hora fora da faixa, à tarde, fica na ponta mais perto.
+const sonoLugar = h => {
+  const p = (min(h) + 360) % 1440;
+  return p <= NOITE ? p : p > 1260 ? 0 : NOITE;
+};
+const sonoHora = p => hm((Math.round(p / PASSO) * PASSO + NOITE) % 1440);
+const sonoPonto = (p, r) => {
+  const ang = (Math.PI * p) / NOITE;
+  return [MEIO_X - r * Math.cos(ang), MEIO_Y - r * Math.sin(ang)];
+};
+// Desliza até o lugar novo; durante o arrasto acompanha a mão
+function useDesliza(alvo, direto) {
+  const [v, setV] = useState(0),
+    atual = React.useRef(0);
+  useEffect(() => {
+    const poe = x => {
+      atual.current = x;
+      setV(x);
+    };
+    if (direto || matchMedia('(prefers-reduced-motion: reduce)').matches) return poe(alvo);
+    const de = atual.current,
+      dist = alvo - de,
+      t0 = performance.now(),
+      tempo = Math.min(1100, 260 + Math.abs(dist) * 2);
+    if (!dist) return;
+    let q = requestAnimationFrame(function passo(t) {
+      const x = Math.min(1, Math.max(0, (t - t0) / tempo));
+      poe(x === 1 ? alvo : de + dist * (1 + 1.9 * (x - 1) ** 3 + 0.9 * (x - 1) ** 2));
+      if (x < 1) q = requestAnimationFrame(passo);
+    });
+    return () => cancelAnimationFrame(q);
+  }, [alvo, direto]);
+  return v;
+}
+
+// metaMin e metaMax em minutos. grava recebe {deitou, acordou}.
+function MedidorSono({deitou, acordou, metaMin, metaMax, grava}) {
+  const svg = React.useRef(null),
+    solta = React.useRef(null),
+    [mao, setMao] = useState(null);
+  const ini = deitou || '23:00', // dia vazio: a lua começa nas 23h e o sol nas 7h
+    fim = acordou || '07:00',
+    lua = sonoLugar(ini),
+    sol = sonoLugar(fim);
+  // No celular, tocar na lua ou no sol arrasta em vez de rolar a página
+  useEffect(() => {
+    const el = svg.current,
+      f = e => e.target.closest('.sono-alca') && e.cancelable && e.preventDefault();
+    el.addEventListener('touchstart', f, {passive: false});
+    return () => {
+      el.removeEventListener('touchstart', f);
+      solta.current?.();
+    };
+  }, []);
+  const muda = (quem, p) => grava({deitou: ini, acordou: fim, [quem]: sonoHora(p)});
+  const pega = (ev, quem) => {
+    if (ev.button) return;
+    ev.preventDefault();
+    solta.current?.();
+    let p = null;
+    const move = e => {
+      const c = svg.current.getBoundingClientRect(),
+        x = ((e.clientX - c.left) / c.width) * 320 - MEIO_X,
+        y = MEIO_Y - ((e.clientY - c.top) / c.height) * 178,
+        novo = y <= 0 ? (x < 0 ? 0 : NOITE) : NOITE * (1 - Math.atan2(y, x) / Math.PI);
+      p = quem === 'deitou' ? Math.max(0, Math.min(novo, sol - PASSO)) : Math.min(NOITE, Math.max(novo, lua + PASSO));
+      setMao({quem, p});
+    };
+    const limpa = () => {
+      removeEventListener('pointermove', move);
+      removeEventListener('pointerup', larga);
+      removeEventListener('pointercancel', cancela);
+      solta.current = null;
+    };
+    const cancela = () => {
+      limpa();
+      setMao(null);
+    };
+    const larga = () => {
+      cancela();
+      if (p != null) muda(quem, p); // só um toque, sem arrastar, não muda nada
+    };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', larga);
+    addEventListener('pointercancel', cancela);
+    solta.current = limpa;
+  };
+  const tecla = (ev, quem) => {
+    const n = {ArrowRight: PASSO, ArrowUp: PASSO, ArrowLeft: -PASSO, ArrowDown: -PASSO}[ev.key];
+    if (!n) return;
+    ev.preventDefault();
+    const p = (quem === 'deitou' ? lua : sol) + n;
+    if (p >= 0 && p <= NOITE && (quem === 'deitou' ? p < sol : p > lua)) muda(quem, p);
+  };
+  const na = quem => mao?.quem === quem,
+    pl = useDesliza(na('deitou') ? mao.p : lua, !!mao),
+    ps = useDesliza(na('acordou') ? mao.p : sol, !!mao),
+    m = sonoMin(
+      na('deitou') ? sonoHora(mao.p) : mao ? ini : deitou,
+      na('acordou') ? sonoHora(mao.p) : mao ? fim : acordou,
+    );
+  const alca = (quem, p, icone, nome, valor) => {
+    const [x, y] = sonoPonto(p, 124);
+    return html`<g class="sono-alca" role="slider" tabIndex="0" aria-label=${nome} aria-valuemin="0" aria-valuemax=${NOITE} aria-valuenow=${Math.round(p)} aria-valuetext=${valor || 'sem registro'} onPointerDown=${ev => pega(ev, quem)} onKeyDown=${ev => tecla(ev, quem)}><circle cx=${x} cy=${y} r="26" fill="transparent"/><circle class="sono-bola" cx=${x} cy=${y} r="17" fill="#fff"/><g transform=${`translate(${x - 9} ${y - 9})`} color="#C9184A" pointerEvents="none"><${I} n=${icone} s=${18}/></g></g>`;
+  };
+  return html`<div class="sono-noite">${[
+    [12, 20],
+    [22, 9],
+    [38, 16],
+    [55, 8],
+    [70, 18],
+    [30, 38],
+    [86, 12],
+  ].map(([x, y], i) => html`<i key=${i} class="sono-estrela" style=${{left: x + '%', top: y + '%', animationDelay: i * 0.45 + 's'}}></i>`)}<div class="relative"><svg ref=${svg} viewBox="0 0 320 178" class=${'block w-full ' + (mao ? 'sono-pegou' : '')}>
+  ${Array.from({length: 73}, (_, i) => {
+    const p = i * 15,
+      on = m != null && p >= pl - 1 && p <= ps + 1,
+      [x1, y1] = sonoPonto(p, 112),
+      [x2, y2] = sonoPonto(p, i % 24 ? 136 : 140);
+    return html`<line key=${i} x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="#fff" strokeOpacity=${on ? 1 : 0.28} strokeWidth="3" strokeLinecap="round"/>`;
+  })}
+  ${['18h', '0h', '6h', '12h'].map((t, i) => {
+    const [x, y] = sonoPonto(i * 360, 95);
+    return html`<text key=${t} x=${x} y=${y + 4} textAnchor="middle" fontSize="11" fill="#fff">${t}</text>`;
+  })}
+  ${alca('deitou', pl, 'Moon', 'Hora de deitar', deitou)}${alca('acordou', ps, 'Sun', 'Hora de acordar', acordou)}</svg>
+  <p data-sono-total class="sono-total serif">${m == null ? '–h––' : sonoTexto(m)}</p></div><p class="text-sm text-center">${m == null ? 'Arraste a lua e o sol' : sonoFrase(m, metaMin, metaMax)}</p></div>`;
+}
+
 // ===== js/abas/sono.js =====
 // Aba Sono.
 
+const MARCAS = ['acordei à noite', 'sonhos intensos', 'descansada', 'Clonazepam'];
 function SonoForm({s, up, d}) {
   const r = s.sono[d] || {},
-    set = (k, v) =>
+    tags = r.tags || [],
+    grava = o =>
       up(x => {
-        x.sono[d] = {...x.sono[d], [k]: v, ex: false};
-      });
-  return html`<div class="space-y-2"><p class="text-xs">Noite que terminou em ${d.split('-').reverse().join('/')}</p><div class="flex flex-wrap gap-2 items-end">${[
-    ['deitou', 'Deitei'],
-    ['acordou', 'Acordei'],
-  ].map(
-    ([k, l]) =>
-      html`<label key=${k} class="flex flex-col text-xs">${l}<${In} type="time" v=${r[k]} set=${v => set(k, v)}/></label>`,
-  )}<p class="serif text-3xl text-[#C9184A]">${horas(r) != null ? horas(r) + ' h' : '-- h'}</p></div>
- <div class="flex gap-1 items-center flex-wrap"><span class="text-xs">Qualidade</span>${[1, 2, 3, 4, 5].map(n => html`<button key=${n} class=${'chip ' + (r.q === n ? 'on' : '')} aria-pressed=${r.q === n} onClick=${() => set('q', n)}>${n}</button>`)}</div>
- <div class="flex gap-1 flex-wrap">${['acordei à noite', 'sonhos intensos', 'descansada', 'lítio/medicação'].map(g => {
-   const on = r.tags?.includes(g);
-   return html`<button key=${g} class=${'chip text-xs ' + (on ? 'on' : '')} aria-pressed=${!!on} onClick=${() => set('tags', on ? r.tags.filter(y => y !== g) : [...(r.tags || []), g])}>${g}</button>`;
+        x.sono[d] = {...x.sono[d], ...o, ex: false};
+      }),
+    metaMin = (+s.metaSono.min || 7) * 60,
+    metaMax = Math.max(metaMin, (+s.metaSono.max || 8) * 60);
+  return html`<div class="space-y-3"><p class="text-xs">Noite que terminou em ${d.split('-').reverse().join('/')}</p>
+ <${MedidorSono} key=${d} deitou=${r.deitou} acordou=${r.acordou} metaMin=${metaMin} metaMax=${metaMax} grava=${grava}/>
+ <div class="grid grid-cols-2 gap-3">${[
+   ['deitou', 'Deitei'],
+   ['acordou', 'Acordei'],
+ ].map(
+   ([k, l]) =>
+     html`<label key=${k} class="flex flex-col text-sm gap-1">${l}<${In} type="time" v=${r[k]} set=${v => grava({[k]: v})}/></label>`,
+ )}</div>
+ <div class="flex gap-1 items-center flex-wrap"><span class="text-sm mr-1">Qualidade</span>${[1, 2, 3, 4, 5].map(n => html`<button key=${n} class=${'chip ' + (r.q === n ? 'on' : '')} aria-pressed=${r.q === n} onClick=${() => grava({q: n})}>${n}</button>`)}</div>
+ <div class="flex gap-1 flex-wrap">${MARCAS.map(g => {
+   const on = tags.includes(g);
+   return html`<button key=${g} class=${'chip text-xs ' + (on ? 'on' : '')} aria-pressed=${on} onClick=${() => grava({tags: on ? tags.filter(y => y !== g) : [...tags, g]})}>${g}</button>`;
  })}</div></div>`;
 }
 function SonoCard({s, up, d, go}) {
@@ -2109,7 +2321,7 @@ function Sono({s, up, d, setD}) {
       })}>Apagar noites de exemplo</button>`
   }<//>
  <${Card} t="Evolução"><div class="flex gap-2 mb-2">${[7, 30].map(v => html`<button key=${v} class=${'chip ' + (n === v ? 'on' : '')} onClick=${() => setN(v)}>${v} dias</button>`)}</div><${R_.ResponsiveContainer} width="100%" height=${240}><${R_.ComposedChart} data=${data}><${R_.XAxis} dataKey="dia" tick=${{fontSize: 11}}/><${R_.YAxis} width=${28} domain=${[0, 12]}/><${R_.ReferenceArea} y1=${+s.metaSono.min} y2=${+s.metaSono.max} fill="#FFB3C1" fillOpacity=${0.4}/><${R_.Tooltip} trigger=${isM() ? 'click' : 'hover'}/><${R_.Line} dataKey="horas" name="Horas" stroke="#C9184A" strokeWidth=${3} connectNulls=${false} dot=${true}/><//><//>
- <p class="text-sm">Média semanal: ${media(s, d, 7)}. Faixa rosa: sua meta.</p><div class="flex gap-2 mt-2">${[
+ <p class="text-sm">Média semanal: ${media(s, d, 7)}. Faixa rosa: sua meta.</p><div class="grid grid-cols-2 gap-2 mt-2">${[
    ['min', 'Meta mínima (h)'],
    ['max', 'Meta máxima (h)'],
  ].map(
