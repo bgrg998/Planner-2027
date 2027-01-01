@@ -475,6 +475,271 @@ main > * {
     opacity: 0.9;
   }
 }
+/* Metas */
+@property --p {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.mt-regua {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  background: none;
+  cursor: pointer;
+}
+.mt-solta {
+  transition: --p 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mt-regua::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9px;
+  background: linear-gradient(var(--c), var(--c)) 0 / var(--p) 100% no-repeat #ffe3e9;
+}
+.mt-regua::-moz-range-track {
+  height: 8px;
+  border-radius: 9px;
+  background: #ffe3e9;
+}
+.mt-regua::-moz-range-progress {
+  height: 8px;
+  border-radius: 9px;
+  background: var(--c);
+}
+.mt-regua::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -5px;
+  border-radius: 99px;
+  background: var(--c);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px #590d2266;
+  transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.mt-regua:hover::-webkit-slider-thumb, .mt-regua:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+.mt-regua:focus-visible {
+  outline: 2px solid #ff8fa3;
+  outline-offset: 2px;
+  border-radius: 9px;
+}
+.mt-fixa {
+  display: block;
+  height: 8px;
+  margin: 6px 0;
+  border-radius: 9px;
+  background: #ffe3e9;
+  overflow: hidden;
+}
+.mt-fixa i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mt-anel {
+  transition: stroke-dasharray 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mt-traco {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mt-volta {
+  cursor: pointer;
+  transition: opacity 0.3s;
+  outline: none;
+}
+.mt-volta:focus-visible circle:first-child {
+  stroke: #ffb3c1;
+}
+.mt-certo {
+  stroke-dasharray: 60;
+  animation: mt-certo 0.6s ease-out both;
+}
+@keyframes mt-certo {
+  from {
+    stroke-dashoffset: 60;
+  }
+}
+.mt-entra {
+  animation: mt-entra 0.5s ease-out both;
+}
+@keyframes mt-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.mt-abre {
+  animation: mt-entra 0.25s ease-out both;
+}
+.mt-sent {
+  font-size: 18px;
+  font-style: italic;
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: #fff0f3;
+  color: #a4133c;
+  animation: mt-entra 0.5s ease-out both;
+}
+.mt-sent:hover {
+  text-decoration: line-through;
+}
+.mt-mais {
+  width: 34px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  color: #c9184a;
+}
+.mt-gira {
+  display: inline-block;
+  animation: mt-gira 2.2s ease both;
+}
+@keyframes mt-gira {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  18%, 82% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.3em);
+  }
+}
+.mt-escuro {
+  background: #590d22;
+}
+.mt-ano {
+  position: relative;
+  padding: 42px 0 0;
+  margin: 0 12px;
+}
+.mt-linha {
+  height: 6px;
+  border-radius: 9px;
+  background: #ffe3e9;
+}
+.mt-linha i {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 9px;
+  background: #c9184a;
+  transform-origin: left;
+  animation: mt-cresce 1.1s ease-out both;
+}
+@keyframes mt-cresce {
+  from {
+    transform: scaleX(0);
+  }
+}
+.mt-hoje {
+  position: absolute;
+  top: 0;
+  transform: translateX(-30%);
+  font-size: 11px;
+  color: #c9184a;
+  font-weight: 700;
+}
+.mt-flor {
+  position: absolute;
+  top: 27px;
+  margin-left: -18px;
+  width: 36px;
+  height: 36px;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mt-pula 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+.mt-flor svg {
+  fill: #fff;
+  transition: transform 0.2s;
+}
+.mt-flor:hover svg {
+  transform: scale(1.3);
+  fill: currentColor;
+}
+@keyframes mt-pula {
+  from {
+    transform: translateY(-26px) scale(0);
+    opacity: 0;
+  }
+}
+.mt-meses {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  font-size: 12px;
+  margin-top: 14px;
+}
+.mt-festa {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: 5;
+  pointer-events: none;
+}
+.mt-festa i {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  border-radius: 80% 0 80% 0;
+  animation: mt-voa 1.3s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+@keyframes mt-voa {
+  from {
+    transform: rotate(var(--a)) translateY(0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateY(calc(var(--d) * -1.5)) rotate(160deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 768px) {
+  .mt-regua {
+    height: 44px;
+    min-height: 44px;
+  }
+  .mt-regua::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -8px;
+  }
+  .mt-mais {
+    width: 44px;
+  }
+}
+.mt-flor > span {
+  position: relative;
+  transition: opacity 0.3s;
+}
+.mt-flor b {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  min-width: 16px;
+  border-radius: 99px;
+  background: #c9184a;
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+}
 </style></head><body><div id="root"><p style="padding:24px">Carregando o Planner 2027… Se esta mensagem não sumir, abra no Chrome ou no Safari com internet. A pré-visualização de arquivos do celular não executa o app.</p></div>
 <script>
 function avisa(m){var r=document.getElementById('root');if(r&&!r.querySelector('main'))r.innerHTML='<p style="padding:24px"></p>',r.firstChild.textContent='O planner não conseguiu abrir: '+m+'. Envie esta mensagem para quem está ajustando o app.'}
@@ -1276,7 +1541,7 @@ function aplica(x, a) {
     });
   if (a.tipo === 'meta')
     return em('goals', {
-      cat: um(a.categoria, ['Pessoal', 'Saúde', 'Carreira/Estudos', 'Financeiro', 'Autocuidado']),
+      cat: um(a.categoria, ['Pessoal', 'Saúde', 'Carreira/Estudos', 'Financeiro', 'Amor', 'Autocuidado']),
       title: n,
       due: isData(date) ? date : '2027-12-31',
       steps: [],
@@ -1935,30 +2200,43 @@ const SEED = {
     'Na fila',
   ]),
   livros: R('n fmt pag micro', ['Livro de exemplo', 'E-book', 'Página 1', '5 páginas por dia']),
+  // Metas: como está cada área da vida (em %) e como 2027 vai ser
+  roda: {Saúde: 50, 'Carreira/Estudos': 50, Financeiro: 50, Amor: 50, Pessoal: 50, Autocuidado: 50},
+  sent: ['radiante', 'calma', 'livre', 'leve', 'amada', 'inspirada', 'forte', 'segura'],
   goals: [
-    ['Saúde', 'Treinar 4x por semana', '2027-06-30', ['Montar a ficha', 'Completar o 1º mês', 'Reavaliar as cargas']],
     [
       'Financeiro',
       'Criar reserva de emergência',
       '2027-12-31',
       ['Definir o valor', 'Automatizar aporte', 'Chegar a 50%'],
     ],
-    ['Autocuidado', 'Rotina de skincare constante', '2027-03-31', ['Escolher produtos', '30 dias seguidos']],
-  ].map(([cat, title, due, s], i) => ({
+  ].map(([cat, title, due, s]) => ({
     id: uid(),
     cat,
     title,
     due,
-    steps: s.map((n, j) => ({id: uid(), n, ok: !i && !j})),
+    steps: s.map(n => ({id: uid(), n, ok: false})),
   })),
 };
 
 // ===== js/dados/salvar.js =====
 // Lê os dados salvos neste aparelho.
 
+// Duas metas de exemplo antigas eram rotinas e saíram da aba Metas. Se ela mudou o nome ou os passos, a meta fica.
+const ROTINAS_ANTIGAS = {
+  'Treinar 4x por semana': 'Montar a ficha|Completar o 1º mês|Reavaliar as cargas',
+  'Rotina de skincare constante': 'Escolher produtos|30 dias seguidos',
+};
+const semRotinas = dados =>
+  Array.isArray(dados?.goals)
+    ? {...dados, goals: dados.goals.filter(g => ROTINAS_ANTIGAS[g.title] !== (g.steps || []).map(x => x.n).join('|'))}
+    : dados;
 const load = () => {
   try {
-    return {...SEED, ...JSON.parse(localStorage.getItem('planner2027_v1') ?? localStorage.getItem('planner2027'))};
+    return {
+      ...SEED,
+      ...semRotinas(JSON.parse(localStorage.getItem('planner2027_v1') ?? localStorage.getItem('planner2027'))),
+    };
   } catch (e) {
     return SEED;
   }
@@ -2012,7 +2290,7 @@ function Sync({s, setS}) {
         guarda(v, cur);
       } else if (r.data.v !== meta.v) {
         if (cur !== meta.base) localStorage.setItem('planner2027_copia', cur);
-        const novo = {...SEED, ...r.data.dados};
+        const novo = {...SEED, ...semRotinas(r.data.dados)};
         atual.current = novo;
         setS(novo);
         guarda(r.data.v, JSON.stringify(novo));
@@ -4039,35 +4317,263 @@ function XP({s}) {
   return html`<${Card} t=${'Nível ' + nivel}><p class="serif text-4xl text-[#C9184A]">${xp} XP</p><${Bar} l="Para o próximo nível" v=${xp % 200} m=${200}/><p class="text-xs">Hábito 10 · água 5 · exercício 15 · passo de meta 30 · leitura 10</p><//>`;
 }
 
+// ===== js/componentes/progresso-metas.js =====
+// Peças da aba Metas: áreas da vida, anéis, barras de arrastar, linha do ano e pétalas.
+
+// [nome guardado nos dados, nome na tela, cor]
+const AREAS = [
+  ['Saúde', 'Saúde', '#C9184A'],
+  ['Carreira/Estudos', 'Carreira', '#FF4D6D'],
+  ['Financeiro', 'Dinheiro', '#590D22'],
+  ['Amor', 'Amor', '#FF8FA3'],
+  ['Pessoal', 'Pessoal', '#A4133C'],
+  ['Autocuidado', 'Autocuidado', '#FFB3C1'],
+];
+const corDaArea = a => (AREAS.find(x => x[0] === a) || AREAS[4])[2];
+const passosFeitos = g => g.steps.filter(x => x.ok).length;
+// Com passos, a porcentagem vem deles. Sem passos, vale a barra de arrastar (pct).
+const pctMeta = g => (g.steps.length ? Math.round((passosFeitos(g) / g.steps.length) * 100) : +g.pct || 0);
+const semAnimacao = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Número que sobe (ou desce) até o valor
+function Conta({v, u = ''}) {
+  const [x, setX] = useState(0),
+    atual = React.useRef(0);
+  useEffect(() => {
+    const de = atual.current,
+      t0 = performance.now(),
+      poe = n => {
+        atual.current = n;
+        setX(n);
+      };
+    if (semAnimacao()) return poe(v);
+    let q = requestAnimationFrame(function passo(t) {
+      const p = Math.min(1, Math.max(0, (t - t0) / 900));
+      poe(de + (v - de) * (1 - (1 - p) ** 3));
+      if (p < 1) q = requestAnimationFrame(passo);
+    });
+    return () => cancelAnimationFrame(q);
+  }, [v]);
+  return Math.round(x) + u;
+}
+// Começa zerado e cresce logo depois. Vale 2 quando a entrada já terminou.
+function useEntrada() {
+  const [a, setA] = useState(0);
+  useEffect(() => {
+    const i = setTimeout(() => setA(1), 60),
+      j = setTimeout(() => setA(2), 1300);
+    return () => {
+      clearTimeout(i);
+      clearTimeout(j);
+    };
+  }, []);
+  return a;
+}
+// Barra de arrastar: só grava quando solta
+function Regua({v, muda, rotulo, c, aoVivo}) {
+  const el = React.useRef(),
+    fim = React.useRef(),
+    [l, setL] = useState(null),
+    entrou = useEntrada(),
+    x = l ?? v;
+  fim.current = () => {
+    muda(+el.current.value);
+    setL(null);
+    aoVivo?.(null);
+  };
+  useEffect(() => {
+    const e = el.current,
+      f = () => fim.current();
+    e.addEventListener('change', f);
+    return () => e.removeEventListener('change', f);
+  }, []);
+  return html`<input ref=${el} type="range" min="0" max="100" step="5" aria-label=${rotulo} value=${x} class=${'mt-regua ' + (l == null ? 'mt-solta' : '')} style=${{'--p': (entrou ? x : 0) + '%', '--c': c}} onChange=${e => {
+    setL(+e.target.value);
+    aoVivo?.(+e.target.value);
+  }}/>`;
+}
+function BarraFixa({v, c}) {
+  const entrou = useEntrada();
+  return html`<span class="mt-fixa"><i style=${{width: (entrou ? v : 0) + '%', background: c}}></i></span>`;
+}
+function AnelMeta({v, c}) {
+  const entrou = useEntrada();
+  return html`<svg width="64" height="64" viewBox="0 0 100 100" class="flex-none" role="img" aria-label=${v + '%'}><circle cx="50" cy="50" r="42" fill="none" stroke="#FFE3E9" strokeWidth="9"/><circle cx="50" cy="50" r="42" fill="none" stroke=${c} strokeWidth="9" strokeLinecap="round" strokeDasharray=${(entrou ? v : 0) * 2.639 + ' 264'} strokeOpacity=${v ? 1 : 0} transform="rotate(-90 50 50)" class="mt-anel"/>${
+    v >= 100
+      ? html`<path d="M34 51 L46 63 L67 39" fill="none" stroke=${c} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" class="mt-certo"/>`
+      : html`<text x="50" y="58" textAnchor="middle" fontSize="24" fill="currentColor">${v}%</text>`
+  }</svg>`;
+}
+const Petalas = () =>
+  html`<span class="mt-festa" aria-hidden="true">${Array.from({length: 18}, (_, i) => html`<i key=${i} style=${{'--a': i * 20 + 'deg', '--d': 60 + ((i * 37) % 60) + 'px', background: AREAS[i % 6][2]}}></i>`)}</span>`;
+
+// Roda da vida em anéis. Tocar em um anel escolhe a área.
+function Aneis({vals, sel, setSel, vivo}) {
+  const a = useEntrada(),
+    med = Math.round(AREAS.reduce((t, [k]) => t + vals[k], 0) / AREAS.length),
+    valor = k => (vivo?.k === k ? vivo.v : vals[k]),
+    foco = vivo?.k || sel;
+  return html`<svg viewBox="0 0 260 260" class="w-full block max-w-[300px] mx-auto">${AREAS.map(([k, n, c], i) => {
+    const r = 118 - i * 13,
+      p = 2 * Math.PI * r,
+      troca = () => setSel(sel === k ? null : k);
+    return html`<g key=${k} class="mt-volta" role="button" tabIndex="0" aria-label=${n + ', ' + valor(k) + '%'} aria-pressed=${sel === k} style=${{opacity: sel && sel !== k ? 0.28 : 1}} onClick=${troca} onKeyDown=${e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      troca();
+    }}><circle cx="130" cy="130" r=${r} fill="none" stroke="#FFE9EE" strokeWidth="9.5"/><circle cx="130" cy="130" r=${r} fill="none" stroke=${c} strokeWidth="9.5" strokeLinecap="round" strokeOpacity=${valor(k) ? 1 : 0} strokeDasharray=${p} strokeDashoffset=${p * (1 - (a ? valor(k) : 0) / 100)} transform="rotate(-90 130 130)" class=${vivo ? '' : 'mt-traco'} style=${{transitionDelay: a < 2 ? i * 110 + 'ms' : '0ms'}}/></g>`;
+  })}<text x="130" y="138" textAnchor="middle" fontSize="36" class="serif" fill="#C9184A">${foco ? valor(foco) + '%' : html`<${Conta} v=${med} u="%"/>`}</text><text x="130" y="154" textAnchor="middle" fontSize="11" fill="#4A2A33">${foco ? AREAS.find(x => x[0] === foco)[1] : 'média'}</text></svg>`;
+}
+// Linha do ano: um coração na data de cada meta. Datas muito próximas dividem o mesmo coração.
+function LinhaDoAno({metas, sel, abrir}) {
+  const mob = useMob(),
+    [lista, setLista] = useState(null),
+    pos = k => ((+k.slice(5, 7) - 1 + (+k.slice(8) - 1) / 31) / 12) * 100,
+    grupos = [];
+  for (const g of metas.filter(x => x.due?.startsWith('2027')).sort((x, y) => x.due.localeCompare(y.due))) {
+    const u = grupos[grupos.length - 1];
+    if (u && pos(g.due) - u.p < (mob ? 8 : 3)) u.l.push(g);
+    else grupos.push({p: pos(g.due), l: [g]});
+  }
+  const aberto = grupos.find(x => x.l.length > 1 && x.l[0].id === lista);
+  return html`<div><div class="mt-ano"><div class="mt-linha"><i style=${{width: pos(HOJE) + '%'}}></i></div><span class="mt-hoje" style=${{left: pos(HOJE) + '%'}}>hoje</span>${grupos.map(({p, l}, i) => {
+    const nome = l.map(g => g.title + ', ' + br_(g.due)).join(' · ');
+    return html`<button key=${l[0].id} class="mt-flor" aria-label=${nome} title=${nome} aria-expanded=${l.length > 1 ? aberto?.l === l : undefined} style=${{left: p + '%', color: corDaArea(l[0].cat), animationDelay: 300 + i * 120 + 'ms'}} onClick=${() => {
+      if (l.length === 1) abrir(l[0].id);
+      setLista(l.length > 1 && lista !== l[0].id ? l[0].id : null);
+    }}><span style=${{opacity: sel && !l.some(g => g.cat === sel) ? 0.25 : 1}}><${I} n=${l.every(g => pctMeta(g) === 100) ? 'CircleCheck' : 'Heart'} s=${22}/>${l.length > 1 && html`<b>${l.length}</b>`}</span></button>`;
+  })}<div class="mt-meses">${MES.map(m => html`<span key=${m}>${mob ? m[0] : m.slice(0, 3)}</span>`)}</div></div>${
+    aberto &&
+    html`<div class="mt-abre flex flex-wrap gap-2 mt-3">${aberto.l.map(g => html`<button key=${g.id} class="chip" onClick=${() => abrir(g.id)}><i class="w-2 h-2 rounded-full flex-none" style=${{background: corDaArea(g.cat)}}></i>${br_(g.due).slice(0, 5)} · ${g.title || 'Sem título'}</button>`)}</div>`
+  }</div>`;
+}
+
 // ===== js/abas/metas.js =====
 // Aba Metas.
 
+const soma1 = (n, um, mais) => [n, '', n === 1 ? um : mais];
+
+// A palavra do título vai trocando
+function Gira({l}) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (l.length < 2 || semAnimacao()) return;
+    const q = setInterval(() => setI(x => x + 1), 2200);
+    return () => clearInterval(q);
+  }, [l.length]);
+  return html`<i key=${i} class=${l.length > 1 ? 'mt-gira' : ''}>${l[i % (l.length || 1)] || 'como eu quiser'}</i>`;
+}
+function Sentimentos({l, set}) {
+  const [t, setT] = useState('');
+  return html`<div><div class="flex flex-wrap gap-1">${l.map((x, i) => html`<button key=${x} class="mt-sent serif" style=${{animationDelay: i * 60 + 'ms'}} title="Tirar" aria-label=${'Tirar ' + x} onClick=${() => set(l.filter(y => y !== x))}>${x}</button>`)}</div><form class="flex gap-1 mt-2" onSubmit=${e => {
+    e.preventDefault();
+    const x = t.trim().toLowerCase();
+    if (x && !l.includes(x)) set([...l, x]);
+    setT('');
+  }}><input class="in flex-1 w-full" maxLength="24" aria-label="Novo sentimento" placeholder="Um sentimento" value=${t} onChange=${e => setT(e.target.value)}/><button class="mt-mais" aria-label="Adicionar sentimento"><${I} n="Plus" s=${16}/></button></form></div>`;
+}
+
 function Goals({s, up}) {
-  const cats = ['Saúde', 'Carreira/Estudos', 'Financeiro', 'Pessoal', 'Autocuidado'];
-  const ed = (id, k, v) =>
+  const [vivo, setVivo] = useState(null), // área sendo arrastada
+    [sel, setSel] = useState(null), // área escolhida
+    [aberta, setAberta] = useState(null),
+    [ir, setIr] = useState(null),
+    [festa, setFesta] = useState(null),
+    [msg, setMsg] = useState('');
+  const metas = s.goals,
+    sent = s.sent || [],
+    vals = Object.fromEntries(AREAS.map(([k]) => [k, +(s.roda?.[k] ?? 50)])),
+    lista = metas.filter(g => !sel || g.cat === sel),
+    media = metas.length ? Math.round(metas.reduce((t, g) => t + pctMeta(g), 0) / metas.length) : 0,
+    prontas = metas.filter(g => pctMeta(g) === 100).length;
+  const numeros = [
+    soma1(metas.length - prontas, 'meta andando', 'metas andando'),
+    soma1(prontas, 'concluída', 'concluídas'),
+    soma1(
+      metas.reduce((t, g) => t + passosFeitos(g), 0),
+      'passo feito',
+      'passos feitos',
+    ),
+    [media, '%', 'do caminho'],
+  ];
+  useEffect(() => {
+    if (!festa) return;
+    const q = setTimeout(() => setFesta(null), 1500);
+    return () => clearTimeout(q);
+  }, [festa]);
+  useEffect(() => {
+    if (ir) document.getElementById('meta-' + ir.id)?.scrollIntoView({behavior: semAnimacao() ? 'auto' : 'smooth', block: 'center'});
+  }, [ir]);
+  const ed = (g, o) => {
+    if (pctMeta(g) < 100 && pctMeta({...g, ...o}) === 100 && !semAnimacao()) setFesta({id: g.id});
     up(x => {
-      x.goals.find(g => g.id === id)[k] = v;
+      Object.assign(x.goals.find(y => y.id === g.id), o);
     });
-  return html`<div class="space-y-4"><div class="flex flex-wrap gap-2">${cats.map(
-    c =>
-      html`<button key=${c} class="chip" onClick=${() =>
-        up(x => {
-          x.goals.push({id: uid(), cat: c, title: 'Nova meta', due: '2027-12-31', steps: []});
-        })}><${I} n="Plus" s=${14}/>${c}</button>`,
-  )}</div>
- <div class="grid lg:grid-cols-2 gap-4 items-start">${s.goals.map(
-   g =>
-     html`<${Card} key=${g.id}><div class="flex flex-wrap gap-2 mb-3"><input class="in flex-1 basis-full font-bold" aria-label="Título" value=${g.title} onChange=${e => ed(g.id, 'title', e.target.value)}/><select class="in" value=${g.cat} onChange=${e => ed(g.id, 'cat', e.target.value)}>${cats.map(c => html`<option key=${c}>${c}</option>`)}</select><${In} type="date" v=${g.due} set=${v => ed(g.id, 'due', v)}/><button class="chip ml-auto" onClick=${() =>
-       up(x => {
-         x.goals = x.goals.filter(y => y.id !== g.id);
-       })}>Excluir meta</button></div><div class="flex gap-3 items-center mb-2"><${Anel} v=${g.steps.length ? (g.steps.filter(x => x.ok).length / g.steps.length) * 100 : 0}/><p class="serif text-xl">${g.due ? prazo(HOJE, g.due) : 'Sem prazo'}</p></div><${Rows} list=${g.steps} label="Adicionar passo" set=${v => ed(g.id, 'steps', v)} f=${[['n', 'Micro-passo']]} lead=${t =>
-       html`<input type="checkbox" checked=${!!t.ok} onChange=${() =>
-         ed(
-           g.id,
-           'steps',
-           g.steps.map(y => (y.id === t.id ? {...y, ok: !y.ok} : y)),
-         )}/>`}/><//>`,
- )}</div></div>`;
+  };
+  const muda = (k, v) =>
+    up(x => {
+      x.roda = {...x.roda, [k]: v};
+    });
+  const abrir = id => {
+    if (sel && metas.find(g => g.id === id)?.cat !== sel) setSel(null);
+    setAberta(id);
+    setIr({id});
+  };
+  const nova = () => {
+    const id = uid();
+    up(x => {
+      x.goals.unshift({id, cat: sel || 'Pessoal', title: 'Nova meta', due: '2027-12-31', steps: []});
+    });
+    setAberta(id);
+    setIr({id});
+  };
+  const checkin = async () => {
+    const t = [
+      'Oi! Vamos fazer meu check-in do mês? Me ajude a ver o que está andando, comemorar e ajustar o próximo mês. Faça uma pergunta de cada vez.',
+      '',
+      'Minhas metas de 2027:',
+      ...metas.map(g => `- ${g.title} (${g.cat}): ${pctMeta(g)}%${g.due ? ', até ' + br_(g.due) : ''}`),
+      '',
+      'Roda da vida: ' + AREAS.map(([k, n]) => n + ' ' + vals[k] + '%').join(', '),
+      ...(sent.length ? ['Como eu quero que 2027 seja: ' + sent.join(', ')] : []),
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(t);
+      setMsg('Mensagem copiada. Cole em uma conversa nova no Claude.');
+    } catch (e) {
+      setMsg('Não consegui copiar neste navegador.');
+    }
+  };
+  const vira = id => setAberta(aberta === id ? null : id);
+  const editor = g => html`<div class="mt-abre space-y-2 pt-3"><input class="in w-full font-bold" aria-label="Título" value=${g.title} onChange=${e => ed(g, {title: e.target.value})}/><div class="grid grid-cols-2 gap-2"><select class="in" aria-label="Área" value=${g.cat} onChange=${e => {
+    ed(g, {cat: e.target.value});
+    setSel(null);
+  }}>${AREAS.map(([k]) => html`<option key=${k}>${k}</option>`)}</select><${In} type="date" aria-label="Prazo" v=${g.due} set=${v => ed(g, {due: v})}/></div>
+  <${Rows} list=${g.steps} label="Adicionar passo" set=${v => ed(g, {steps: v})} f=${[['n', 'Micro-passo']]} lead=${t => html`<input type="checkbox" aria-label="Passo feito" checked=${!!t.ok} onChange=${() => ed(g, {steps: g.steps.map(y => (y.id === t.id ? {...y, ok: !y.ok} : y))})}/>`}/><${Confirma} texto="Excluir meta" pergunta="Confirmar exclusão?" fn=${() =>
+    up(x => {
+      x.goals = x.goals.filter(y => y.id !== g.id);
+    })}/></div>`;
+  const cartao = (g, i) => {
+    const v = pctMeta(g),
+      c = corDaArea(g.cat),
+      n = g.steps.length;
+    return html`<section key=${g.id} id=${'meta-' + g.id} data-meta class=${'card mt-entra relative ' + (aberta === g.id ? 'sm:col-span-2' : '')} style=${{animationDelay: i * 70 + 'ms'}}>${festa?.id === g.id && html`<${Petalas}/>`}<div class="flex gap-3 items-start"><div class="flex-1 min-w-0"><p class="text-xs">${g.cat}</p><button class="serif text-2xl text-left leading-tight break-words max-w-full" aria-expanded=${aberta === g.id} onClick=${() => vira(g.id)}>${g.title || 'Sem título'}</button></div><${AnelMeta} v=${v} c=${c}/></div><p class="text-xs my-2">${v === 100 ? 'concluída' : g.due ? prazo(HOJE, g.due) : 'sem prazo'}</p>${
+      n
+        ? html`<button class="w-full text-left" aria-label="Ver passos" onClick=${() => vira(g.id)}><${BarraFixa} v=${v} c=${c}/><span class="text-xs">${passosFeitos(g)} de ${n} ${n === 1 ? 'passo' : 'passos'}</span></button>`
+        : html`<${Regua} v=${v} c=${c} rotulo=${'Andamento: ' + g.title} muda=${x => ed(g, {pct: x})}/>`
+    }${aberta === g.id && editor(g)}</section>`;
+  };
+  return html`<div class="space-y-4"><div class="flex flex-wrap items-end gap-3"><h2 class="text-4xl flex-1 basis-72">Em 2027 eu vou ser <span class="text-[#C9184A]"><${Gira} l=${sent}/></span></h2><button class="btn mt-escuro" onClick=${checkin}><${I} n="MessageCircleHeart" s=${16}/>Começar meu check-in do mês</button></div>${msg && html`<p role="status" class="text-sm font-bold text-[#C9184A]">${msg}</p>`}
+ <${Card}><div class="flex items-center gap-3 mb-1"><h3 class="text-lg flex-1">Meu caminho em 2027</h3><button class="btn" onClick=${nova}><${I} n="Plus" s=${16}/>Nova meta</button></div><${LinhaDoAno} metas=${metas} sel=${sel} abrir=${abrir}/><//>
+ <div class="grid lg:grid-cols-[320px_minmax(0,1fr)] gap-4 items-start"><div class="space-y-4 min-w-0"><${Card} t="Roda da vida"><${Aneis} vals=${vals} sel=${sel} setSel=${setSel} vivo=${vivo}/><p class="text-xs text-center my-2">Toque em um anel para ver só as metas daquela área.</p>${AREAS.map(([k, n, c]) => {
+   const v = vivo?.k === k ? vivo.v : vals[k];
+   return html`<label key=${k} class="flex items-center gap-2 py-1 text-sm"><i class="w-2 h-2 rounded-full flex-none" style=${{background: c}}></i><span class="w-[86px] flex-none">${n}</span><${Regua} v=${vals[k]} c=${c} rotulo=${n} muda=${x => muda(k, x)} aoVivo=${x => setVivo(x == null ? null : {k, v: x})}/><span class="w-10 text-right tabular-nums">${v}%</span></label>`;
+ })}<//><${Card} t="Como 2027 vai ser"><${Sentimentos} l=${sent} set=${l =>
+    up(x => {
+      x.sent = l;
+    })}/><//></div>
+ <div class="space-y-3 min-w-0"><div class="flex flex-wrap gap-x-6 gap-y-1">${numeros.map(([v, u, l], i) => html`<p key=${i} class="text-sm"><b class="serif text-3xl font-normal text-[#C9184A] mr-1"><${Conta} v=${v} u=${u}/></b>${l}</p>`)}</div><div class="flex flex-wrap gap-2"><button class=${'chip ' + (sel ? '' : 'on')} aria-pressed=${!sel} onClick=${() => setSel(null)}>Todas</button>${AREAS.map(([k, n]) => html`<button key=${k} class=${'chip ' + (sel === k ? 'on' : '')} aria-pressed=${sel === k} onClick=${() => setSel(sel === k ? null : k)}>${n}</button>`)}</div>
+ ${!lista.length && html`<p class="text-sm">Nenhuma meta aqui ainda. Toque em Nova meta para começar.</p>`}<div class="grid sm:grid-cols-2 gap-3 items-start" key=${sel || 'todas'}>${lista.map(cartao)}</div></div></div></div>`;
 }
 
 // ===== js/abas/saude.js =====

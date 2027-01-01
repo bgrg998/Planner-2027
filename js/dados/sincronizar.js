@@ -4,6 +4,7 @@ import {html, useEffect, useState} from '../base/react.js';
 import {Card} from '../componentes/basicos.js';
 import {SUPABASE_KEY, SUPABASE_URL} from '../config.js';
 import {SEED} from './dados-iniciais.js';
+import {semRotinas} from './salvar.js';
 
 export const nuvem = SUPABASE_URL && SUPABASE_KEY ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 export const lerMeta = () => {
@@ -43,7 +44,7 @@ export function Sync({s, setS}) {
         guarda(v, cur);
       } else if (r.data.v !== meta.v) {
         if (cur !== meta.base) localStorage.setItem('planner2027_copia', cur);
-        const novo = {...SEED, ...r.data.dados};
+        const novo = {...SEED, ...semRotinas(r.data.dados)};
         atual.current = novo;
         setS(novo);
         guarda(r.data.v, JSON.stringify(novo));

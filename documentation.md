@@ -143,6 +143,18 @@ O medidor aparece na aba **Sono**, no **Início** e no modo Baixa Energia.
 
 O desenho fica em `js/componentes/medidor-sono.js`.
 
+## Metas
+
+- **O que entra:** só o que tem fim. Rotinas ficam na aba **Hábitos**.
+- **Linha do ano:** um coração na data de cada meta. Tocar nele abre a meta. Datas muito próximas dividem o mesmo coração, com um número.
+- **Roda da vida:** seis anéis, um por área. Tocar em um anel mostra só as metas daquela área. As barras ajustam a porcentagem, que é uma nota pessoal e não vem das metas.
+- **Porcentagem da meta:** com passos, vem dos passos feitos. Sem passos, vem da barra de arrastar.
+- **Editar e excluir:** tocar no nome da meta.
+- **Como 2027 vai ser:** as palavras aparecem no título, uma de cada vez. Tocar em uma palavra tira da lista.
+- **Check-in do mês:** copia uma mensagem com as metas para colar em uma conversa nova no Claude. Nada é enviado sozinho.
+
+Nos dados: `roda` (áreas), `sent` (palavras) e `pct`, em cada meta. As áreas e os desenhos ficam em `js/componentes/progresso-metas.js`. Área nova também entra em `js/assistente/acoes.js`.
+
 ## Google Calendar
 
 O menu **Calendário** tem uma tela só: a semana (ou o mês) e, ao lado, o dia escolhido. Em tela estreita, o dia fica embaixo.

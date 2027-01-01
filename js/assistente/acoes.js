@@ -136,7 +136,7 @@ export function aplica(x, a) {
     });
   if (a.tipo === 'meta')
     return em('goals', {
-      cat: um(a.categoria, ['Pessoal', 'Saúde', 'Carreira/Estudos', 'Financeiro', 'Autocuidado']),
+      cat: um(a.categoria, ['Pessoal', 'Saúde', 'Carreira/Estudos', 'Financeiro', 'Amor', 'Autocuidado']),
       title: n,
       due: isData(date) ? date : '2027-12-31',
       steps: [],

@@ -203,20 +203,21 @@ export const SEED = {
     'Na fila',
   ]),
   livros: R('n fmt pag micro', ['Livro de exemplo', 'E-book', 'Página 1', '5 páginas por dia']),
+  // Metas: como está cada área da vida (em %) e como 2027 vai ser
+  roda: {Saúde: 50, 'Carreira/Estudos': 50, Financeiro: 50, Amor: 50, Pessoal: 50, Autocuidado: 50},
+  sent: ['radiante', 'calma', 'livre', 'leve', 'amada', 'inspirada', 'forte', 'segura'],
   goals: [
-    ['Saúde', 'Treinar 4x por semana', '2027-06-30', ['Montar a ficha', 'Completar o 1º mês', 'Reavaliar as cargas']],
     [
       'Financeiro',
       'Criar reserva de emergência',
       '2027-12-31',
       ['Definir o valor', 'Automatizar aporte', 'Chegar a 50%'],
     ],
-    ['Autocuidado', 'Rotina de skincare constante', '2027-03-31', ['Escolher produtos', '30 dias seguidos']],
-  ].map(([cat, title, due, s], i) => ({
+  ].map(([cat, title, due, s]) => ({
     id: uid(),
     cat,
     title,
     due,
-    steps: s.map((n, j) => ({id: uid(), n, ok: !i && !j})),
+    steps: s.map(n => ({id: uid(), n, ok: false})),
   })),
 };
