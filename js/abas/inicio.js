@@ -8,6 +8,7 @@ import {sum} from '../base/formatos.js';
 import {html} from '../base/react.js';
 import {Anel, Bar, Card} from '../componentes/basicos.js';
 import {Clima} from '../componentes/clima.js';
+import {Agua} from '../componentes/hidratacao.js';
 import {checks, consEv, dia, fichaDe, ml, valeNoDia} from '../dados/calculos.js';
 
 export function Inicio({s, up, d, setD, go}) {
@@ -18,7 +19,6 @@ export function Inicio({s, up, d, setD, go}) {
     ex = s.plans[f] || [],
     fe = ex.filter(x => s.done[d]?.[x.id]).length,
     agenda = dia(s, d),
-    b = s.blk[d] || {},
     meta = +s.hidr.meta || 1,
     agua = ml(s, d),
     livro = s.livros[0],
@@ -34,11 +34,6 @@ export function Inicio({s, up, d, setD, go}) {
       .filter(g => g.due >= d)
       .sort((a, c) => a.due.localeCompare(c.due))
       .slice(0, 3);
-  const prox = s.hidr.horas
-      .split(',')
-      .map(x => x.trim())
-      .find(x => x && !b[x]),
-    n = s.hidr.horas.split(',').filter(x => x.trim()).length || 1;
   const humor = (k, v) =>
     up(x => {
       x.humor[d] = {...x.humor[d], [k]: v};
@@ -64,14 +59,7 @@ export function Inicio({s, up, d, setD, go}) {
         x.chk[d] = {...x.chk[d], [m.id]: !v};
       })}><span class="block text-2xl">${v ? '✓' : '💊'}</span>${m.n}<span class="block">${m.hora}</span></button>`;
   })}</div><//>
-  <${Card} t="Água"><div class="flex gap-4 items-center"><div class="w-16 h-24 border-2 border-[#C9184A] rounded-b-2xl flex items-end overflow-hidden flex-none" aria-hidden="true"><div class="w-full bg-[#FFB3C1]" style=${{height: Math.min(100, (agua / meta) * 100) + '%'}}></div></div><div><p class="serif text-3xl">${agua} ml</p><p class="text-sm mb-2">de ${meta} ml</p>${
-    prox
-      ? html`<button class="btn" onClick=${() =>
-          up(x => {
-            x.blk[d] = {...x.blk[d], [prox]: Math.ceil(meta / n)};
-          })}>Bebi a janela das ${prox}</button>`
-      : html`<p class="text-sm">Janelas concluídas.</p>`
-  }</div></div><//>
+  <${Agua} s=${s} up=${up} d=${d} curto=${true}/>
   <${Card} t="Alimentação"><div class="flex gap-4 items-center"><${Anel} label="Calorias" v=${(sum(food, 'kcal') / (+s.meta.kcal || 1)) * 100}/><div class="flex-1">${MAC.map(([k, l, u]) => html`<${Bar} key=${k} l=${l} v=${sum(food, k)} m=${+s.meta[k]}/>`)}</div></div><//>
   <${Card} t=${ex.length ? 'Treino ' + f : 'Dia de descanso'}>${ex.map(e => html`<p key=${e.id} class="flex justify-between text-sm border-b border-[var(--bd)] py-1"><span>${s.done[d]?.[e.id] ? '✓ ' : ''}${e.n}</span><span>${e.s}×${e.r} · ${e.kg} kg</span></p>`)}${ex.length > 0 && html`<button class="chip mt-2" onClick=${() => go(5)}>Abrir treino</button>`}<//>
   <${Card} t="Próximas metas">${metas.map(g => html`<p key=${g.id} class="flex justify-between gap-2 text-sm py-1 border-b border-[var(--bd)]"><span>${g.title}</span><b>${prazo(d, g.due)}</b></p>`)}${d <= '2027-06-15' && html`<p class="serif text-2xl mt-3">🎂 28 anos: ${prazo(d, '2027-06-15')}</p>`}<//>

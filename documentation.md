@@ -151,10 +151,23 @@ A aba tem a semana, um cartão por hábito, a água e o mês completo.
 - **Fita:** dias seguidos marcados se unem. O anel em volta da data mostra quanto do dia foi feito.
 - **Semana:** tocar na bolinha marca. Dias futuros ficam travados.
 - **Mês completo:** tocar ou arrastar para o lado. **Desfazer** volta a última marcação. A água marca sozinha quando a meta é batida.
+- **Água:** veja a parte **Água**, abaixo.
 - **Editar:** tocar no nome do item abre nome, cor, dias da semana e, conforme o grupo, produto, dosagem e horário.
 - **Sequência:** conta os dias feitos e só recomeça depois de duas faltas seguidas. Dia em que o hábito não vale não é falta.
 
 Nos dados, cada item pode ter `cor` e `dias` (0 = segunda). Os dois são opcionais: sem `dias`, o item vale todos os dias. A conta de **Hoje feito**, no Início, também segue os dias escolhidos (`valeNoDia`, em `js/dados/calculos.js`).
+
+## Água
+
+O cartão com o copo aparece em **Hábitos**, no **Início** (versão curta) e no modo Baixa Energia. Tudo é o mesmo registro.
+
+- **+ copo** e **+ garrafa:** somam 200 ml e 500 ml. Os tamanhos mudam em **Ajustar meta, horários e tamanhos**.
+- **Mudar a meta:** em **Hábitos**, no fim do cartão, abrir **Ajustar meta, horários e tamanhos** e digitar a **Meta diária (ml)**. Vale para todos os dias, inclusive os que já passaram.
+- **desfazer:** tira o último gole do dia.
+- **Horários:** a meta é dividida igualmente entre eles. Tocar marca ou desmarca.
+- **Verduras e proteína:** marcações do dia, só em **Hábitos**. Cada uma vale 10 XP, como um hábito, mas não entra no **Hoje feito**.
+
+O desenho fica em `js/componentes/hidratacao.js`. Nos dados, `blk` guarda os ml de cada dia: a chave é o horário ou, nos goles avulsos, `z` e a hora do toque. `hidr.copo` e `hidr.garrafa` são opcionais. As marcações de comida ficam em `chk` (`ag-verdura` e `ag-proteina`).
 
 ## Metas
 
@@ -276,6 +289,7 @@ Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em o
 - O arquivo único dentro do claude.ai.
 - Metas com a conta real: ver se as duas rotinas de exemplo sumiram e colar o check-in do mês em uma conversa do Claude.
 - Hábitos com a conta real: marcar no celular e ver a fita, o mês e as marcações antigas no computador.
+- Água com a conta real: marcar no Início e ver em Hábitos, no computador e no celular.
 
 ## Ideias para depois
 
