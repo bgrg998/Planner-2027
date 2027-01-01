@@ -2,6 +2,8 @@
 import {add, dt, hm, min, segunda} from '../base/datas.js';
 
 export const checks = s => [...s.am, ...s.pm, ...s.meds, ...s.habits];
+// Cada hábito pode valer só em alguns dias da semana (0 = segunda). Sem escolha, vale todos os dias.
+export const valeNoDia = (x, k) => !x.dias || x.dias.includes((dt(k).getDay() + 6) % 7);
 export function phase(s, d) {
   const {start, len, per} = s.cyc,
     L = +len || 28,

@@ -52,6 +52,7 @@ Só front-end: não há `npm`, build nem servidor próprio. O navegador lê os a
 `arquivo-unico/planner-2027.html` é o backup do app e a versão para usar no claude.ai, onde a conversa do Assistente funciona. Não edite esse arquivo: mude os arquivos em `js/` e gere de novo.
 
 Ele guarda o **app**, não os seus registros. Para os registros, use **Exportar Backup** no site.
+
 Onde ficam os dados:
 
 - **Registros do planner:** no navegador e, com login feito, no Supabase.
@@ -143,6 +144,18 @@ O medidor aparece na aba **Sono**, no **Início** e no modo Baixa Energia.
 
 O desenho fica em `js/componentes/medidor-sono.js`.
 
+## Hábitos
+
+A aba tem a semana, um cartão por hábito, a água e o mês completo.
+
+- **Fita:** dias seguidos marcados se unem. O anel em volta da data mostra quanto do dia foi feito.
+- **Semana:** tocar na bolinha marca. Dias futuros ficam travados.
+- **Mês completo:** tocar ou arrastar para o lado. **Desfazer** volta a última marcação. A água marca sozinha quando a meta é batida.
+- **Editar:** tocar no nome do item abre nome, cor, dias da semana e, conforme o grupo, produto, dosagem e horário.
+- **Sequência:** conta os dias feitos e só recomeça depois de duas faltas seguidas. Dia em que o hábito não vale não é falta.
+
+Nos dados, cada item pode ter `cor` e `dias` (0 = segunda). Os dois são opcionais: sem `dias`, o item vale todos os dias. A conta de **Hoje feito**, no Início, também segue os dias escolhidos (`valeNoDia`, em `js/dados/calculos.js`).
+
 ## Metas
 
 - **O que entra:** só o que tem fim. Rotinas ficam na aba **Hábitos**.
@@ -154,6 +167,8 @@ O desenho fica em `js/componentes/medidor-sono.js`.
 - **Check-in do mês:** copia uma mensagem com as metas para colar em uma conversa nova no Claude. Nada é enviado sozinho.
 
 Nos dados: `roda` (áreas), `sent` (palavras) e `pct`, em cada meta. As áreas e os desenhos ficam em `js/componentes/progresso-metas.js`. Área nova também entra em `js/assistente/acoes.js`.
+
+As metas de exemplo "Treinar 4x por semana" e "Rotina de skincare constante" eram rotinas e saem sozinhas ao abrir o planner (`semRotinas`, em `js/dados/salvar.js`). Se o nome ou os passos foram mudados, a meta fica.
 
 ## Google Calendar
 
@@ -259,6 +274,9 @@ Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em o
 - Google Calendar com a conta real: criar, arrastar e excluir um evento, enviar um compromisso do planner, e ver um evento criado no Google aparecer no planner.
 - Sincronização entre computador e celular.
 - O arquivo único dentro do claude.ai.
+- Metas com a conta real: ver se as duas rotinas de exemplo sumiram e colar o check-in do mês em uma conversa do Claude.
+- Hábitos com a conta real: marcar no celular e ver a fita, o mês e as marcações antigas no computador.
+
 ## Ideias para depois
 
 - Mostrar os eventos do Google na tela **Início**.

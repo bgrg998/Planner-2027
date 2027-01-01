@@ -8,10 +8,10 @@ import {sum} from '../base/formatos.js';
 import {html} from '../base/react.js';
 import {Anel, Bar, Card} from '../componentes/basicos.js';
 import {Clima} from '../componentes/clima.js';
-import {checks, consEv, dia, fichaDe, ml} from '../dados/calculos.js';
+import {checks, consEv, dia, fichaDe, ml, valeNoDia} from '../dados/calculos.js';
 
 export function Inicio({s, up, d, setD, go}) {
-  const all = checks(s),
+  const all = checks(s).filter(x => valeNoDia(x, d) || s.chk[d]?.[x.id]),
     ok = all.filter(x => s.chk[d]?.[x.id]).length,
     food = s.food[d] || [],
     f = fichaDe(s, d),

@@ -27,10 +27,11 @@ rodar(async () => {
   const aba = nome => menu(TABS.findIndex(t => t[0] === nome));
   aba('Hábitos').click();
   await W(200);
-  const antes = main().querySelector('input[type=checkbox]').checked;
-  main().querySelector('input[type=checkbox]').click();
+  const marca = () => main().querySelector('.hb-b:not(:disabled)').getAttribute('aria-pressed'),
+    antes = marca();
+  main().querySelector('.hb-b:not(:disabled)').click();
   await W(200);
-  ok('marcar hábito salva', main().querySelector('input[type=checkbox]').checked !== antes && Object.keys(salvo().chk).length > 0);
+  ok('marcar hábito salva', marca() !== antes && Object.keys(salvo().chk).length > 0);
   for (const [botao, titulo] of [['Ver evolução', 'Meu sono'], ['Abrir caderno', 'Minhas notas'], ['Abrir monitor', 'Monitor de bipolaridade']]) {
     aba('Início').click();
     await W(300);

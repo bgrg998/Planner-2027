@@ -19,31 +19,6 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-.q {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--bd);
-  background: #fff;
-  color: #fff;
-  font-weight: 700;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  display: block;
-}
-.q[aria-pressed="true"] {
-  background: #c9184a;
-  border-color: #c9184a;
-}
-@media (min-width: 768px) {
-  .q {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-  }
-}
 body {
   background: var(--bg);
   color: var(--tx);
@@ -272,10 +247,6 @@ main > * {
     color: #fff;
     font: 700 17px/24px sans-serif;
     text-align: center;
-  }
-  .q {
-    width: 44px;
-    height: 44px;
   }
 }
 /* Calendário */
@@ -740,6 +711,556 @@ main > * {
   font-size: 10px;
   line-height: 16px;
 }
+/* Hábitos */
+.hb {
+  --vazio: #ffe3e9;
+  --mola: cubic-bezier(.3,1.8,.5,1);
+}
+.hb > * {
+  margin-bottom: 16px;
+}
+.hb button {
+  min-width: 0;
+}
+.hb-topo h2 {
+  font-size: 44px;
+  line-height: 1.05;
+  color: #590d22;
+}
+.hb-topo p {
+  font-size: 14px;
+}
+.hb-semana {
+  position: relative;
+  padding: 18px 20px;
+}
+.hb-cab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.hb-cab > b {
+  flex: 1;
+  font-size: 16px;
+}
+.hb-linha {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) repeat(7,minmax(42px,62px)) 84px;
+  align-items: center;
+}
+.hb-heads {
+  font-size: 12px;
+  padding-bottom: 6px;
+}
+.hb-h {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.hb-h.hoje {
+  color: #c9184a;
+  font-weight: 700;
+}
+.hb-h.hoje small {
+  background: #c9184a;
+  color: #fff;
+}
+.hb-h2 {
+  text-align: center;
+}
+.hb-nome {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 5px 4px 5px 0;
+  justify-content: flex-start !important;
+}
+.hb-nome > i, .hb-cartao header > i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--c);
+}
+.hb-nome span {
+  min-width: 0;
+}
+.hb-nome b {
+  font-weight: 500;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.hb-nome small {
+  display: block;
+  font-size: 12px;
+}
+.hb-nome:hover b {
+  color: #c9184a;
+}
+.hb-cel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+.hb-b {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  animation: none !important;
+}
+.hb-b:disabled {
+  cursor: default;
+}
+.hb-b:disabled .hb-m {
+  opacity: .45;
+}
+.hb-b.livre:not([aria-pressed=true]) .hb-m {
+  opacity: .4;
+}
+.hb-m {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--vazio);
+  transition: box-shadow .2s, background-color .2s;
+  animation: hb-nasce .45s var(--mola) both;
+  animation-delay: calc(var(--i)*35ms + var(--l)*45ms);
+}
+.hb-b:hover:not(:disabled) .hb-m {
+  box-shadow: 0 0 0 3px #ffb3c1;
+}
+.hb-b.hoje .hb-m {
+  box-shadow: inset 0 0 0 2px #ffb3c1;
+}
+.hb-m path {
+  fill: none;
+  stroke: var(--k);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+[aria-pressed=true] > .hb-m path {
+  stroke-dashoffset: 0;
+}
+@keyframes hb-nasce { from { transform: scale(0); opacity: 0; } }
+.hb-seq {
+  justify-self: center;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  background: #fff0f3;
+  color: #a4133c;
+  border-radius: 99px;
+  padding: 4px 11px;
+  font-size: 13px;
+}
+.hb-seq b {
+  display: inline-block;
+  animation: hb-num .45s var(--mola);
+}
+@keyframes hb-num { from { transform: translateY(9px); opacity: 0; } }
+.hb-item {
+  border-radius: 14px;
+}
+.hb-item:has(.novo) .hb-seq svg {
+  animation: hb-fogo .7s ease .25s;
+  transform-origin: 50% 90%;
+}
+@keyframes hb-fogo { 30% { transform: scale(1.5) rotate(-9deg); } 60% { transform: scale(1.2) rotate(8deg); } }
+/* formulários */
+.hb-novo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+.hb-novo input {
+  flex: 1;
+  background: #fff0f3;
+  border-color: transparent;
+  padding: 9px 13px;
+  border-radius: 12px;
+}
+.hb-novo input::placeholder {
+  color: #8a5563;
+}
+.hb-paleta {
+  display: flex;
+}
+.hb-paleta button {
+  width: 28px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  animation: none;
+}
+.hb-paleta i {
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  background: var(--c);
+  transition: transform .25s var(--mola), box-shadow .2s;
+}
+.hb-paleta [aria-pressed=true] i {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c);
+}
+.hb-paleta button:hover i {
+  transform: scale(1.2);
+}
+.hb-edita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: end;
+  margin: 4px 0 10px;
+  padding: 12px 14px;
+  background: #fff5f7;
+  border-radius: 14px;
+  font-size: 12px;
+  animation: mt-entra .25s ease-out both;
+}
+.hb-edita label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 130px;
+}
+.hb-acoes {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.hb-acoes .chip {
+  background: #fff;
+}
+.hb-acoes .chip.on {
+  background: #c9184a;
+}
+/* cartões */
+.hb-cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(215px,1fr));
+  gap: 14px;
+}
+.hb-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: mt-entra .5s ease-out both;
+  animation-delay: calc(var(--l)*80ms + 150ms);
+  transition: transform .25s, box-shadow .25s;
+}
+.hb-cartao header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.hb-cartao header b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.hb-cartao p {
+  font-size: 12px;
+}
+.hb-lixo {
+  padding: 6px;
+  color: #a4133c;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 99px;
+}
+.hb-lixo:hover {
+  background: #fff0f3;
+}
+.hb-dias {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 4px;
+  margin-top: auto;
+}
+.hb-edita .hb-dias {
+  grid-template-columns: repeat(7,28px);
+}
+.hb-dias button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  justify-self: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff0f3;
+  color: #a4133c;
+}
+.hb-dias button[aria-pressed=true] {
+  background: #590d22;
+  color: #fff;
+  animation: none;
+}
+.hb svg .fundo {
+  fill: none;
+  stroke: var(--vazio);
+}
+.hb svg .anel {
+  fill: none;
+  stroke: var(--c,#c9184a);
+  stroke-linecap: round;
+  transition: stroke-dasharray .8s cubic-bezier(.2,.8,.2,1), opacity .2s;
+}
+/* festa */
+.hb-festa {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 14px;
+  pointer-events: none;
+}
+.hb-festa > span {
+  display: block;
+  transform: translateX(-50%);
+  background: #590d22;
+  color: #fff;
+  border-radius: 99px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  animation: hb-aviso 2.2s ease both;
+  white-space: nowrap;
+}
+@keyframes hb-aviso { 0% { opacity: 0; transform: translate(-50%,-12px) scale(.8); } 14%,82% { opacity: 1; transform: translate(-50%,0); } 100% { opacity: 0; transform: translate(-50%,-8px); } }
+@keyframes hb-enche { from { transform: scale(.3); } }
+@keyframes hb-risca { from { stroke-dashoffset: 24; } }
+/* Dias seguidos viram uma fita */
+.hb h4 {
+  font: 400 20px "Instrument Serif",serif;
+  color: #a4133c;
+  margin: 10px 0 2px;
+}
+.hb [aria-pressed=true] > .hb-m {
+  background: var(--c);
+  box-shadow: none;
+}
+.hb-fita {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  width: 100%;
+  height: 32px;
+  background: var(--c);
+  transform-origin: left;
+  animation: hb-estica .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes hb-estica { from { transform: scaleX(0); } }
+.hb-fita {
+  animation-delay: calc(var(--i)*35ms + var(--l)*45ms + 300ms);
+}
+.hb-fita.ja {
+  animation-delay: 0s;
+}
+.hb-h svg {
+  stroke-width: 3;
+}
+.hb-h text {
+  font-size: 12px;
+  stroke: none;
+  fill: currentColor;
+}
+.hb-mes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hb-mes svg {
+  flex: none;
+  stroke-width: 8;
+}
+.hb-mes text {
+  font-size: 21px;
+  stroke: none;
+  fill: currentColor;
+}
+.hb-mes .serif {
+  font-size: 22px;
+  line-height: 1.1;
+}
+@media (max-width: 768px) {
+  .hb-topo h2 {
+    font-size: 38px;
+  }
+  .hb-semana {
+    padding: 14px 12px;
+  }
+  .hb-linha {
+    grid-template-columns: repeat(7,1fr);
+  }
+  .hb-h1, .hb-h2 {
+    display: none;
+  }
+  .hb-nome {
+    grid-column: 1/6;
+  }
+  .hb-seq {
+    grid-column: 6/8;
+    order: 1;
+    justify-self: end;
+  }
+  .hb-cel {
+    order: 2;
+  }
+  .hb-b {
+    width: 44px;
+    height: 44px;
+  }
+  .hb-item {
+    padding-bottom: 6px;
+  }
+  .hb-novo {
+    flex-wrap: wrap;
+  }
+  .hb-novo input {
+    flex: 1 1 100%;
+  }
+  .hb-novo select {
+    flex: 1 1 100%;
+  }
+  .hb-novo .btn {
+    flex: 1;
+  }
+  .hb-paleta button {
+    width: 32px;
+    height: 44px;
+  }
+  .hb-cartoes {
+    grid-template-columns: 1fr;
+  }
+  .hb-dias button {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .hb-edita .hb-dias {
+    grid-template-columns: repeat(7,40px);
+    gap: 2px;
+  }
+  .hb-lixo {
+    min-width: 44px !important;
+  }
+}
+/* Mês completo */
+.hb-rola {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f1b9c5 transparent;
+}
+.hb-rola table {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.hb-rola th {
+  font-weight: 400;
+  font-size: 12px;
+  text-align: left;
+}
+.hb-rola .hb-h {
+  width: 44px;
+  padding: 6px 0;
+}
+.hb-rola h4 {
+  white-space: nowrap;
+}
+.hb-fixo {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  width: 170px;
+  min-width: 170px;
+  max-width: 170px;
+  padding-right: 12px;
+}
+.hb-col {
+  background: #fff0f3;
+}
+.hb-rola .hb-cel {
+  width: 44px;
+  height: 48px;
+}
+.hb-rola .hb-b {
+  touch-action: pan-y;
+}
+.hb-rola .hb-m {
+  animation: none;
+  transition: background-color .2s, transform .3s var(--mola), box-shadow .2s;
+}
+.hb-rola [aria-pressed=false] .hb-m {
+  transform: scale(.86);
+}
+.hb-rola .hb-b:disabled .hb-m {
+  opacity: 1;
+}
+.hb-rola .hb-fita {
+  animation-delay: 0s;
+}
+.hb-rola path {
+  transition: stroke-dashoffset .3s ease-out;
+}
+.hb-rola .hb-nome {
+  padding-bottom: 3px;
+}
+.hb-rola .hb-nome:hover b {
+  color: inherit;
+}
+.hb-barra {
+  height: 4px;
+  margin-left: 18px;
+  border-radius: 9px;
+  background: var(--vazio);
+  overflow: hidden;
+}
+.hb-barra i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--c);
+  transition: width .8s cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width: 768px) {
+  .hb-fixo {
+    width: 116px;
+    min-width: 116px;
+    max-width: 116px;
+    padding-right: 8px;
+  }
+  .hb-rola .hb-nome {
+    gap: 7px;
+  }
+  .hb-rola .hb-nome b {
+    font-size: 14px;
+  }
+  .hb-barra {
+    margin-left: 15px;
+  }
+}
 </style></head><body><div id="root"><p style="padding:24px">Carregando o Planner 2027… Se esta mensagem não sumir, abra no Chrome ou no Safari com internet. A pré-visualização de arquivos do celular não executa o app.</p></div>
 <script>
 function avisa(m){var r=document.getElementById('root');if(r&&!r.querySelector('main'))r.innerHTML='<p style="padding:24px"></p>',r.firstChild.textContent='O planner não conseguiu abrir: '+m+'. Envie esta mensagem para quem está ajustando o app.'}
@@ -945,6 +1466,8 @@ function Confirma({texto, pergunta, fn}) {
 // Contas feitas com os dados: ciclo, treino, água, sono e compromissos do dia.
 
 const checks = s => [...s.am, ...s.pm, ...s.meds, ...s.habits];
+// Cada hábito pode valer só em alguns dias da semana (0 = segunda). Sem escolha, vale todos os dias.
+const valeNoDia = (x, k) => !x.dias || x.dias.includes((dt(k).getDay() + 6) % 7);
 function phase(s, d) {
   const {start, len, per} = s.cyc,
     L = +len || 28,
@@ -4107,7 +4630,56 @@ function Orcamento({s, up, d}) {
 }
 
 // ===== js/abas/habitos.js =====
-// Aba Hábitos.
+// Aba Hábitos: semana, cartões e mês. Dias seguidos se unem em uma fita.
+
+const HB_CORES = [
+  ['#C9184A', 'cereja'],
+  ['#FF4D6D', 'rosa'],
+  ['#590D22', 'vinho'],
+  ['#FF758F', 'rosa médio'],
+  ['#A4133C', 'cereja escuro'],
+  ['#FFB3C1', 'rosa pastel'],
+];
+const HB_DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+// [chave nos dados, título, campos além do nome]
+const HB_GRUPOS = [
+  ['habits', 'Hábitos', []],
+  ['am', 'Skincare da manhã', [['p', 'Produto']]],
+  ['pm', 'Skincare da noite', [['p', 'Produto']]],
+  ['meds', 'Medicações e suplementos', [['dose', 'Dosagem'], ['hora', 'Horário', 'time']]],
+];
+const hbItens = s => HB_GRUPOS.flatMap(([key]) => s[key].map((x, i) => ({x, key, c: x.cor || HB_CORES[i % HB_CORES.length][0]})));
+// Cor do item e cor do ✓ em cima dela
+const hbTinta = c => ({'--c': c, '--k': c === '#FFB3C1' ? '#590D22' : '#fff'});
+// Parte feita do dia, de 0 a 1, contando só o que vale naquele dia
+const hbParte = (itens, k, feito) => {
+  const l = itens.filter(y => valeNoDia(y.x, k));
+  return l.length ? l.filter(y => feito(k, y.x.id)).length / l.length : 0;
+};
+// Conta os dias feitos. Só recomeça depois de duas faltas seguidas; hoje em aberto não é falta.
+function hbSequencia(s, x) {
+  let n = 0,
+    faltas = 0;
+  for (let k = HOJE, i = 0; i < 400 && faltas < 2; i++, k = add(k, -1)) {
+    if (s.chk[k]?.[x.id]) {
+      n++;
+      faltas = 0;
+    } else if (k !== HOJE && valeNoDia(x, k)) faltas++;
+  }
+  return n;
+}
+const HbMarca = () => html`<span class="hb-m"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;
+const HbAnelDia = ({v, n}) => html`<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="fundo"/><circle cx="18" cy="18" r="15.5" class="anel" pathLength="100" strokeDasharray=${v * 100 + ' 200'} style=${{opacity: v ? 1 : 0}} transform="rotate(-90 18 18)"/><text x="18" y="22.5" textAnchor="middle">${n}</text></svg>`;
+const HbPaleta = ({v, set}) => html`<div class="hb-paleta" role="group" aria-label="Cor">${HB_CORES.map(([c, n]) => html`<button key=${c} type="button" aria-label=${'Cor ' + n} aria-pressed=${v === c} style=${{'--c': c}} onClick=${() => set(c)}><i></i></button>`)}</div>`;
+function HbLixo({nome, fn}) {
+  const [q, setQ] = useState(false);
+  useEffect(() => {
+    if (!q) return;
+    const t = setTimeout(() => setQ(false), 3000);
+    return () => clearTimeout(t);
+  }, [q]);
+  return html`<button class="hb-lixo" aria-label=${(q ? 'Confirmar: excluir ' : 'Excluir ') + nome} onClick=${() => (q ? fn() : setQ(true))}>${q ? 'Excluir?' : html`<${I} n="Trash2" s=${15}/>`}</button>`;
+}
 
 function Grid({s, up, d, setD}) {
   const m = dt(d).getMonth(),
@@ -4117,7 +4689,7 @@ function Grid({s, up, d, setD}) {
     drag = React.useRef(null),
     box = React.useRef(null);
   useEffect(() => {
-    box.current.scrollLeft = Math.max(0, (+d.slice(8) - 3) * 42);
+    box.current.scrollLeft = Math.max(0, (+d.slice(8) - 3) * 44);
   }, [m]);
   const lock = (k, id) => id === 'agua' && aguaOk(s, k);
   const val = (k, id) => lock(k, id) || (pend[k + '|' + id] ?? !!s.chk[k]?.[id]);
@@ -4181,48 +4753,107 @@ function Grid({s, up, d, setD}) {
     write(hist[hist.length - 1]);
     setHist(hist.slice(0, -1));
   };
-  const rows = [...checks(s), {id: 'agua', n: 'Água (meta do dia)'}];
-  return html`<${Card} t="Mês completo" c="lg:col-span-2"><${MonthNav} d=${d} setD=${setD}/>
-  <div class="flex flex-wrap gap-2 mb-2"><button class="chip" aria-label="Dias anteriores" onClick=${() => box.current.scrollBy({left: -210})}>‹ Dias</button><button class="chip" aria-label="Próximos dias" onClick=${() => box.current.scrollBy({left: 210})}>Dias ›</button><button class="chip ml-auto text-xs" disabled=${!hist.length} style=${{opacity: hist.length ? 1 : 0.4}} onClick=${undo}>Desfazer último clique</button></div>
-  <div ref=${box} class="overflow-x-auto"><table class="text-sm" onPointerDown=${down} onPointerMove=${move} onPointerUp=${end} onPointerCancel=${cancel}><thead><tr><th class="sticky left-0 bg-white text-left min-w-[118px]">Hábito</th>${days.map(k => html`<th key=${k} class=${k === now ? 'text-[#C9184A] underline' : k === d ? 'text-[#FF4D6D]' : ''}>${+k.slice(8)}</th>`)}</tr></thead>
-  <tbody>${rows.map(c => {
-    const n = days.filter(k => val(k, c.id)).length,
-      pc = Math.round((n / days.length) * 100);
-    return html`<tr key=${c.id}><td class="sticky left-0 bg-white pr-2 max-w-[140px]">${c.n || 'Sem nome'}${s.am.includes(c) ? ' (manhã)' : s.pm.includes(c) ? ' (noite)' : ''}<div class="text-xs font-bold text-[#C9184A]">${n}/${days.length} (${pc}%)</div><div class="h-1 bg-[#FFB3C1]/40"><div class="h-1 bg-[#FF4D6D]" style=${{width: pc + '%'}}></div></div></td>${days.map(
-      k => {
-        const on = val(k, c.id);
-        return html`<td key=${k} class=${'p-[1px] ' + (k === now || k === d ? 'bg-[#FFB3C1]/50' : '')}><button class="q" data-k=${k} data-id=${c.id} disabled=${lock(k, c.id)} aria-pressed=${on} aria-label=${(c.n || 'Hábito') + ', dia ' + +k.slice(8)} onClick=${e => {
-          if (e.detail === 0) commit({[k + '|' + c.id]: !on});
-        }}>${on ? '✓' : ''}</button></td>`;
-      },
-    )}</tr>`;
-  })}</tbody></table></div>
-  <p class="text-xs mt-2">Toque para marcar ou arraste para o lado para pintar vários dias.</p><//>`;
+  const itens = hbItens(s);
+  const linha = ({x, c}) => {
+    const conta = days.filter(k => valeNoDia(x, k) || val(k, x.id)),
+      n = conta.filter(k => val(k, x.id)).length,
+      pc = conta.length ? Math.round((n / conta.length) * 100) : 0;
+    return html`<tr key=${x.id} style=${hbTinta(c)}><td class="hb-fixo"><div class="hb-nome"><i></i><span><b>${x.n || 'Sem nome'}</b><small>${n} de ${conta.length} · ${pc}%</small></span></div><div class="hb-barra"><i style=${{width: pc + '%'}}></i></div></td>${days.map((k, i) => {
+      const on = val(k, x.id);
+      return html`<td key=${k} class=${k === d ? 'hb-col' : ''}><div class="hb-cel">${on && days[i + 1] && val(days[i + 1], x.id) && html`<span class="hb-fita"></span>`}<button class=${'hb-b' + (k === now ? ' hoje' : '') + (valeNoDia(x, k) ? '' : ' livre')} data-k=${k} data-id=${x.id} disabled=${lock(k, x.id)} aria-pressed=${on} aria-label=${(x.n || 'Hábito') + ', dia ' + +k.slice(8)} onClick=${e => {
+        if (e.detail === 0) commit({[k + '|' + x.id]: !on});
+      }}><${HbMarca}/></button></div></td>`;
+    })}</tr>`;
+  };
+  const grupo = (t, l) => l.length > 0 && html`<tbody key=${t}><tr><th class="hb-fixo"><h4>${t}</h4></th><td colSpan=${days.length}></td></tr>${l.map(linha)}</tbody>`;
+  return html`<section class="card hb-mensal"><${MonthNav} d=${d} setD=${setD}/>
+  <div class="hb-cab"><b>Mês completo</b><button class="chip" disabled=${!hist.length} style=${{opacity: hist.length ? 1 : 0.4}} onClick=${undo}>Desfazer</button><button class="cal-seta cal-cheia" aria-label="Dias anteriores" onClick=${() => box.current.scrollBy({left: -220, behavior: 'smooth'})}>‹</button><button class="cal-seta cal-cheia" aria-label="Próximos dias" onClick=${() => box.current.scrollBy({left: 220, behavior: 'smooth'})}>›</button></div>
+  <div ref=${box} class="hb-rola"><table onPointerDown=${down} onPointerMove=${move} onPointerUp=${end} onPointerCancel=${cancel}><thead><tr><th class="hb-fixo">Hábito</th>${days.map(k => html`<th key=${k} class=${k === d ? 'hb-col' : ''}><div class=${'hb-h' + (k === now ? ' hoje' : '')}>${HB_DIAS[(dt(k).getDay() + 6) % 7]}<${HbAnelDia} v=${hbParte(itens, k, val)} n=${+k.slice(8)}/></div></th>`)}</tr></thead>
+  ${HB_GRUPOS.map(([key, t]) => grupo(t, itens.filter(y => y.key === key)))}${grupo('Água', [{x: {id: 'agua', n: 'Meta do dia'}, c: '#FF4D6D'}])}</table></div>
+  <p class="text-xs mt-3">Toque para marcar ou arraste para o lado para pintar vários dias.</p></section>`;
 }
+
 function Habits({s, up, d, setD}) {
-  const tick = (k, id) =>
-    html`<input type="checkbox" aria-label="Feito" checked=${!!s.chk[k]?.[id]} onChange=${() =>
-      up(x => {
-        x.chk[k] = {...x.chk[k], [id]: !x.chk[k]?.[id]};
-      })}/>`;
-  const sec = (t, key, f) =>
-    html`<${Card} t=${t}><${Rows} list=${s[key]} set=${v =>
-      up(x => {
-        x[key] = v;
-      })} f=${f} lead=${x => tick(d, x.id)}/><//>`;
-  const skin = [
-    ['n', 'Passo'],
-    ['p', 'Produto'],
-  ];
-  return html`<div class="grid lg:grid-cols-2 gap-4">${sec('Skincare da manhã', 'am', skin)}${sec('Skincare da noite', 'pm', skin)}${sec(
-    'Medicações e suplementos',
-    'meds',
-    [
-      ['n', 'Nome'],
-      ['dose', 'Dosagem', 'text', 'w-24'],
-      ['hora', 'Horário', 'time', 'w-28'],
-    ],
-  )}${sec('Hábitos gerais', 'habits', [['n', 'Hábito']])}
+  const [g, setG] = useState('habits'),
+    [cor, setCor] = useState(HB_CORES[0][0]),
+    [nome, setNome] = useState(''),
+    [edita, setEdita] = useState(''),
+    [novo, setNovo] = useState(''),
+    [festa, setFesta] = useState(0);
+  useEffect(() => {
+    if (!festa) return;
+    const t = setTimeout(() => setFesta(0), 2200);
+    return () => clearTimeout(t);
+  }, [festa]);
+  const seg = segunda(d),
+    esta = seg === segunda(HOJE),
+    sem = HB_DIAS.map((_, i) => add(seg, i)),
+    itens = hbItens(s),
+    feito = (k, id) => !!s.chk[k]?.[id];
+  const marca = (k, id) => {
+    const v = !feito(k, id);
+    setNovo(v ? k + id : '');
+    up(x => {
+      x.chk[k] = {...x.chk[k], [id]: v};
+    });
+    if (v && itens.every(y => y.x.id === id || !valeNoDia(y.x, k) || feito(k, y.x.id))) setFesta(Date.now());
+  };
+  const muda = (key, id, o) =>
+    up(x => {
+      x[key] = x[key].map(y => (y.id === id ? {...y, ...o} : y));
+    });
+  const apaga = (key, id) =>
+    up(x => {
+      x[key] = x[key].filter(y => y.id !== id);
+    });
+  const trocaDia = (key, x, i) => {
+    const l = x.dias || [0, 1, 2, 3, 4, 5, 6],
+      n = l.includes(i) ? l.filter(y => y !== i) : [...l, i].sort();
+    if (n.length) muda(key, x.id, {dias: n});
+  };
+  const cria = e => {
+    e.preventDefault();
+    if (!nome.trim()) return;
+    const id = uid();
+    up(x => {
+      x[g].push({id, n: nome.trim(), cor});
+    });
+    setNome('');
+    if (g !== 'habits') setEdita(id);
+  };
+  const dias = (key, x) => html`<div class="hb-dias" role="group" aria-label=${'Dias de ' + x.n}>${HB_DIAS.map((t, i) => html`<button key=${i} aria-label=${t} aria-pressed=${!x.dias || x.dias.includes(i)} onClick=${() => trocaDia(key, x, i)}>${t[0]}</button>`)}</div>`;
+  const linha = ({x, key, c}, li) => {
+    const n = hbSequencia(s, x),
+      extras = HB_GRUPOS.find(y => y[0] === key)[2];
+    return html`<div key=${x.id} class="hb-item" style=${{...hbTinta(c), '--l': li}}><div class="hb-linha">
+      <button class="hb-nome" aria-expanded=${edita === x.id} onClick=${() => setEdita(edita === x.id ? '' : x.id)}><i></i><span><b>${x.n || 'Sem nome'}</b>${extras.length > 0 && html`<small>${[x.hora, x.dose, x.p].filter(Boolean).join(' · ')}</small>`}</span></button>
+      ${sem.map((k, i) => {
+        const on = feito(k, x.id),
+          prox = sem[i + 1];
+        return html`<div key=${k} class="hb-cel">${on && prox && feito(prox, x.id) && html`<span class=${'hb-fita' + (novo === k + x.id || novo === prox + x.id ? ' ja' : '')} style=${{'--i': i}}></span>`}<button class=${'hb-b' + (novo === k + x.id ? ' novo' : '') + (k === HOJE ? ' hoje' : '') + (valeNoDia(x, k) ? '' : ' livre')} style=${{'--i': i}} disabled=${k > HOJE} aria-pressed=${on} aria-label=${(x.n || 'Hábito') + ', ' + HB_DIAS[i] + ' ' + +k.slice(8)} onClick=${() => marca(k, x.id)}><${HbMarca}/></button></div>`;
+      })}
+      <div class="hb-seq" title="Dias feitos em sequência"><${I} n="Flame" s=${14}/><b key=${n}>${n}</b></div></div>
+      ${edita === x.id && html`<div class="hb-edita"><label>Nome<${In} v=${x.n} set=${v => muda(key, x.id, {n: v})}/></label>${extras.map(([f, l, t]) => html`<label key=${f}>${l}<${In} v=${x[f]} type=${t || 'text'} set=${v => muda(key, x.id, {[f]: v})}/></label>`)}<div><span>Cor</span><${HbPaleta} v=${c} set=${v => muda(key, x.id, {cor: v})}/></div><div><span>Dias</span>${dias(key, x)}</div><div class="hb-acoes"><${Confirma} texto="Excluir" pergunta="Excluir mesmo?" fn=${() => apaga(key, x.id)}/><button class="btn" onClick=${() => setEdita('')}>Pronto</button></div></div>`}</div>`;
+  };
+  const ini = add(segunda(HOJE), -28),
+    cinco = Array.from({length: 35}, (_, i) => add(ini, i)),
+    mes = Array.from({length: +HOJE.slice(8)}, (_, i) => HOJE.slice(0, 8) + String(i + 1).padStart(2, '0'));
+  const cartao = ({x, key, c}, li) => {
+    const conta = mes.filter(k => valeNoDia(x, k) || feito(k, x.id)),
+      n = conta.filter(k => feito(k, x.id)).length,
+      pc = conta.length ? Math.round((n / conta.length) * 100) : 0;
+    return html`<section key=${x.id} class="card hb-cartao" style=${{...hbTinta(c), '--l': li}}><header><i></i><b>${x.n || 'Sem nome'}</b><${HbLixo} nome=${x.n} fn=${() => apaga(key, x.id)}/></header>
+    <div class="hb-mes"><svg width="74" height="74" viewBox="0 0 80 80" role="img" aria-label=${pc + '% no mês'}><circle cx="40" cy="40" r="33" class="fundo"/><circle cx="40" cy="40" r="33" class="anel" pathLength="100" strokeDasharray=${pc + ' 200'} style=${{opacity: pc ? 1 : 0}} transform="rotate(-90 40 40)"/><text x="40" y="47" textAnchor="middle" class="serif">${pc}%</text></svg><div><b class="serif">${n} de ${conta.length}</b><p>${conta.length === 1 ? 'dia' : 'dias'} neste mês</p><p>${cinco.filter(k => feito(k, x.id)).length} em 5 semanas</p></div></div>${dias(key, x)}</section>`;
+  };
+  return html`<div class="hb">
+  <div class="hb-topo"><h2>Hábitos</h2><p>Sequências gentis: faltar um dia não apaga o que você já fez.</p></div>
+  <section class="card hb-semana">${festa > 0 && html`<div class="hb-festa" role="status"><span>Dia completo!</span><div class="mt-festa">${Array.from({length: 16}, (_, i) => html`<i key=${i} style=${{'--a': i * 22.5 + 'deg', '--d': (isM() ? 30 + (i % 4) * 14 : 60 + (i % 4) * 22) + 'px', background: HB_CORES[i % 6][0]}}></i>`)}</div></div>`}
+    <div class="hb-cab"><b>${esta ? 'Esta semana' : 'Semana de ' + seg.slice(8) + '/' + seg.slice(5, 7)}</b><button class="cal-seta cal-cheia" aria-label="Semana anterior" onClick=${() => setD(add(seg, -7) < '2027' ? '2027-01-01' : add(seg, -7))}>‹</button>${!esta && html`<button class="chip" onClick=${() => setD(HOJE)}>Hoje</button>`}<button class="cal-seta cal-cheia" aria-label="Próxima semana" onClick=${() => setD(add(seg, 7))}>›</button></div>
+    <div class="hb-linha hb-heads"><span class="hb-h1">Hábito</span>${sem.map((k, i) => html`<div key=${k} class=${'hb-h' + (k === HOJE ? ' hoje' : '')}>${HB_DIAS[i]}<${HbAnelDia} v=${hbParte(itens, k, feito)} n=${+k.slice(8)}/></div>`)}<span class="hb-h2">Sequência</span></div>
+    ${HB_GRUPOS.map(([key, t]) => html`<div key=${key}><h4>${t}</h4>${itens.map((y, i) => y.key === key && linha(y, i))}</div>`)}
+    <form class="hb-novo" onSubmit=${cria}><select class="in" aria-label="Grupo" value=${g} onChange=${e => setG(e.target.value)}>${HB_GRUPOS.map(([k, t]) => html`<option key=${k} value=${k}>${t}</option>`)}</select><input class="in" aria-label="Novo item" placeholder=${g === 'habits' ? 'Novo hábito, ex.: alongar 10 minutos' : 'Novo item'} value=${nome} onChange=${e => setNome(e.target.value)}/><${HbPaleta} v=${cor} set=${setCor}/><button class="btn"><${I} n="Plus" s=${15}/>Adicionar</button></form>
+  </section>
+  <div class="hb-cartoes">${itens.filter(y => y.key === 'habits').map(cartao)}</div>
   <${Agua} s=${s} up=${up} d=${d}/>
   <${Grid} s=${s} up=${up} d=${d} setD=${setD}/></div>`;
 }
@@ -4231,7 +4862,7 @@ function Habits({s, up, d, setD}) {
 // Aba Início.
 
 function Inicio({s, up, d, setD, go}) {
-  const all = checks(s),
+  const all = checks(s).filter(x => valeNoDia(x, d) || s.chk[d]?.[x.id]),
     ok = all.filter(x => s.chk[d]?.[x.id]).length,
     food = s.food[d] || [],
     f = fichaDe(s, d),
