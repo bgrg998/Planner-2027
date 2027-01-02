@@ -2148,6 +2148,564 @@ main > * {
     font-size: 28px;
   }
 }
+/* Ciclo */
+.cc button {
+  min-width: 0;
+  min-height: 0;
+}
+.cc-pagina > * {
+  margin-bottom: 16px;
+}
+.cc h3 {
+  color: #590d22;
+}
+.cc h4 {
+  font: 400 21px "Instrument Serif",serif;
+  color: #590d22;
+}
+.cc h5 {
+  font-weight: 700;
+  font-size: 14px;
+  color: #a4133c;
+  margin: 0 0 8px;
+}
+.cc-colunas {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+  gap: 16px;
+  align-items: start;
+}
+.cc-lado {
+  display: grid;
+  gap: 16px;
+}
+.cc-obs {
+  font-size: 12.5px;
+  margin-top: 12px;
+}
+.cc-aviso {
+  font-size: 14px;
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #ffe3e9;
+  color: #590d22;
+  font-weight: 700;
+  animation: cc-entra .35s ease;
+}
+.cc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cc-nav h3 {
+  font-size: 28px!important;
+}
+.cc :disabled {
+  opacity: .35;
+}
+.cc-mes button {
+  position: relative;
+  animation: cc-surge .4s both;
+  animation-delay: calc(var(--i)*12ms);
+}
+@keyframes cc-surge {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.9);
+  }
+}
+.cc-mes q {
+  position: absolute;
+  quotes: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 9px;
+  background: #c9184a;
+}
+.cc-mes q::before, .cc-mes q::after {
+  content: none;
+}
+.cc-mes button {
+  aspect-ratio: 1;
+  border-radius: 99px;
+  font-size: 14px;
+  width: 100%;
+  max-width: 44px;
+  margin: auto;
+}
+.cc-mes q {
+  left: calc(50% - 2.5px);
+  bottom: 3px;
+}
+.cc [data-fase="Menstrual"] {
+  --f: #ffe0e7;
+  --t: #a4133c;
+}
+.cc [data-fase="Fértil"] {
+  --f: #ffc4d0;
+  --t: #590d22;
+}
+.cc [data-fase="Ovulação"] {
+  --f: #590d22;
+  --t: #fff;
+}
+.cc-mes button {
+  background: var(--f,transparent);
+  color: var(--t,inherit);
+}
+.cc-mes [data-fase="Menstrual"]:not(.real) {
+  box-shadow: inset 0 0 0 1.5px #f4557a66;
+}
+.cc-mes .real {
+  background: #c9184a;
+  color: #fff;
+}
+.cc-mes .real q, .cc-mes [data-fase="Ovulação"] q {
+  background: #fff;
+}
+.cc-mes [aria-current] {
+  outline: 2.5px solid #ff4d6d;
+  outline-offset: 2px;
+}
+.cc-mes button:hover {
+  filter: brightness(.97);
+}
+.cc-gota {
+  animation: cc-pinga .6s cubic-bezier(.3,1.4,.6,1) both;
+  animation-delay: calc(var(--i)*.09s + .1s);
+}
+@keyframes cc-pinga {
+  from {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+.cc-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+.cc-leg span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cc-leg i {
+  width: 12px;
+  height: 12px;
+  border-radius: 9px;
+}
+.cc-leg .p {
+  width: 6px;
+  height: 6px;
+  background: #c9184a;
+}
+@keyframes cc-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.cc-chance {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.cc-chance i {
+  width: 16px;
+  height: 7px;
+  border-radius: 9px;
+  background: #ffe0e7;
+}
+.cc-chance i:last-of-type {
+  margin-right: 6px;
+}
+.cc-chance i:first-child, .cc-chance[data-c="média"] i:nth-child(2), .cc-chance[data-c="alta"] i {
+  background: #c9184a;
+}
+.cc-bloco {
+  background: #fff;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.cc-dois {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cc-marco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 99px;
+  background: #ffe3e9;
+  color: #a4133c;
+  font-weight: 700;
+  transition: .25s;
+}
+.cc-marco.fim {
+  background: #f6e6ea;
+  color: #590d22;
+}
+.cc-marco.claro {
+  background: #fff5f7;
+}
+.cc-marco[aria-pressed=true] {
+  background: #c9184a;
+  color: #fff;
+  animation: cc-toque .4s ease;
+}
+.cc-marco.fim[aria-pressed=true] {
+  background: #590d22;
+}
+@keyframes cc-toque {
+  40% {
+    transform: scale(.93);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+}
+.cc-pils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cc-pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 15px 5px 6px;
+  border-radius: 99px;
+  background: #fff0f3;
+  font-size: 14.5px;
+  transition: .25s;
+  text-align: left;
+}
+.cc-pil>i {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  background: #ffe0e7;
+  font-style: normal;
+  color: #c9184a;
+}
+.cc-pil[aria-pressed=true] {
+  background: #c9184a;
+  color: #fff;
+  animation: cc-toque .4s ease;
+}
+.cc-pil[aria-pressed=true]>i {
+  background: #fff;
+}
+.cc-pil[aria-pressed=true] .cc-gota {
+  animation-name: cc-pinga2;
+}
+@keyframes cc-pinga2 {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+.cc-pilha .carga {
+  transform-origin: 4px 0;
+}
+.cc-pil[aria-pressed=true] .carga {
+  animation: cc-carrega .7s ease;
+}
+@keyframes cc-carrega {
+  from {
+    transform: scaleX(0);
+  }
+}
+.cc-marco[aria-pressed=true] .cc-risco {
+  animation: cc-surge .5s both;
+  animation-delay: calc(var(--i)*.35s + .15s);
+}
+.cc-figs {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px 4px;
+}
+.cc-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.cc-fig span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 99px;
+  background: #fff0f3;
+  font-size: 27px;
+  transition: .25s;
+}
+.cc-fig small {
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cc-fig:hover span {
+  transform: scale(1.07);
+}
+.cc-fig[aria-pressed=true] span {
+  background: #ffb3c1;
+  box-shadow: 0 0 0 2.5px #c9184a;
+  animation: cc-salta .55s ease;
+}
+.cc-fig[aria-pressed=true] small {
+  font-weight: 700;
+  color: #a4133c;
+}
+@keyframes cc-salta {
+  30% {
+    transform: translateY(-9px) rotate(-9deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(7deg);
+  }
+}
+.cc-mais {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 0 0;
+  border-top: 1px solid var(--bd);
+  color: #a4133c;
+  font-weight: 700;
+}
+.cc-meus {
+  margin-top: 14px;
+}
+.cc-vezes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.cc-vezes span {
+  flex: 1;
+}
+.cc-vezes button {
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+  background: #ffe3e9;
+  color: #a4133c;
+  font-size: 20px;
+  line-height: 1;
+}
+.cc-vezes b {
+  min-width: 26px;
+  text-align: center;
+  font: 400 28px "Instrument Serif",serif;
+  color: #c9184a;
+  animation: cc-entra .25s;
+}
+.cc-grupo {
+  margin-bottom: 20px;
+}
+.cc-janela {
+  width: 540px;
+}
+.cc-topo {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  padding: 14px 16px 8px 60px;
+  text-align: center;
+}
+.cc-topo h3 {
+  font-size: 26px!important;
+}
+.cc-miolo {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 12px 16px 4px;
+  background: #fff8f9;
+  animation: ck-lado .3s ease-out;
+}
+.cc-janela .ck-pe {
+  padding-top: 12px;
+}
+.cc-hero {
+  text-align: center;
+}
+.cc-roda {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto 8px;
+}
+.cc-roda svg {
+  width: 100%;
+  overflow: visible;
+}
+.cc-conta {
+  cursor: pointer;
+  outline: none;
+  animation: cc-apar .4s both;
+  animation-delay: calc(var(--i)*25ms);
+}
+@keyframes cc-apar {
+  from {
+    opacity: 0;
+  }
+}
+.cc-conta:hover, .cc-conta:focus-visible {
+  filter: brightness(.88);
+}
+.cc-ponteiro {
+  transform-origin: 150px 150px;
+  transition: transform .9s cubic-bezier(.3,1.25,.5,1);
+  pointer-events: none;
+}
+.cc-onda {
+  fill: #ffc4d0;
+  transform-origin: 150px 150px;
+  animation: cc-onda 3.4s ease-out infinite;
+}
+.cc-onda.dois {
+  animation-delay: 1.7s;
+}
+@keyframes cc-onda {
+  from {
+    transform: scale(.94);
+    opacity: .7;
+  }
+  to {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+.cc-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: cc-entra .4s ease;
+}
+.cc-centro b {
+  font: 400 54px/1 "Instrument Serif",serif;
+  color: #c9184a;
+}
+.cc-centro span {
+  color: #590d22;
+  font-weight: 700;
+}
+.cc-hero .cc-chance {
+  justify-content: center;
+}
+.cc-abas {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 4px;
+  padding: 5px;
+  border-radius: 99px;
+  background: #fff0f3;
+  margin-bottom: 12px;
+}
+.cc-abas button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 2px;
+  border-radius: 99px;
+  font-size: 14px;
+  transition: .3s;
+}
+.cc-abas [aria-selected=true] {
+  background: #c9184a;
+  color: #fff;
+}
+.cc-folha {
+  animation: ck-lado .3s ease-out;
+}
+.cc-ajuste summary {
+  cursor: pointer;
+  color: #a4133c;
+  font-weight: 700;
+}
+.cc-ajuste h4 {
+  margin-top: 18px;
+}
+.cc-tres {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.cc-tres label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 13px;
+}
+@media (max-width: 768px) {
+  .cc-colunas, .cc-lado {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .cc-abas button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+    padding: 7px 0;
+  }
+  .cc-abas {
+    border-radius: 20px;
+  }
+  .cc-abas button {
+    border-radius: 16px;
+  }
+  .cc-tres {
+    grid-template-columns: 1fr;
+  }
+  .cc .ck-janela {
+    max-height: 94vh;
+  }
+  .ck-fundo.cc {
+    align-items: flex-end;
+  }
+  .ck-fundo .cc-janela {
+    border-radius: 26px 26px 0 0;
+    margin: 0;
+  }
+}
+.cc-bloco h4 {
+  margin-bottom: 10px;
+}
+.cc-reg > h3 {
+  margin-bottom: 8px;
+}
+.cc-conta.fora {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+  animation: none;
+}
 </style></head><body><div id="root"><p style="padding:24px">Carregando o Planner 2027… Se esta mensagem não sumir, abra no Chrome ou no Safari com internet. A pré-visualização de arquivos do celular não executa o app.</p></div>
 <script>
 function avisa(m){var r=document.getElementById('root');if(r&&!r.querySelector('main'))r.innerHTML='<p style="padding:24px"></p>',r.firstChild.textContent='O planner não conseguiu abrir: '+m+'. Envie esta mensagem para quem está ajustando o app.'}
@@ -5571,14 +6129,136 @@ const MonthNav = ({d, setD}) => {
   return html`<div class="flex items-center gap-3 mb-3"><button class="chip" onClick=${() => go(-1)}>Anterior</button><h3 class="text-xl flex-1 text-center">${MES[m]} 2027</h3><button class="chip" onClick=${() => go(1)}>Próximo</button></div>`;
 };
 
-// ===== js/abas/ciclo.js =====
-// Aba Ciclo.
+// ===== js/dados/listas-ciclo.js =====
+// Sintomas e emoções da aba Ciclo, no formato nome|figura. O registro do dia guarda o nome: não renomear os que já existem.
 
-const COR = {
-  Menstrual: 'bg-[#C9184A] text-white',
-  Ovulação: 'bg-[#590D22] text-white ring-2 ring-[#FF4D6D]',
-  Fértil: 'bg-[#FFB3C1] text-[#590D22]',
+const ccPares = t => t.split(', ').map(x => x.split('|'));
+const CC_SINTOMAS = [
+  ['Cabeça', ccPares('Dor de cabeça|🤕, Enxaqueca|⚡, Tontura|😵‍💫, Espinha|🍓')],
+  ['Corpo', ccPares('Dor no pescoço|🦒, Dor no ombro|💪, Mama dolorida|🌸, Dor nas costas|🦴, Dor lombar|🪑, Dor no corpo|🥴, Dor muscular|🏋️, Gripe|🤧, Doença|🤒, Calafrios|🥶, Coceira|🪶, Erupção na pele|🔴, Suor noturno|💦, Calor|🔥, Ganho de peso|⚖️, TPM|🌩️')],
+  ['Colo do útero', ccPares('Dor pélvica|🩹, Firmeza cervical|🪨, Abertura cervical|↔️, Corrimento|💧, Manchas|🩸, Irritação|🌵')],
+  ['Fluido', ccPares('Seco|🏜️, Pegajoso|🍯, Cremoso|🥛, Aquoso|🌊, Clara de ovo|🥚, Tipo requeijão|🧀, Esverdeado|🟢, Com sangue|🔻, Com mau cheiro|👃')],
+  ['Abdômen', ccPares('Cólica|🌀, Inchaço|🎈, Prisão de ventre|🧱, Diarreia|🧻, Enjoo|🤢, Má digestão|🫃, Gases|💨, Fome|🍗, Desejos|🍰, Dor na ovulação|🥏')],
+  ['Mental', ccPares('Ansiedade|😰, Insônia|🦉, Estresse|🤯, Mau humor|😾, Tensão|⚠️, Irritabilidade|💢, Sem concentração|🔁, Fadiga|🪫, Confusão|❓')],
+];
+const CC_EMOCOES = [['', ccPares('Plena|🥰, Alegre|😊, Relaxada|😌, Ansiosa|😰, Satisfeita|☺️, Emocional|🥹, Inspirada|💡, Sonolenta|🥱, Confiante|😎, Amuada|😗, Angelical|😇, Animada|🤩, Apaixonada|😍, Arteira|😜, Áspera|🌵, Assertiva|🫡, Atormentada|😖, Aturdida|😵‍💫, Brincalhona|😝, Caseira|🏡, Ciumenta|😒, Constrangida|😬, Deprimida|😞, Desapontada|😕, Desconfiada|🤨, Dinâmica|💃, Divertida|😆, Doente|🤒, Em pânico|😱, Em paz|🕊️, Entediada|😑, Envergonhada|😳, Esperançosa|🌈, Esquecida|🤔, Estranha|🙃, Estressada|🤯, Exausta|😩, Excêntrica|🤪, Frustrada|😤, Furiosa|🤬, Boba|🐷, Impaciente|⏰, Insegura|🫣, Insensível|🗿, Júbilo|🥳, Libidinosa|😏, Mal|🖤, Melancólica|🌧️, Miserável|😭, Neutra|😐, Cuidando da casa|🪺, Normal|🙂, Orgulhosa|🦚, Paquera|😉, Preocupada|😟, Presunçosa|💅, Pura|🤍, Rabugenta|😠, Reservada|🤫, Sensual|💋, Solitária|🌙, Surpresa|😲, Tensa|😣, Tímida|🙈, Trabalhadora|🐝, Triste|😢, Zangada|😡')]];
+
+// ===== js/componentes/registro-ciclo.js =====
+// Registro do dia na aba Ciclo: menstruação, sintomas, emoções e saúde. Cada toque já fica salvo.
+
+const CC_DE = {sin: CC_SINTOMAS, emo: CC_EMOCOES},
+  CC_PRE = {sin: ['Ansiedade', 'Inchaço', 'Cólica', 'Dor no pescoço'], emo: ['Ansiosa', 'Alegre', 'Inspirada', 'Satisfeita']},
+  ccFig = (c, n) => CC_DE[c].flatMap(g => g[1]).find(x => x[0] === n)?.[1] || '•';
+const CcGota = ({x, y, k, i}) => html`<g transform=${`translate(${x} ${y}) scale(${k})`}><path class="cc-gota" style=${{'--i': i}} d="M0 -10 C5 -3 8 1 8 5 A8 8 0 0 1 -8 5 C-8 1 -5 -3 0 -10Z" fill="#E5335F"/></g>`;
+const CcFluxo = ({n}) => html`<svg width="30" height="30" viewBox="-20 -20 40 40" aria-hidden="true">${[[0, 0, 1], [11, -9, 0.5], [-11, -8, 0.5], [9, 11, 0.45]].slice(0, n).map((g, i) => html`<${CcGota} key=${i} i=${i} x=${g[0]} y=${g[1]} k=${g[2]}/>`)}</svg>`;
+const CcPilha = ({n}) => html`<svg class="cc-pilha" width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><rect x="1.5" y="2" width="25" height="16" rx="5" fill="#fff" stroke="#E5A9B8" strokeWidth="2"/><rect x="28" y="7" width="3" height="6" rx="1.5" fill="#E5A9B8"/><rect class="carga" x="4.5" y="5" width=${[5, 10, 19, 19][n]} height="10" rx="2.5" fill=${['#590D22', '#F4557A', '#C9184A', '#C9184A'][n]}/>${n === 3 && html`<path d="M16 3 L10 11 H14 L12 17 L19 9 H15Z" fill="#fff"/>`}</svg>`;
+const CcTeste = ({n}) => html`<svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" rx="6" fill="#fff" stroke="#E5A9B8" strokeWidth="2"/>${(n > 1 ? [13, 21] : [21]).map((x, i) => html`<rect key=${x} class="cc-risco" style=${{'--i': i}} x=${x - 1.5} y="4" width="3" height="12" rx="1.5" fill="#C9184A"/>`)}</svg>`;
+// Desenho simples para o autoexame: um círculo e a marca de cada sinal
+const CC_MAMA = [['Está tudo bem', ''], ['Inchaço', 'M0 -17V-11M0 17V11M-17 0H-11M17 0H11'], ['Caroço', 'M7 -8h.1'], ['Ondulação', 'M4 9q3 -4 5 0t4 -2'], ['Vermelhidão da pele', 'cor'], ['Mamilo com rachaduras', 'M-4 -4L4 4M4 -4L-4 4'], ['Dor', 'M-14 -12l5 4M14 -12l-5 4M-14 12l5 -4M14 12l-5 -4'], ['Secreção no mamilo', 'M0 6v7']];
+const CcMama = ({m}) => html`<svg width="30" height="30" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="15" fill=${m === 'cor' ? '#FF7D97' : '#FFD9E1'} stroke="#fff" strokeWidth="2"/><circle r="3.2" fill="#F4557A"/>${m && m !== 'cor' && html`<path d=${m} stroke="#A4133C" strokeWidth=${m === 'M7 -8h.1' ? 8 : 2.6} strokeLinecap="round" fill="none"/>`}</svg>`;
+const CcPil = ({on, fn, fig, n}) => html`<button class="cc-pil" aria-pressed=${!!on} onClick=${fn}><i>${fig}</i>${n}</button>`;
+const CcFigura = ({on, fn, fig, n}) => html`<button class="cc-fig" aria-pressed=${!!on} onClick=${fn}><span>${fig}</span><small>${n}</small></button>`;
+const CcBloco = ({t, children}) => html`<section class="cc-bloco"><h4>${t}</h4>${children}</section>`;
+
+function useRegistro({s, up, d}) {
+  const L = s.log[d] || {},
+    poe = (k, v) => up(x => { x.log[d] = {...x.log[d], [k]: v}; }),
+    um = (k, v) => poe(k, L[k] === v ? '' : v),
+    liga = (k, n) => poe(k, (L[k] || []).includes(n) ? L[k].filter(y => y !== n) : [...(L[k] || []), n]),
+    tem = (k, n) => (L[k] || []).includes(n);
+  return {L, poe, um, liga, tem};
+}
+function CcCatalogo({s, up, d, c}) {
+  const {L, liga, tem, poe} = useRegistro({s, up, d});
+  return html`${c === 'sin' && s.syms.length > 0 && html`<div class="cc-grupo"><h5>Minha lista</h5><div class="cc-pils">${s.syms.filter(x => x.n).map(x => html`<${CcPil} key=${x.id} n=${x.n} fig="♥" on=${L['s' + x.id]} fn=${() => poe('s' + x.id, !L['s' + x.id])}/>`)}</div></div>`}${CC_DE[c].map(([g, l]) => html`<div key=${g} class="cc-grupo">${g && html`<h5>${g}</h5>`}<div class="cc-figs">${l.map(([n, f]) => html`<${CcFigura} key=${n} n=${n} fig=${f} on=${tem(c, n)} fn=${() => liga(c, n)}/>`)}</div></div>`)}`;
+}
+// Mostra os usados por último, e sempre os que já estão marcados no dia
+function CcRecentes({s, up, d, c, mais}) {
+  const {L, poe, liga, tem} = useRegistro({s, up, d}),
+    meus = c === 'sin' ? s.syms.filter(x => x.n && L['s' + x.id]) : [],
+    [base] = useState(() => [...new Set([...Object.keys(s.log).sort().reverse().flatMap(k => s.log[k][c] || []), ...CC_PRE[c]])].slice(0, 8)),
+    l = [...base, ...(L[c] || []).filter(n => !base.includes(n))];
+  return html`<div class="cc-figs">${l.map(n => html`<${CcFigura} key=${n} n=${n} fig=${ccFig(c, n)} on=${tem(c, n)} fn=${() => liga(c, n)}/>`)}</div>${meus.length > 0 && html`<div class="cc-pils cc-meus">${meus.map(x => html`<${CcPil} key=${x.id} n=${x.n} fig="♥" on=${true} fn=${() => poe('s' + x.id, false)}/>`)}</div>`}<button class="cc-mais" onClick=${() => mais(c)}>Ver todos</button>`;
+}
+function RegistroCiclo({s, up, d, grupo, mais}) {
+  const {L, poe, um, liga, tem} = useRegistro({s, up, d}), v = +L.vezes || 0;
+  // Começo muda a data de início do ciclo; Final muda os dias de fluxo. Desmarcar volta ao valor anterior.
+  const marcados = (x, ate) => Object.keys(x.log).filter(k => x.log[k].ini && k <= ate).sort();
+  const comeco = () =>
+    up(x => {
+      const on = !x.log[d]?.ini,
+        c = x.cyc;
+      x.log[d] = {...x.log[d], ini: on};
+      if (on) {
+        // Anotar um ciclo antigo não troca o início do ciclo atual
+        if (d < c.start && x.log[c.start]?.ini) return;
+        c.antes = c.start;
+        c.start = d;
+      } else if (c.start === d) c.start = marcados(x, '9').pop() || c.antes || d;
+    });
+  const final = () =>
+    up(x => {
+      const on = !x.log[d]?.fim,
+        c = x.cyc,
+        de = marcados(x, d).pop() || c.start,
+        n = Math.round((dt(d) - dt(de || d)) / 864e5) + 1;
+      x.log[d] = {...x.log[d], fim: on};
+      if (de !== c.start || n < 1 || n > 15) return;
+      if (on) {
+        c.perAntes = c.per;
+        c.per = n;
+      } else if (+c.per === n && c.perAntes) c.per = c.perAntes;
+    });
+  const lista = c => html`<${CcRecentes} key=${d + c} s=${s} up=${up} d=${d} c=${c} mais=${mais}/>`;
+  return html`${grupo === 'ciclo' && html`<${CcBloco} t="Menstruação"><div class="cc-dois"><button class="cc-marco" aria-pressed=${!!L.ini} onClick=${comeco}><${I} n="Play" s=${16}/>Começo</button><button class="cc-marco fim" aria-pressed=${!!L.fim} onClick=${final}><${I} n="Square" s=${15}/>Final</button></div><//>
+  <${CcBloco} t="Fluxo"><div class="cc-pils">${[['Leve'], ['Moderado', 'Médio'], ['Intenso'], ['Muito intenso']].map(([k, n], i) => html`<${CcPil} key=${k} n=${n || k} fig=${html`<${CcFluxo} n=${i + 1}/>`} on=${L.fluxo === k} fn=${() => um('fluxo', k)}/>`)}</div><//>
+  <${CcBloco} t="Relação sexual"><div class="cc-figs">${[['Não pratiquei', '🚫'], ['Protegido', '🛡️', 'Com preservativo'], ['Desprotegido', '🤍', 'Sem preservativo']].map(([k, f, n]) => html`<${CcFigura} key=${k} n=${n || k} fig=${f} on=${L.sexo === k} fn=${() => um('sexo', k)}/>`)}<${CcFigura} n="Orgasmo" fig="💖" on=${L.org} fn=${() => poe('org', !L.org)}/></div><div class="cc-vezes"><span>Quantas vezes</span><button aria-label="Menos uma vez" disabled=${!v} onClick=${() => poe('vezes', v - 1)}>−</button><b key=${v}>${v}</b><button aria-label="Mais uma vez" onClick=${() => poe('vezes', v + 1)}>+</button></div><input class="in w-full mt-3" aria-label="Observações da relação" placeholder="Observações da relação" value=${L.obs || ''} onChange=${e => poe('obs', e.target.value)}/><//>`}
+  ${grupo === 'corpo' && html`<${CcBloco} t="Sintomas">${lista('sin')}<//><${CcBloco} t="Energia"><div class="cc-pils">${['Baixa', 'Média', 'Alta', 'Muita energia'].map((n, i) => html`<${CcPil} key=${n} n=${n} fig=${html`<${CcPilha} n=${i}/>`} on=${L.energia === n} fn=${() => um('energia', n)}/>`)}</div><//>`}
+  ${grupo === 'emo' && html`<${CcBloco} t="Emoções">${lista('emo')}<//>`}
+  ${grupo === 'emo' && html`<${CcBloco} t="Nota"><textarea class="in w-full" rows="3" aria-label="Nota" placeholder="Escreva algo" value=${L.nota || ''} onChange=${e => poe('nota', e.target.value)}></textarea><//>`}
+  ${grupo === 'saude' && html`<${CcBloco} t="Medicamentos">${s.meds.length ? html`<div class="cc-pils">${s.meds.map(m => html`<${CcPil} key=${m.id} n=${m.n} fig="💊" on=${s.chk[d]?.[m.id]} fn=${() => up(x => { x.chk[d] = {...x.chk[d], [m.id]: !x.chk[d]?.[m.id]}; })}/>`)}</div><p class="cc-obs">É a mesma lista da aba Hábitos.</p>` : html`<p class="cc-obs">Cadastre seus remédios na aba Hábitos.</p>`}<//>
+  <${CcBloco} t="Autoexame de mama"><div class="cc-pils">${CC_MAMA.map(([n, m]) => html`<${CcPil} key=${n} n=${n} fig=${html`<${CcMama} m=${m}/>`} on=${tem('mama', n)} fn=${() => poe('mama', tem('mama', n) ? L.mama.filter(y => y !== n) : n === CC_MAMA[0][0] ? [n] : [...(L.mama || []).filter(y => y !== CC_MAMA[0][0]), n])}/>`)}</div>${(L.mama || []).some(n => n !== CC_MAMA[0][0]) && html`<p class="cc-aviso">Notou algo diferente? Mostre para sua ginecologista.</p>`}<//>
+  ${[['ovu', 'Teste de ovulação'], ['grav', 'Teste de gravidez']].map(([k, t]) => html`<${CcBloco} key=${k} t=${t}><div class="cc-dois">${['Positivo', 'Negativo'].map((n, i) => html`<button key=${n} class="cc-marco claro" aria-pressed=${L[k] === n} onClick=${() => um(k, n)}><${CcTeste} n=${2 - i}/>${n}</button>`)}</div><//>`)}`}`;
+}
+// Lista completa de sintomas ('sin') ou emoções ('emo')
+function ListaCiclo({s, up, d, c, fechar}) {
+  const caixa = React.useRef(null);
+  useEffect(() => {
+    const antes = document.activeElement,
+      tecla = e => e.key === 'Escape' && fechar();
+    addEventListener('keydown', tecla);
+    caixa.current.focus();
+    return () => {
+      removeEventListener('keydown', tecla);
+      antes?.focus?.();
+    };
+  }, []);
+  const nome = c === 'sin' ? 'Sintomas' : 'Emoções';
+  return ReactDOM.createPortal(
+    html`<div class="ck-fundo cc" onClick=${fechar}><div ref=${caixa} tabIndex="-1" role="dialog" aria-modal="true" aria-label=${nome} class="ck-janela cc-janela" onClick=${e => e.stopPropagation()}>
+  <div class="cc-topo"><h3>${nome}</h3><button class="cal-seta cal-cheia" aria-label="Fechar" onClick=${fechar}><${I} n="X"/></button></div>
+  <div class="cc-miolo"><${CcCatalogo} s=${s} up=${up} d=${d} c=${c}/></div><div class="ck-pe"><button class="btn" onClick=${fechar}>Pronto</button></div></div></div>`,
+    document.body,
+  );
+}
+
+// ===== js/abas/ciclo.js =====
+// Aba Ciclo: roda do ciclo, calendário do mês, registro do dia e DIU.
+
+const CC_COR = {Menstrual: '#C9184A', Folicular: '#FFD6DE', Fértil: '#FFA3B5', Ovulação: '#590D22', Lútea: '#F3E3E7'};
+const CC_TXT = {
+  Menstrual: 'Seu corpo está se renovando. Pegue leve hoje.',
+  Folicular: 'A energia costuma voltar aos poucos nesta fase.',
+  Fértil: 'Janela fértil estimada.',
+  Ovulação: 'Dia estimado da ovulação.',
+  Lútea: 'Podem aparecer sinais de TPM nesta fase.',
 };
+const CC_ABAS = [
+  ['ciclo', 'Ciclo', 'Droplet'],
+  ['corpo', 'Corpo', 'PersonStanding'],
+  ['emo', 'Emoções', 'Smile'],
+  ['saude', 'Saúde', 'HeartPulse'],
+];
 function Diu({s, up}) {
   const u = s.diu || {},
     set = (k, v) =>
@@ -5598,37 +6278,48 @@ function Diu({s, up}) {
     alvo = rev ? u.prox : fim;
   const campo = (k, l, type, p = {}) =>
     html`<label class="text-xs flex flex-col">${l}<${In} type=${type} v=${u[k]} set=${v => set(k, v)} ...${p}/></label>`;
-  return html`<${Card} t="Meu DIU" c="lg:col-span-2"><div class="grid sm:grid-cols-3 gap-2">${campo('tipo', 'Tipo do DIU', 'text', {list: 'tipos-diu', placeholder: 'Escolha ou digite'})}${campo('date', 'Data de implantação', 'date')}${campo('anos', 'Validade (anos)', 'number', {min: 1})}${campo('us', 'Último ultrassom / revisão', 'date')}${campo('prox', 'Próxima revisão (opcional)', 'date')}</div><datalist id="tipos-diu">${['Cobre', 'Cobre com prata', 'Hormonal (Mirena)', 'Kyleena'].map(x => html`<option key=${x} value=${x}/>`)}</datalist>
+  return html`<${Card} t="Meu DIU"><div class="grid sm:grid-cols-3 gap-2">${campo('tipo', 'Tipo do DIU', 'text', {list: 'tipos-diu', placeholder: 'Escolha ou digite'})}${campo('date', 'Data de implantação', 'date')}${campo('anos', 'Validade (anos)', 'number', {min: 1})}${campo('us', 'Último ultrassom / revisão', 'date')}${campo('prox', 'Próxima revisão (opcional)', 'date')}</div><datalist id="tipos-diu">${['Cobre', 'Cobre com prata', 'Hormonal (Mirena)', 'Kyleena'].map(x => html`<option key=${x} value=${x}/>`)}</datalist>
  <textarea class="in w-full my-3" rows="2" placeholder="Observações médicas" value=${u.nota || ''} onChange=${e => set('nota', e.target.value)}></textarea>
  ${fim ? html`<p class="mb-2">${venceu ? 'Vencido desde ' : 'Troca prevista para '}<b>${br(fim)}</b></p><div class="h-3 rounded-full bg-[#FFB3C1]/40" role="progressbar" aria-label="Tempo de uso do DIU" aria-valuenow=${Math.round(pct)}><div class="h-3 rounded-full bg-[#C9184A]" style=${{width: pct + '%'}}></div></div><p class="text-sm mt-2">${futuro ? 'A data de implantação está no futuro.' : venceu ? 'Fale com sua ginecologista sobre a troca.' : 'Em uso há ' + tempo(u.date, now) + ' (' + Math.round(pct) + '%). Faltam ' + tempo(now, fim) + '.'}</p>` : html`<p class="text-sm">Preencha a data de implantação e a validade para ver o prazo.</p>`}
- ${alvo && html`<a class="btn mt-3" target="_blank" rel="noopener" href=${gcal({date: alvo, time: '09:00', title: (rev ? 'Revisão do DIU' : 'Troca do DIU') + (u.tipo ? ' (' + u.tipo + ')' : ''), desc: u.nota})}>Agendar revisão/troca no Google Agenda</a>`}<p class="text-xs mt-3">Confirme a validade do seu modelo com sua ginecologista. Com DIU hormonal, as previsões do calendário abaixo podem não corresponder ao seu ciclo.</p><//>`;
+ ${alvo && html`<a class="btn mt-3" target="_blank" rel="noopener" href=${gcal({date: alvo, time: '09:00', title: (rev ? 'Revisão do DIU' : 'Troca do DIU') + (u.tipo ? ' (' + u.tipo + ')' : ''), desc: u.nota})}>Agendar revisão/troca no Google Agenda</a>`}<p class="text-xs mt-3">Confirme a validade do seu modelo com sua ginecologista. Com DIU hormonal, as previsões do calendário podem não corresponder ao seu ciclo.</p><//>`;
+}
+// Dia do ciclo e fase. Um dia com fluxo anotado vale como menstruação, mesmo fora do previsto.
+function ccInfo(s, d) {
+  const f = phase(s, d), L = Math.max(1, Math.min(90, Math.round(+s.cyc.len || 28))), ov = L - 14, real = !!s.log[d]?.fluxo, nome = real ? 'Menstrual' : f.nome,
+    falta = L - f.n + 1;
+  return {n: f.n, L, ov, real, nome, chance: nome === 'Ovulação' || (nome === 'Fértil' && f.n >= ov - 2) ? 'alta' : nome === 'Fértil' ? 'média' : 'baixa',
+    prox: f.n <= +s.cyc.per ? 'Dia ' + f.n + (real ? ' da menstruação' : ' da menstruação prevista') : falta === 1 ? 'Menstruação prevista para amanhã' : 'Menstruação prevista em ' + falta + ' dias'};
+}
+const ccDia = d => dt(d).toLocaleDateString('pt-BR', {day: 'numeric', month: 'long'});
+const ccTem = l => !!l && Object.values(l).some(v => (Array.isArray(v) ? v.length : v));
+const CcChance = ({c}) => html`<p class="cc-chance" data-c=${c}><i></i><i></i><i></i>Chance de engravidar: ${c}</p>`;
+// Cada bolinha é um dia do ciclo; a maior desliza até o dia escolhido
+function CcRoda({s, d, setD}) {
+  const f = ccInfo(s, d), pt = (i, r = 122) => { const a = ((i - 1) / f.L) * 2 * Math.PI - Math.PI / 2; return [150 + r * Math.cos(a), 150 + r * Math.sin(a)]; }, ant = React.useRef(f.n), giro = React.useRef(f.n - 1);
+  let dif = f.n - ant.current; if (dif > f.L / 2) dif -= f.L; if (dif < -f.L / 2) dif += f.L; giro.current += dif; ant.current = f.n;
+  return html`<div class="cc-roda"><svg viewBox="0 0 300 300" role="group" aria-label="Roda do ciclo"><defs><radialGradient id="ccCentro"><stop offset="0" stopColor="#fff"/><stop offset="1" stopColor="#FFF0F3"/></radialGradient></defs><circle class="cc-onda" cx="150" cy="150" r="96"/><circle class="cc-onda dois" cx="150" cy="150" r="96"/><circle cx="150" cy="150" r="96" fill="url(#ccCentro)"/>
+  ${Array.from({length: f.L}, (_, i) => { const k = add(d, i + 1 - f.n), x = ccInfo(s, k), [cx, cy] = pt(i + 1); const no = k.startsWith('2027'); return html`<g key=${i} class=${'cc-conta' + (no ? '' : ' fora')} style=${{'--i': i}} role=${no ? 'button' : undefined} tabIndex=${no ? 0 : undefined} aria-label=${ccDia(k) + ', ' + x.nome} onClick=${() => setD(k)} onKeyDown=${e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setD(k))}><circle cx=${cx} cy=${cy} r="12.5" fill="transparent"/><circle cx=${cx} cy=${cy} r=${x.nome === 'Ovulação' ? 10.5 : 9} fill=${x.nome === 'Menstrual' && !x.real ? '#F58AA2' : CC_COR[x.nome]}/>${ccTem(s.log[k]) && html`<circle cx=${pt(i + 1, 104)[0]} cy=${pt(i + 1, 104)[1]} r="2.2" fill="#C9184A"/>`}</g>`; })}
+  <g class="cc-ponteiro" style=${{transform: `rotate(${(giro.current / f.L) * 360}deg)`}}><circle cx="150" cy="28" r="17" fill="#fff" stroke="#C9184A" strokeWidth="3"/><g style=${{transform: `rotate(${(-giro.current / f.L) * 360}deg)`, transformOrigin: '150px 28px', transition: 'inherit'}}><text x="150" y="33" textAnchor="middle" fontSize="14" fontWeight="700" fill="#C9184A">${f.n}</text></g></g></svg>
+  <div class="cc-centro" key=${d}><small>${ccDia(d)}</small><b>Dia ${f.n}</b><span>${f.nome === 'Menstrual' ? 'Menstruação' : f.nome}</span></div></div>`;
+}
+function CcMes({s, d, setD}) {
+  const m = dt(d).getMonth(), vai = n => setD(iso(new Date(2027, m + n, 1)));
+  return html`<div class="cc-nav"><button class="cal-seta" aria-label="Mês anterior" disabled=${m === 0} onClick=${() => vai(-1)}><${I} n="ChevronLeft"/></button><h3>${MES[m]}</h3><button class="cal-seta" aria-label="Próximo mês" disabled=${m === 11} onClick=${() => vai(1)}><${I} n="ChevronRight"/></button></div>
+  <div key=${m} class="cc-mes"><${Month} m=${m} cell=${(k, n) => {
+    const f = ccInfo(s, k);
+    return html`<button key=${k} style=${{'--i': n}} data-fase=${f.nome} class=${f.real ? 'real' : ''} aria-current=${k === d ? 'date' : undefined} aria-label=${ccDia(k) + ', dia ' + f.n + ' do ciclo, ' + f.nome} onClick=${() => setD(k)}><b>${n}</b>${ccTem(s.log[k]) && html`<q></q>`}</button>`;
+  }}/></div><div class="cc-leg"><span><i style=${{background: '#C9184A'}}></i>Menstruação</span><span><i style=${{background: '#FFE0E7', border: '1.5px dashed #F4557A'}}></i>Prevista</span><span><i style=${{background: '#FFC4D0'}}></i>Fértil</span><span><i style=${{background: '#590D22'}}></i>Ovulação</span><span><i class="p"></i>Com registro</span></div>`;
+}
+function CcAjuste({s, up}) {
+  return html`<details class="card cc-ajuste"><summary>Ajustar meu ciclo</summary><div class="cc-tres">${[['start', 'Início da última menstruação', 'date'], ['len', 'Duração do ciclo', 'number'], ['per', 'Dias de fluxo', 'number']].map(([k, l, t]) => html`<label key=${k}>${l}<${In} type=${t} v=${s.cyc[k]} set=${v => up(x => { x.cyc[k] = v; })}/></label>`)}</div><h4>Minha lista de sintomas</h4><${Rows} list=${s.syms} set=${v => up(x => { x.syms = v; })} f=${[['n', 'Sintoma']]}/></details>`;
 }
 function Cycle({s, up, d, setD}) {
-  const L = s.log[d] || {},
-    set = (k, v) =>
-      up(x => {
-        x.log[d] = {...x.log[d], [k]: v};
-      });
-  const opt = (k, list) =>
-    html`<div class="flex flex-wrap gap-2 mb-3">${list.map(v => html`<button key=${v} class=${'chip ' + (L[k] === v ? 'on' : '')} onClick=${() => set(k, L[k] === v ? '' : v)}>${v}</button>`)}</div>`;
-  return html`<div class="grid lg:grid-cols-2 gap-4 items-start"><${Diu} s=${s} up=${up}/><${Card}><${MonthNav} d=${d} setD=${setD}/><${Month} m=${dt(d).getMonth()} cell=${(k, n) => html`<button key=${k} onClick=${() => setD(k)} class=${'rounded-full aspect-square ' + (s.log[k]?.fluxo ? COR.Menstrual : COR[phase(s, k).nome] || '') + (k === d ? ' outline outline-2 outline-[#FF4D6D]' : '')}>${n}${s.log[k] ? '•' : ''}</button>`}/>
-   <div class="flex gap-2 flex-wrap mt-3 text-xs">${Object.entries(COR).map(([k, c]) => html`<span key=${k} class=${'rounded-full px-2 py-1 ' + c}>${k}</span>`)}<span>• dia com registro</span></div>
-   <div class="grid grid-cols-3 gap-2 mt-4">${[
-     ['start', 'Início da última menstruação', 'date'],
-     ['len', 'Duração do ciclo', 'number'],
-     ['per', 'Dias de fluxo', 'number'],
-   ].map(
-     ([k, l, t]) =>
-       html`<label key=${k} class="text-xs flex flex-col justify-end">${l}<${In} type=${t} v=${s.cyc[k]} set=${v =>
-         up(x => {
-           x.cyc[k] = v;
-         })}/></label>`,
-   )}</div><p class="text-xs mt-3">Datas férteis e ovulação são estimativas e não servem como método contraceptivo.</p><//>
-  <${Card} t=${'Registro de ' + d.split('-').reverse().join('/')}><p class="mb-1">Fluxo</p>${opt('fluxo', ['Leve', 'Moderado', 'Intenso'])}<p>Sintomas e sinais (lista editável)</p><${Rows} list=${s.syms} set=${v =>
-    up(x => {
-      x.syms = v;
-    })} f=${[['n', 'Sintoma']]} lead=${x => html`<input type="checkbox" checked=${!!L['s' + x.id]} onChange=${e => set('s' + x.id, e.target.checked)}/>`}/>
-   <textarea class="in w-full my-3" rows="3" placeholder="Anotações livres" value=${L.nota || ''} onChange=${e => set('nota', e.target.value)}></textarea><p class="mb-1">Relação sexual</p>${opt('sexo', ['Protegido', 'Desprotegido'])}<textarea class="in w-full" placeholder="Observações da relação" value=${L.obs || ''} onChange=${e => set('obs', e.target.value)}></textarea><//></div>`;
+  const [aba, setAba] = useState('ciclo'),
+    [lista, setLista] = useState(null),
+    f = ccInfo(s, d);
+  return html`<div class="cc cc-pagina"><div class="cc-colunas"><div class="cc-lado"><section class="card cc-hero"><${CcRoda} s=${s} d=${d} setD=${setD}/><p><b>${f.prox}</b></p><p>${CC_TXT[f.nome]}</p><${CcChance} c=${f.chance}/></section><section class="card"><${CcMes} s=${s} d=${d} setD=${setD}/></section></div>
+  <div class="cc-reg"><h3>Registro de ${ccDia(d)}</h3><div class="cc-abas" role="tablist">${CC_ABAS.map(([k, n, ic]) => html`<button key=${k} role="tab" aria-selected=${aba === k} onClick=${() => setAba(k)}><${I} n=${ic} s=${18}/>${n}</button>`)}</div><div class="cc-folha" key=${aba}><${RegistroCiclo} s=${s} up=${up} d=${d} grupo=${aba} mais=${setLista}/></div><p class="cc-obs">Datas férteis, ovulação e chance de engravidar são estimativas e não servem como método contraceptivo.</p></div></div>
+  <${CcAjuste} s=${s} up=${up}/><${Diu} s=${s} up=${up}/>${lista && html`<${ListaCiclo} s=${s} up=${up} d=${d} c=${lista} fechar=${() => setLista(null)}/>`}</div>`;
 }
 
 // ===== js/abas/estudos.js =====

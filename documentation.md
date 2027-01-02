@@ -198,6 +198,19 @@ O sentimento do check-in não muda o **estado** (Depressão, Estável, Hipomania
 
 No código: `check-in.js` (passos e listas de opções), `polvo.js` (desenho e humores) e `graficos-humor.js`, em `js/componentes/`. Nos dados, cada dia de `bip` pode ter `sentir`, `vel`, `pens` e `ativ`, todos opcionais. Não mudar as chaves dos humores (`raiva`, `mtriste`, `triste`, `normal`, `feliz`, `mfeliz`).
 
+## Ciclo
+
+À esquerda ficam a roda do ciclo e o calendário do mês. À direita, o registro do dia, em quatro partes: **Ciclo**, **Corpo**, **Emoções** e **Saúde**. No celular, o registro vem embaixo. Cada toque já fica salvo.
+
+- **Roda:** uma bolinha por dia do ciclo. Tocar em uma muda o dia.
+- **Começo:** passa a data de início do ciclo para aquele dia. **Final** ajusta os dias de fluxo. Desmarcar volta ao valor anterior.
+- **Calendário:** cereja é dia com fluxo anotado; rosa-claro com borda é previsão; o ponto indica registro.
+- **Ver todos:** abre a lista completa de sintomas ou emoções. A lista pessoal aparece no alto, em **Minha lista**, e é editada em **Ajustar meu ciclo**.
+- **Medicamentos:** são os mesmos da aba **Hábitos**.
+- Fertilidade, ovulação e chance de engravidar são estimativas e não servem como método contraceptivo.
+
+No código: `js/abas/ciclo.js` (página e DIU), `js/componentes/registro-ciclo.js` (registro do dia) e `js/dados/listas-ciclo.js` (sintomas e emoções). Cada dia de `log` mantém `fluxo`, `sexo`, `obs`, `nota` e `s` + código do sintoma pessoal. São novos e opcionais: `ini`, `fim`, `sin`, `emo`, `energia`, `org`, `vezes`, `mama`, `ovu` e `grav`. Em `cyc`, `antes` e `perAntes` servem para desfazer. Sintomas e emoções são guardados pelo nome: não renomear os que já existem.
+
 ## Google Calendar
 
 O menu **Calendário** tem uma tela só: a semana (ou o mês) e, ao lado, o dia escolhido. Em tela estreita, o dia fica embaixo.
@@ -307,6 +320,7 @@ Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em o
 - Hábitos com a conta real: marcar no celular e ver a fita, o mês e as marcações antigas no computador.
 - Água com a conta real: marcar no Início e ver em Hábitos, no computador e no celular.
 - Check-in com a conta real: registrar no celular e ver o polvinho e os gráficos no computador.
+- Ciclo com a conta real: ver se os registros antigos aparecem e marcar **Começo** no celular.
 
 ## Ideias para depois
 
