@@ -257,6 +257,7 @@ Tudo fica em `js/google/`. A tela principal é `GoogleCal`, em `tela.js`, aberta
 - Dado novo entra no objeto `SEED` (`js/dados/dados-iniciais.js`) com um valor inicial. Não mudar o formato dos campos existentes.
 - A interface usa React 18 com `htm` (não é JSX). Listas editáveis usam o componente `Rows`.
 - Aba nova: criar o arquivo em `js/abas/` e incluir em `TABS`, no `js/menu.js`.
+- A aba Vision board foi retirada. As frases e fotos antigas continuam guardadas no campo `vision` dos dados e no backup; não apagar esse campo.
 - Dois arquivos não podem usar o mesmo nome de função, por causa do arquivo único. O gerador avisa se acontecer.
 - Nunca colocar no código, nem nesta pasta, chave `secret`, Client Secret, senha ou dados pessoais de saúde.
 - Fazer uma mudança por vez, testar e só então publicar.

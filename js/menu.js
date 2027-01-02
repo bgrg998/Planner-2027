@@ -16,7 +16,6 @@ import {Health} from './abas/saude.js';
 import {Sono} from './abas/sono.js';
 import {Gym} from './abas/treino.js';
 import {Viagem} from './abas/viagem.js';
-import {Vision} from './abas/vision-board.js';
 import {HOJE} from './base/datas.js';
 import {html, useState} from './base/react.js';
 import {I} from './componentes/basicos.js';
@@ -36,7 +35,6 @@ export const TABS = [
   ['Financeiro', 'Wallet', Finance],
   ['Exames', 'Activity', Exams],
   ['Casa', 'Home', Casa],
-  ['Vision board', 'Image', Vision],
   ['Viagem', 'Plane', Viagem],
   ['Sono', 'Moon', Sono],
   ['Notas', 'NotebookPen', Notas],

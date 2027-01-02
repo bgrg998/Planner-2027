@@ -41,5 +41,6 @@ rodar(async () => {
   }
   aba('Início').click();
   await W(200);
+  ok('sem Vision board no menu, com os dados guardados', !TABS.some(t => t[0] === 'Vision board') && salvo().vision.length > 0);
   ok('sem rolagem para o lado', document.documentElement.scrollWidth <= innerWidth);
 });
