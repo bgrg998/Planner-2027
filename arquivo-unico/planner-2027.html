@@ -1522,6 +1522,632 @@ main > * {
 .ag-curto .ag-num {
   font-size: 46px;
 }
+/* Check-in e polvinho */
+.ck h4, .ck-janela h4 {
+  font: 400 21px "Instrument Serif", serif;
+  color: #590d22;
+  margin-bottom: 8px;
+}
+.ck button, .ck-janela button {
+  min-width: 0;
+}
+.ck > * {
+  margin-bottom: 16px;
+}
+.pv {
+  flex: none;
+  overflow: visible;
+}
+.pv path, .pv ellipse {
+  transition: fill 0.5s, stroke 0.5s;
+}
+.pv-pisca {
+  transform-origin: 0 0;
+  animation: pv-pisca 4.2s infinite;
+}
+@keyframes pv-pisca {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+.pv-lagrima {
+  animation: pv-lagrima 1.8s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.35s);
+}
+@keyframes pv-lagrima {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+.ck-mascote {
+  display: grid;
+  place-items: center;
+  animation: pv-chega 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes pv-chega {
+  from {
+    transform: scale(0.8) rotate(-6deg);
+  }
+}
+.ck-mascote .pv-corpo {
+  transform-origin: 0 47px;
+  animation: pv-respira 2.8s ease-in-out infinite;
+}
+@keyframes pv-respira {
+  50% {
+    transform: scale(1.03, 0.96);
+  }
+}
+.ck-mascote .pv-braco {
+  transform-origin: -24px 30px;
+  animation: pv-braco 2.4s ease-in-out infinite;
+}
+@keyframes pv-braco {
+  50% {
+    transform: rotate(11deg);
+  }
+}
+.ck-mascote .pv-mfeliz:not(.pv-dorme) .pv-braco {
+  animation-duration: 0.55s;
+}
+.ck-mascote .pv-mfeliz:not(.pv-dorme) .pv-corpo {
+  animation: pv-pula 1.2s ease infinite;
+}
+@keyframes pv-pula {
+  30% {
+    transform: translateY(-9px) scale(0.96, 1.05);
+  }
+  60% {
+    transform: scale(1.05, 0.94);
+  }
+}
+.ck-mascote .pv-raiva:not(.pv-dorme) .pv-corpo {
+  animation: pv-treme 0.22s linear infinite;
+}
+@keyframes pv-treme {
+  25% {
+    transform: translateX(-1px);
+  }
+  75% {
+    transform: translateX(1px);
+  }
+}
+.ck-mascote .pv-treina .pv-corpo {
+  animation-duration: 1.4s;
+}
+.ck-mascote .pv-e1 .pv-corpo {
+  animation-duration: 4.5s;
+}
+.ck-mascote .pv-mtriste:not(.pv-dorme) .pv-corpo {
+  animation: pv-soluca 1.6s ease-in-out infinite;
+}
+@keyframes pv-soluca {
+  0%, 60%, 100% {
+    transform: none;
+  }
+  70% {
+    transform: translateY(-3px) scale(0.99, 1.02);
+  }
+  80% {
+    transform: scale(1.02, 0.97);
+  }
+  90% {
+    transform: translateY(-2px);
+  }
+}
+.ck-mascote .pv.pv-dorme .pv-corpo {
+  animation: pv-ronca 3.6s ease-in-out infinite;
+}
+@keyframes pv-ronca {
+  50% {
+    transform: scale(1.045, 0.965);
+  }
+}
+.pv-fumaca {
+  animation: pv-fumaca 1.1s ease-out infinite;
+}
+@keyframes pv-fumaca {
+  to {
+    transform: translateY(-9px);
+    opacity: 0;
+  }
+}
+.pv-brilho {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pv-brilho 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+@keyframes pv-brilho {
+  50% {
+    transform: scale(0.2) rotate(45deg);
+    opacity: 0.3;
+  }
+}
+.pv-peso {
+  animation: pv-peso 1.4s ease-in-out infinite;
+}
+@keyframes pv-peso {
+  45%, 60% {
+    transform: translateY(-13px);
+  }
+}
+.pv-folha {
+  transform-origin: 0 35px;
+  animation: pv-folha 2.6s ease-in-out infinite;
+}
+@keyframes pv-folha {
+  0%, 45% {
+    transform: scaleX(1);
+  }
+  75%, 100% {
+    transform: scaleX(-1);
+  }
+}
+.pv-z {
+  animation: pv-z 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes pv-z {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5px, -9px);
+  }
+}
+.ck-graf .pv *, .ck-escolha .pv * {
+  animation: none;
+}
+.ck-hoje {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px;
+  background: linear-gradient(100deg, #fff0f3, #fff);
+}
+.ck-hoje h3 {
+  font-size: 34px !important;
+  line-height: 1.1;
+  color: #590d22;
+}
+.ck-hoje .btn {
+  margin-top: 12px;
+}
+.ck-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.ck-resumo span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ck-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2b0a14a6;
+  animation: ck-surge 0.2s;
+}
+@keyframes ck-surge {
+  from {
+    opacity: 0;
+  }
+}
+.ck-janela {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  max-width: 100%;
+  max-height: min(94vh, 800px);
+  background: #fff;
+  border-radius: 26px;
+  outline: none;
+  animation: ck-sobe 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes ck-sobe {
+  from {
+    transform: translateY(70px);
+    opacity: 0;
+  }
+}
+.ck-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px 6px;
+  font-size: 14px;
+}
+.ck-topo > div {
+  flex: 1;
+  height: 5px;
+  border-radius: 9px;
+  background: #ffe3e9;
+  overflow: hidden;
+}
+.ck-topo i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: #c9184a;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ck-miolo {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 6px 20px 12px;
+  animation: ck-lado 0.35s ease-out;
+}
+@keyframes ck-lado {
+  from {
+    transform: translateX(34px);
+    opacity: 0;
+  }
+}
+.ck-miolo > h3 {
+  font-size: 28px !important;
+  line-height: 1.1;
+  text-align: center;
+  color: #590d22;
+}
+.ck-miolo > p {
+  font-size: 14px;
+  text-align: center;
+}
+.ck-miolo h4 {
+  text-align: center;
+  margin: 14px 0 6px;
+}
+.ck-miolo .ck-mascote {
+  margin: 10px 0 12px;
+}
+.ck-pe {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+.ck-pe .btn {
+  justify-content: center;
+  padding: 12px;
+  font-size: 16px;
+}
+.ck-pe :disabled {
+  opacity: 0.45;
+}
+.ck-leve {
+  padding: 8px;
+  border-radius: 99px;
+  color: #a4133c;
+  font-weight: 700;
+}
+.ck-escolha {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.ck-escolha button {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 6px 2px;
+  border-radius: 16px;
+  animation: none;
+}
+.ck-escolha span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), opacity 0.25s;
+}
+.ck-escolha small {
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+.ck-escolha:has([aria-pressed="true"]) button:not([aria-pressed="true"]) span {
+  opacity: 0.55;
+}
+.ck-escolha button:hover span {
+  transform: scale(1.1);
+  opacity: 1;
+}
+.ck-escolha [aria-pressed="true"] {
+  background: #ffe3e9;
+}
+.ck-escolha [aria-pressed="true"] small {
+  font-weight: 700;
+  color: #a4133c;
+}
+.ck-escolha [aria-pressed="true"] span {
+  animation: pv-pula 0.6s ease;
+}
+.ck-bateria.liga .carga {
+  transform-origin: 50% 43px;
+  animation: ck-carga 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes ck-carga {
+  from {
+    transform: scaleY(0);
+  }
+}
+.ck-bateria.liga .raio {
+  animation: ck-raio 0.5s ease 2 0.5s;
+}
+@keyframes ck-raio {
+  50% {
+    opacity: 0.2;
+  }
+}
+.ck-dois {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ck-dois label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ck-dois select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 400;
+}
+.ck-ativ {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ck-ativ button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 2px;
+  border-radius: 16px;
+  background: #fff5f7;
+  color: #a4133c;
+  font-size: 12px;
+}
+.ck-ativ [aria-pressed="true"] {
+  background: #c9184a;
+  color: #fff;
+}
+.ck-ativ [aria-pressed="true"] svg {
+  animation: ck-mexe 0.6s ease;
+}
+@keyframes ck-mexe {
+  25% {
+    transform: rotate(-16deg) scale(1.2);
+  }
+  60% {
+    transform: rotate(12deg) scale(1.1);
+  }
+}
+.ck-horas {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ck-horas label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+}
+.ck-horas b {
+  min-width: 78px;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
+  color: #c9184a;
+  animation: hb-num 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.ck-graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.ck-largo, .ck-filtro {
+  grid-column: 1 / -1;
+}
+.ck-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ck-filtro h3 {
+  color: #590d22;
+}
+.ck-filtro button {
+  white-space: nowrap;
+}
+.ck-graf {
+  position: relative;
+  touch-action: pan-y;
+}
+.ck-graf > svg {
+  display: block;
+  overflow: visible;
+}
+.ck-graf text {
+  font-size: 11px;
+  fill: #7a3b4b;
+}
+.ck-linha {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: ck-traca 1.4s ease-out both;
+}
+@keyframes ck-traca {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ck-ponto {
+  animation: ck-surge 0.35s ease-out both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.ck-coluna {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: opacity 0.15s;
+  animation: ck-carga 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+.ck-dica {
+  position: absolute;
+  z-index: 3;
+  top: -6px;
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: #590d22;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.ck-vazio {
+  position: absolute;
+  inset: 40% 0 auto;
+  text-align: center;
+  font-size: 14px;
+}
+.ck-leg {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #7a3b4b;
+}
+.ck-barra {
+  display: grid;
+  grid-template-columns: 110px 1fr 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.ck-barra div {
+  height: 10px;
+}
+.ck-barra i {
+  display: block;
+  height: 100%;
+  border-radius: 0 5px 5px 0;
+  background: #c9184a;
+  transform-origin: left;
+  animation: mt-cresce 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.ck-barra b {
+  font-weight: 500;
+  text-align: right;
+}
+.ck-tabela {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.ck-tabela summary {
+  cursor: pointer;
+}
+.ck-tabela > div {
+  overflow: auto;
+  max-height: 260px;
+}
+.ck-tabela table {
+  width: 100%;
+  text-align: left;
+}
+.ck-tabela th, .ck-tabela td {
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid var(--bd);
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .ck-graficos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ck-escolha {
+    gap: 1px;
+  }
+  .ck-escolha button {
+    padding: 6px 0;
+  }
+  .ck-escolha small, .ck-ativ span {
+    font-size: 11px;
+  }
+  .ck-escolha svg {
+    max-width: 48px;
+  }
+  .ck-hoje {
+    gap: 10px;
+    padding: 16px 12px;
+  }
+  .ck-hoje .pv {
+    width: 108px;
+    height: 108px;
+  }
+  .ck-hoje h3 {
+    font-size: 28px !important;
+  }
+  .ck-fundo {
+    align-items: flex-end;
+  }
+  .ck-janela {
+    max-height: 92vh;
+    border-radius: 26px 26px 0 0;
+  }
+  .ck-horas b {
+    min-width: 66px;
+    font-size: 28px;
+  }
+}
 </style></head><body><div id="root"><p style="padding:24px">Carregando o Planner 2027… Se esta mensagem não sumir, abra no Chrome ou no Safari com internet. A pré-visualização de arquivos do celular não executa o app.</p></div>
 <script>
 function avisa(m){var r=document.getElementById('root');if(r&&!r.querySelector('main'))r.innerHTML='<p style="padding:24px"></p>',r.firstChild.textContent='O planner não conseguiu abrir: '+m+'. Envie esta mensagem para quem está ajustando o app.'}
@@ -1861,6 +2487,266 @@ const media = (s, d, n) => {
     : 'sem registros';
 };
 
+// ===== js/componentes/polvo.js =====
+// Polvinho do check-in: muda de rosto, de postura e de movimento conforme o humor e a energia.
+
+// v = nível no gráfico, de 1 a 5 (raiva fica fora da linha). c = cor do humor nos gráficos.
+const HUMORES = [
+  {k: 'raiva', n: 'Com raiva', v: null, c: '#4A2A33'},
+  {k: 'mtriste', n: 'Muito triste', v: 1, c: '#590D22'},
+  {k: 'triste', n: 'Triste', v: 2, c: '#911238'},
+  {k: 'normal', n: 'Normal', v: 3, c: '#C9184A'},
+  {k: 'feliz', n: 'Feliz', v: 4, c: '#F4557A'},
+  {k: 'mfeliz', n: 'Muito feliz', v: 5, c: '#FF97AA'},
+];
+const humorDe = k => HUMORES.find(x => x.k === k);
+const TINTA_ROSTO = '#3B0A1A';
+// Só o lado esquerdo é desenhado; o direito é o mesmo desenho, espelhado.
+const LADOS = [1, -1];
+const espelha = l => (l < 0 ? 'scale(-1 1)' : undefined);
+
+function RostoPolvo({k, dorme, sono}) {
+  const st = {stroke: TINTA_ROSTO, strokeWidth: 2.6, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none'};
+  const olho = l => {
+    if (dorme || k === 'mfeliz') return html`<path d=${dorme ? 'M-7 0 Q0 7 7 0' : 'M-7 3 Q0 -7 7 3'} style=${{...st, strokeWidth: 3}}/>`;
+    const d = k === 'raiva' ? 'M-7 -6 L7 1 C7 7 4 9 0 9 C-5 9 -7 3 -7 -6 Z' : k === 'triste' || sono ? (k === 'triste' || k === 'mtriste' ? 'M-7 2 L5 -7 C8 -3 7 9 0 9 C-5 9 -7 6 -7 2 Z' : 'M-7 0 H7 C7 6 4 9 0 9 C-4 9 -7 6 -7 0 Z') : 'M0 -9 C4 -9 7 -5 7 0 C7 5 4 9 0 9 C-4 9 -7 5 -7 0 C-7 -5 -4 -9 0 -9 Z';
+    const baixo = k === 'raiva' || k === 'triste' || sono;
+    return html`<path d=${d} fill=${TINTA_ROSTO}/><circle cx=${2 * l} cy=${baixo ? 2.5 : -3} r="2.6" fill="#fff"/><circle cx=${-2.4 * l} cy=${baixo ? 5.8 : 3.6} r="1.3" fill="#FF9DB0"/>${k === 'mtriste' && html`<path d="M-6 6 Q0 11 6 6" stroke="#FFE3EA" strokeWidth="2.2" fill="none" strokeLinecap="round"/>`}`;
+  };
+  const boca = {raiva: html`<path d="M-7 3 Q0 -4 7 3" style=${st}/>`, mtriste: html`<path d="M-7 4 Q-3.5 -3 0 0 Q3.5 -3 7 4" style=${st}/>`, triste: html`<path d="M-5 3 Q0 -2 5 3" style=${st}/>`, normal: html`<path d="M-4.5 1 H4.5" style=${st}/>`, feliz: html`<path d="M-6 0 Q0 6.5 6 0" style=${st}/>`, mfeliz: html`<path d="M-10 -2 Q0 0 10 -2 Q9 12 0 12 Q-9 12 -10 -2 Z" fill=${TINTA_ROSTO}/><path d="M-6 8 Q0 3 6 8 Q3 12 0 12 Q-3 12 -6 8 Z" fill="#FF6B88"/>`}[k];
+  const testa = {raiva: 'M-9 -13 L6 -6', triste: 'M-8 -8 L4 -15', mtriste: 'M-9 -10 L4 -17'}[k];
+  return html`<g transform="translate(0 -14)">${LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><g transform="translate(-17 0)"><g class="pv-pisca">${olho(l)}</g>${testa && !dorme && html`<path d=${testa} style=${st}/>`}</g><ellipse cx="-24" cy="11" rx="5" ry="3" fill="#FF2F5B" opacity=${k === 'raiva' ? 0.75 : 0.42}/>${k === 'mtriste' && !dorme && html`<path class="pv-lagrima" style=${{'--i': l + 1}} d="M-18 9 q6 8 0 12 q-6 -4 0 -12" fill="#fff" stroke="#F9B5C3" strokeWidth="1"/>`}</g>`)}<g transform="translate(0 13)">${boca}</g></g>`;
+}
+const bracoAlto = g => html`<path d="M-24 4 C-36 10 -44 2 -43 -9 C-42 -19 -56 -20 -58 -9 C-61 12 -46 32 -18 32 Z" fill=${g}/><path d="M-57 -8 C-59 10 -46 28 -28 30" stroke="#FFD0DA" strokeWidth="5" strokeDasharray="0 5.2" strokeLinecap="round" fill="none"/>`;
+const bracoSolto = g => html`<path d="M-22 12 C-29 30 -42 31 -44 18 C-45 9 -56 10 -56 21 C-56 39 -40 48 -18 45 Z" fill=${g}/><path d="M-55 20 C-55 37 -40 46 -22 44" stroke="#FFD0DA" strokeWidth="5" strokeDasharray="0 5.2" strokeLinecap="round" fill="none"/>`;
+const corpoPolvo = g => html`<path d="M0 -56 C23 -56 39 -40 39 -16 C39 0 30 8 29 20 C32 34 28 47 14 47 C5 47 0 41 0 34 C0 41 -5 47 -14 47 C-28 47 -32 34 -29 20 C-30 8 -39 0 -39 -16 C-39 -40 -23 -56 0 -56 Z" fill=${g}/>${LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><path d="M-21 15 C-29 14 -30 30 -26 38 C-22 46 -11 48 -4 44 C-14 40 -17 33 -15 23 C-15 18 -17 15 -21 15 Z" fill="#FFE0E7"/>${[[-22, 22], [-23, 30], [-19, 37], [-12, 42]].map(([x, y]) => html`<circle key=${x + y} cx=${x} cy=${y} r="1.8" fill="#FF8AA3"/>`)}</g>`)}`;
+const maoPolvo = ([x, y]) => LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><circle cx=${-x} cy=${y} r="7" fill="#F65F84" stroke="#FFE0E7" strokeWidth="2"/></g>`);
+
+// pose: 'treina', 'dorme' ou 'le'. energia: 1 a 5. Com energia baixa os olhos pesam; com a máxima, ele brilha.
+function Polvo({k, pose, energia, tam = 60}) {
+  const hm = humorDe(k) ? k : 'normal',
+    id = 'pv' + React.useId().replace(/:/g, ''),
+    tinta = `url(#${id})`,
+    dorme = pose === 'dorme',
+    alto = !pose && (hm === 'mfeliz' || (hm === 'feliz' && energia >= 4)),
+    caido = !pose && (hm === 'triste' || hm === 'mtriste');
+  return html`<svg class=${`pv pv-${hm}${pose ? ' pv-' + pose : ''}${energia ? ' pv-e' + energia : ''}`} width=${tam} height=${tam} viewBox="-62 -62 124 116" aria-hidden="true"><defs><linearGradient id=${id} gradientUnits="userSpaceOnUse" x1="-14" y1="-56" x2="12" y2="48"><stop offset="0" stopColor="#FF8AA3"/><stop offset=".55" stopColor="#F43F6B"/><stop offset="1" stopColor="#C9184A"/></linearGradient></defs>
+  ${dorme && html`<g><rect x="-52" y="-46" width="104" height="72" rx="18" fill="#FFF0F3" stroke="#F3C6D0" strokeWidth="2" transform="rotate(-4)"/>${[[-50, -40], [52, -46], [-48, 29], [53, 22]].map(([x, y]) => html`<circle key=${x + y} cx=${x} cy=${y} r="4.5" fill="#F3C6D0"/>`)}</g>`}
+  <g class="pv-corpo">${LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><g transform=${caido ? 'rotate(-16 -36 16)' : undefined}><g class="pv-braco">${(alto ? bracoAlto : bracoSolto)(tinta)}</g></g></g>`)}${corpoPolvo(tinta)}<ellipse cx="-19" cy="-39" rx="9" ry="4.6" transform="rotate(-38 -19 -39)" fill="#fff" opacity=".6"/><circle cx="-7" cy="-48" r="2.4" fill="#fff" opacity=".6"/><${RostoPolvo} k=${hm} dorme=${dorme} sono=${energia > 0 && energia <= 2}/>
+  ${pose === 'le' && html`<g class="pv-livro"><path d="M0 24 L-25 18 V41 L0 47 L25 41 V18 Z" fill="#7D1230"/><path d="M0 26 L-21 21 V38 L0 43 L21 38 V21 Z" fill="#FFF5F7"/>${[26, 31, 36].map(y => html`<path key=${y} d=${`M-16 ${y - 1} L-5 ${y + 1.5} M16 ${y - 1} L5 ${y + 1.5}`} stroke="#F3C6D0" strokeWidth="1.5"/>`)}<path class="pv-folha" d="M0 26 L21 21 V38 L0 43 Z" fill="#FFD6DE"/>${maoPolvo([26, 32])}</g>`}
+  ${pose === 'treina' && html`<g class="pv-peso"><path d="M-30 31 H30" stroke="#8A5563" strokeWidth="4.5"/>${LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><rect x="-38" y="19" width="9" height="24" rx="3.5" fill="#3B0A1A"/><rect x="-44" y="23" width="7" height="16" rx="3" fill="#590D22"/></g>`)}${maoPolvo([15, 31])}</g>`}</g>
+  ${hm === 'raiva' && !pose && LADOS.map(l => html`<g key=${l} transform=${espelha(l)}><path class="pv-fumaca" d="M-34 -46 q-8 -4 -3 -11" stroke="#B56576" strokeWidth="3" strokeLinecap="round" fill="none"/></g>`)}
+  ${(hm === 'mfeliz' || energia === 5) && !dorme && [[-52, -38], [50, -44], [-54, -6]].map(([x, y], i) => html`<path key=${x} class="pv-brilho" style=${{'--i': i}} d=${`M${x} ${y - 7} q1 6 7 7 q-6 1 -7 7 q-1 -6 -7 -7 q6 -1 7 -7`} fill="#FF4D6D"/>`)}
+  ${dorme && [0, 1, 2].map(i => html`<text key=${i} class="pv-z" style=${{'--i': i}} x=${34 + i * 7} y=${-38 - i * 7} fontSize=${11 + i * 4} fontWeight="700" fill="#590D22">z</text>`)}</svg>`;
+}
+
+// ===== js/componentes/graficos-humor.js =====
+// Gráficos do check-in: humor, energia, sono e atividades.
+
+const ENERGIAS = ['Muito baixa', 'Baixa', 'Normal', 'Ativa', 'Muito ativa'];
+const diaMes = k => k.slice(8) + '/' + k.slice(5, 7),
+  emHoras = x => x.toFixed(1).replace('.', ',') + ' h';
+
+// eixo = [[valor, texto ou desenho]]. dica(dia) = linhas da caixinha que aparece ao passar o mouse ou tocar.
+function GrafDias({dias, val, min, max, h = 190, barra, cor = '#C9184A', eixo, dica, faixa, marca, nome}) {
+  const ref = React.useRef(null),
+    [W, setW] = useState(600),
+    [visto, setVisto] = useState(null);
+  useEffect(() => {
+    const o = new ResizeObserver(([e]) => setW(Math.max(220, e.contentRect.width)));
+    o.observe(ref.current);
+    return () => o.disconnect();
+  }, []);
+  const L = 42,
+    T = 14,
+    B = 34,
+    n = dias.length,
+    at = visto != null && visto < n ? visto : null,
+    passo = (W - L - 10) / n,
+    x = i => L + (i + 0.5) * passo,
+    y = v => T + (1 - (v - min) / (max - min)) * (h - T - B),
+    pts = dias.map((k, i) => [i, val(k)]).filter(p => p[1] != null),
+    cada = Math.max(1, Math.ceil(n / (W < 420 ? 4 : 7)));
+  const linha = pts
+    .map(([i, v], j) => {
+      if (!j) return `M${x(i)} ${y(v)}`;
+      const [a, b] = pts[j - 1],
+        meio = (x(a) + x(i)) / 2;
+      return `C${meio} ${y(b)} ${meio} ${y(v)} ${x(i)} ${y(v)}`;
+    })
+    .join(' ');
+  const acha = e => {
+    const i = Math.floor((e.clientX - ref.current.getBoundingClientRect().left - L) / passo);
+    setVisto(i >= 0 && i < n ? i : null);
+  };
+  const coluna = ([i, v]) => {
+    const l = Math.min(20, passo - 2),
+      a = h - B - y(Math.min(v, max)),
+      r = Math.min(4, l / 2, a);
+    return html`<path key=${dias[i]} class="ck-coluna" style=${{'--i': i % 31, opacity: at == null || at === i ? 1 : 0.45}} d=${`M${x(i) - l / 2} ${h - B} v${r - a} q0 ${-r} ${r} ${-r} h${l - 2 * r} q${r} 0 ${r} ${r} v${a - r} Z`} fill=${cor}/>`;
+  };
+  return html`<div class="ck-graf" ref=${ref} onPointerMove=${acha} onPointerDown=${acha} onPointerLeave=${() => setVisto(null)}><svg width=${W} height=${h} role="img" aria-label=${nome}>
+  ${faixa && html`<rect x=${L} y=${y(faixa[1])} width=${W - L - 10} height=${Math.max(0, y(faixa[0]) - y(faixa[1]))} fill="#FFE3E9"/>`}
+  ${eixo.map(([v, el]) => html`<g key=${v}><line x1=${L} x2=${W - 10} y1=${y(v)} y2=${y(v)} stroke="#F6E3E8"/>${typeof el === 'string' ? html`<text x=${L - 8} y=${y(v) + 4} textAnchor="end">${el}</text>` : html`<g transform=${`translate(${L - 38} ${y(v) - 15})`}>${el}</g>`}</g>`)}
+  ${at != null && html`<line x1=${x(at)} x2=${x(at)} y1=${T - 6} y2=${h - B} stroke="#B56576" strokeDasharray="3 3"/>`}
+  ${barra ? pts.map(coluna) : html`<path key=${n + '-' + pts.length} class="ck-linha" pathLength="1" d=${linha} stroke=${cor}/>${pts.length < 32 && pts.map(([i, v], j) => html`<circle key=${dias[i]} class="ck-ponto" style=${{'--i': j}} cx=${x(i)} cy=${y(v)} r=${at === i ? 6 : 4} fill=${cor} stroke="#fff" strokeWidth="2"/>`)}`}
+  ${marca && dias.map((k, i) => marca(k) && html`<path key=${k} d=${`M${x(i)} ${T - 8} l5 6 l-5 6 l-5 -6 Z`} fill="#4A2A33"/>`)}
+  ${dias.map((k, i) => i % cada === 0 && html`<text key=${k} x=${x(i)} y=${h - 6} textAnchor="middle">${diaMes(k)}</text>`)}</svg>
+  ${!pts.length && html`<p class="ck-vazio">Ainda sem registros neste período.</p>`}${at != null && html`<div class="ck-dica" style=${{left: Math.min(W - 170, Math.max(0, x(at) - 85)) + 'px'}}><b>${diaMes(dias[at])}</b>${dica(dias[at]).map(t => html`<span key=${t}>${t}</span>`)}</div>`}</div>`;
+}
+function GraficosHumor({s, d}) {
+  const [n, setN] = useState(30),
+    dias = Array.from({length: n}, (_, i) => add(d, i - n + 1)),
+    reg = k => (s.bip[k] && !s.bip[k].ex ? s.bip[k] : {}),
+    humor = k => humorDe(reg(k).sentir)?.v ?? null,
+    energia = k => reg(k).energia ?? null,
+    sono = k => (s.sono[k]?.ex ? null : horas(s.sono[k])),
+    raiva = k => reg(k).sentir === 'raiva';
+  const dica = k =>
+    [
+      humorDe(reg(k).sentir) ? 'Humor: ' + humorDe(reg(k).sentir).n : 'Sem humor registrado',
+      energia(k) && 'Energia: ' + ENERGIAS[energia(k) - 1],
+      sono(k) != null && 'Sono: ' + emHoras(sono(k)),
+      reg(k).ativ?.join(', '),
+    ].filter(Boolean);
+  const conta = {};
+  dias.forEach(k => (reg(k).ativ || []).forEach(a => (conta[a] = (conta[a] || 0) + 1)));
+  const ativ = Object.entries(conta).sort((a, b) => b[1] - a[1]),
+    cheios = [...dias].reverse().filter(k => reg(k).sentir || energia(k) || sono(k) != null || reg(k).ativ?.length);
+  return html`<div class="ck-graficos"><div class="ck-filtro"><h3>Seus gráficos</h3><div class="cal-seg">${[7, 30, 90].map(v => html`<button key=${v} aria-pressed=${n === v} onClick=${() => setN(v)}>${v} dias</button>`)}</div></div>
+  <section class="card ck-largo"><h4>Humor</h4><${GrafDias} nome="Humor por dia" dias=${dias} val=${humor} min=${1} max=${5} h=${240} eixo=${HUMORES.filter(x => x.v).map(x => [x.v, html`<${Polvo} k=${x.k} tam=${30}/>`])} dica=${dica} marca=${raiva}/>${dias.some(raiva) && html`<p class="ck-leg">◆ dia com raiva</p>`}</section>
+  <section class="card"><h4>Energia</h4><${GrafDias} nome="Energia por dia" dias=${dias} val=${energia} min=${1} max=${5} cor="#FF4D6D" eixo=${[[1, 'baixa'], [3, 'normal'], [5, 'alta']]} dica=${dica}/></section>
+  <section class="card"><h4>Sono</h4><${GrafDias} nome="Horas de sono por dia" dias=${dias} val=${sono} min=${0} max=${12} barra=${true} cor="#A4133C" eixo=${[[0, '0 h'], [4, '4 h'], [8, '8 h'], [12, '12 h']]} faixa=${[+s.metaSono.min || 7, +s.metaSono.max || 8]} dica=${dica}/><p class="ck-leg">Faixa rosa: sua meta de sono</p></section>
+  <section class="card ck-largo"><h4>Atividades físicas</h4>${!ativ.length && html`<p class="text-sm">Ainda sem registros neste período.</p>`}${ativ.map(([a, v], i) => html`<div key=${a} class="ck-barra"><span>${a}</span><div><i style=${{width: (v / ativ[0][1]) * 100 + '%', '--i': i}}></i></div><b>${v} ${v === 1 ? 'dia' : 'dias'}</b></div>`)}
+  <details class="ck-tabela"><summary>Ver em tabela</summary><div><table><thead><tr>${['Dia', 'Humor', 'Energia', 'Sono', 'Atividades'].map(t => html`<th key=${t}>${t}</th>`)}</tr></thead><tbody>${cheios.map(k => html`<tr key=${k}><td>${diaMes(k)}</td><td>${humorDe(reg(k).sentir)?.n || '–'}</td><td>${ENERGIAS[energia(k) - 1] || '–'}</td><td>${sono(k) != null ? emHoras(sono(k)) : '–'}</td><td>${reg(k).ativ?.join(', ') || '–'}</td></tr>`)}</tbody></table></div></details></section></div>`;
+}
+
+// ===== js/componentes/check-in.js =====
+// Check-in do dia com o polvinho: 4 passos em uma janela. Usado na aba Bipolaridade.
+
+const CK_VELOCIDADE = ['Muito lentos', 'Lentos', 'Normais', 'Rápidos', 'Muito rápidos'],
+  CK_PENSAMENTOS = ['Claros', 'Positivos', 'Negativos', 'Confusos', 'Repetitivos'],
+  CK_ATIVIDADES = [
+    ['Caminhada', 'Footprints'],
+    ['Musculação', 'Dumbbell'],
+    ['Corrida', 'Timer'],
+    ['Bicicleta', 'Bike'],
+    ['Dança', 'Music'],
+    ['Yoga', 'Flower2'],
+    ['Natação', 'Waves'],
+    ['Alongamento', 'PersonStanding'],
+  ],
+  CK_SONO = ['Péssimo', 'Ruim', 'Regular', 'Bom', 'Excelente'];
+// título, explicação, pose do polvinho e campos de cada passo
+const CK_PASSOS = [
+  ['Como você está se sentindo hoje?', 'Escolha o que mais combina com o seu dia', '', []],
+  ['Você se mexeu hoje?', 'Marque uma ou mais atividades', 'treina', ['ativ']],
+  ['Dormiu bem?', 'Conte a que horas deitou e acordou e avalie o sono', 'dorme', ['deitou', 'acordou', 'q']],
+  ['O que fez você se sentir assim?', 'Se quiser, escreva do seu jeito', 'le', ['nota']],
+];
+// O sono vai para o mesmo registro da aba Sono; o resto, para o registro do dia em Bipolaridade.
+const ckLe = (s, d) => {
+  const b = s.bip[d]?.ex ? {} : s.bip[d] || {},
+    n = s.sono[d]?.ex ? {} : s.sono[d] || {};
+  return {sentir: b.sentir, energia: b.energia, vel: b.vel || '', pens: b.pens || '', ativ: b.ativ || [], nota: b.nota || '', deitou: n.deitou || '', acordou: n.acordou || '', q: n.q};
+};
+const ckGrava = (up, d, o) =>
+  up(x => {
+    for (const k in o) {
+      const onde = CK_PASSOS[2][3].includes(k) ? 'sono' : 'bip',
+        dia = x[onde][d];
+      x[onde][d] = {...(dia?.ex ? {} : dia), [k]: o[k], ...(onde === 'sono' && {ex: false})};
+    }
+  });
+const ckHoras = r => {
+  const h = horas(r);
+  return h == null ? '' : String(h).replace('.', ',') + ' h';
+};
+const CkBateria = ({n, liga}) => html`<svg class=${'ck-bateria' + (liga ? ' liga' : '')} width="26" height="42" viewBox="0 0 30 48" aria-hidden="true"><rect x="10" y="0" width="10" height="5" rx="2" fill="#E5B3BE"/><rect x="2" y="4" width="26" height="42" rx="6" fill="#FFD6DE"/><rect class="carga" x="5" y=${43 - n * 7.2} width="20" height=${n * 7.2} rx="3.5" fill=${['#590D22', '#911238', '#C9184A', '#FF4D6D', '#C9184A'][n - 1]}/>${n === 5 && html`<path class="raio" d="M17 12 L9 27 H14 L12 38 L21 22 H16 Z" fill="#fff"/>`}</svg>`;
+const CkEscolha = ({nome, itens, v, set}) => html`<div class="ck-escolha" role="group" aria-label=${nome}>${itens.map(([k, n, fig]) => html`<button key=${k} aria-pressed=${v === k} onClick=${() => set(k)}><span>${fig}</span><small>${n}</small></button>`)}</div>`;
+const CkLista = ({t, l, v, set}) => html`<label>${t}<select class="in" value=${v} onChange=${e => set(e.target.value)}><option value="">Selecione</option>${l.map(x => html`<option key=${x}>${x}</option>`)}</select></label>`;
+
+function CkPasso({p, r, poe}) {
+  if (p === 0)
+    return html`<${CkEscolha} nome="Sentimento" v=${r.sentir} set=${sentir => poe({sentir})} itens=${HUMORES.map(x => [x.k, x.n, html`<${Polvo} k=${x.k} tam=${52}/>`])}/>
+  <h4>Nível de energia</h4><${CkEscolha} nome="Energia" v=${r.energia} set=${energia => poe({energia})} itens=${ENERGIAS.map((n, i) => [i + 1, n, html`<${CkBateria} n=${i + 1} liga=${r.energia === i + 1}/>`])}/>
+  <h4>Pensamentos</h4><div class="ck-dois"><${CkLista} t="Velocidade" l=${CK_VELOCIDADE} v=${r.vel} set=${vel => poe({vel})}/><${CkLista} t="Como estão" l=${CK_PENSAMENTOS} v=${r.pens} set=${pens => poe({pens})}/></div>`;
+  if (p === 1)
+    return html`<div class="ck-ativ" role="group" aria-label="Atividades físicas">${CK_ATIVIDADES.map(([n, ic]) => {
+      const on = r.ativ.includes(n);
+      return html`<button key=${n} aria-pressed=${on} onClick=${() => poe({ativ: on ? r.ativ.filter(y => y !== n) : [...r.ativ, n]})}><${I} n=${ic} s=${22}/><span>${n}</span></button>`;
+    })}</div>`;
+  if (p === 2)
+    return html`<div class="ck-horas">${[
+      ['deitou', 'Deitei'],
+      ['acordou', 'Acordei'],
+    ].map(([k, l]) => html`<label key=${k}>${l}<${In} type="time" v=${r[k]} set=${v => poe({[k]: v})}/></label>`)}<b class="serif" key=${ckHoras(r)}>${ckHoras(r) || '– h'}</b></div>
+  <h4>Qualidade do sono</h4><${CkEscolha} nome="Qualidade do sono" v=${r.q} set=${q => poe({q})} itens=${CK_SONO.map((n, i) => [i + 1, n, html`<${Polvo} k=${HUMORES[i + 1].k} tam=${50}/>`])}/>`;
+  return html`<textarea class="in w-full" rows="4" aria-label="O que fez você se sentir assim" placeholder="Escreva do seu jeito..." value=${r.nota} onChange=${e => poe({nota: e.target.value})}></textarea>`;
+}
+// Nada é gravado até Salvar ou Registrar e fechar. O X descarta.
+function CkJanela({s, up, d, fechar}) {
+  const [ini] = useState(() => ckLe(s, d)),
+    [r, setR] = useState(ini),
+    [p, setP] = useState(0),
+    caixa = React.useRef(null),
+    [titulo, texto, pose, campos] = CK_PASSOS[p],
+    ult = p === CK_PASSOS.length - 1,
+    trava = p === 0 && !r.sentir;
+  useEffect(() => {
+    const antes = document.activeElement,
+      tecla = e => e.key === 'Escape' && fechar(false);
+    addEventListener('keydown', tecla);
+    caixa.current.focus();
+    return () => {
+      removeEventListener('keydown', tecla);
+      antes?.focus?.();
+    };
+  }, []);
+  const salva = x => {
+    const mudou = Object.fromEntries(Object.entries(x).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(ini[k])));
+    if (Object.keys(mudou).length) ckGrava(up, d, mudou);
+    fechar(true);
+  };
+  const pula = () => {
+    const x = {...r, ...Object.fromEntries(campos.map(k => [k, ini[k]]))};
+    if (ult) return salva(x);
+    setR(x);
+    setP(p + 1);
+  };
+  // No sono, o rosto segue a qualidade da noite; nos outros passos, o sentimento.
+  const rosto = p === 2 ? HUMORES[r.q]?.k || 'feliz' : r.sentir;
+  return ReactDOM.createPortal(
+    html`<div class="ck-fundo" onClick=${() => fechar(false)}><div ref=${caixa} tabIndex="-1" role="dialog" aria-modal="true" aria-label="Check-in do dia" class="ck-janela" onClick=${e => e.stopPropagation()}>
+  <div class="ck-topo">${p > 0 && html`<button class="cal-seta" aria-label="Voltar" onClick=${() => setP(p - 1)}>‹</button>`}<span>${p + 1}/4</span><div><i style=${{width: (p + 1) * 25 + '%'}}></i></div><button class="cal-seta cal-cheia" aria-label="Fechar sem salvar" onClick=${() => fechar(false)}><${I} n="X"/></button></div>
+  <div class="ck-miolo" key=${p}><h3>${titulo}</h3><p>${texto}</p><div class="ck-mascote" key=${rosto}><${Polvo} k=${rosto} pose=${pose} energia=${p === 2 ? 0 : r.energia} tam=${p ? 150 : 112}/></div><${CkPasso} p=${p} r=${r} poe=${o => setR(x => ({...x, ...o}))}/></div>
+  <div class="ck-pe"><button class="btn" disabled=${trava} onClick=${() => (ult ? salva(r) : setP(p + 1))}>${ult ? 'Salvar' : 'Continuar'}</button><button class="ck-leve" disabled=${trava} onClick=${() => (p ? pula() : salva(r))}>${p === 0 ? 'Registrar e fechar' : ult ? 'Pular e fechar' : 'Pular'}</button></div></div></div>`,
+    document.body,
+  );
+}
+function CheckIn({s, up, d}) {
+  const [aberto, setAberto] = useState(false),
+    [festa, setFesta] = useState(0),
+    r = ckLe(s, d),
+    h = humorDe(r.sentir),
+    sono = ckHoras(r);
+  useEffect(() => {
+    if (!festa) return;
+    const t = setTimeout(() => setFesta(0), 2400);
+    return () => clearTimeout(t);
+  }, [festa]);
+  return html`<div class="ck"><section class="card ck-hoje">${festa > 0 && html`<div class="hb-festa" role="status"><span>Registro salvo!</span><div class="mt-festa">${Array.from({length: 14}, (_, i) => html`<i key=${i} style=${{'--a': i * 25.7 + 'deg', '--d': 34 + (i % 4) * 14 + 'px', background: HUMORES[2 + (i % 4)].c}}></i>`)}</div></div>`}
+  <div class="ck-mascote" key=${r.sentir}><${Polvo} k=${r.sentir} energia=${r.energia} tam=${140}/></div><div><p class="text-sm">${dt(d).toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h3>${h ? h.n : 'Como você está hoje?'}</h3>${
+    h
+      ? html`<div class="ck-resumo">${r.energia && html`<span><${I} n="Zap" s=${16}/>${ENERGIAS[r.energia - 1]}</span>`}${sono && html`<span><${I} n="Moon" s=${16}/>${sono}</span>`}${r.ativ.map(a => html`<span key=${a}><${I} n=${CK_ATIVIDADES.find(x => x[0] === a)?.[1]} s=${16}/>${a}</span>`)}</div>`
+      : html`<p>São 4 perguntas rápidas. Pode pular o que quiser.</p>`
+  }<button class="btn" onClick=${() => setAberto(true)}>${h ? 'Editar check-in' : 'Fazer check-in'}</button></div></section>
+  ${aberto && html`<${CkJanela} s=${s} up=${up} d=${d} fechar=${salvou => {
+    setAberto(false);
+    if (salvou) setFesta(Date.now());
+  }}/>`}<${GraficosHumor} s=${s} d=${d}/></div>`;
+}
+
 // ===== js/abas/bipolaridade.js =====
 // Aba Bipolaridade.
 
@@ -1987,14 +2873,28 @@ function Monitor({s, up, d, setD}) {
   const copiar = async () => {
     const reais = dias.filter(k => s.bip[k] && !s.bip[k].ex),
       R = reais.map(k => s.bip[k]);
-    const gat = {};
-    R.forEach(x => (x.gat || []).forEach(g => (gat[g] = (gat[g] || 0) + 1)));
+    const contagem = l => {
+      const o = {};
+      l.filter(Boolean).forEach(x => (o[x] = (o[x] || 0) + 1));
+      return (
+        Object.entries(o)
+          .map(([k, v]) => k + ' (' + v + ')')
+          .join('; ') || 'nenhum'
+      );
+    };
     const t = !R.length
       ? 'Sem registros reais neste período (os exemplos não entram no resumo).'
       : [
           'Resumo de humor: ' + br_(dias[0]) + ' a ' + br_(dias[dias.length - 1]),
           'Dias registrados: ' + R.length,
           'Estados: ' + ESTADOS.map(e => e + ' ' + R.filter(x => x.estado === e).length).join(', '),
+          'Sentimentos: ' +
+            (HUMORES.map(h => [h.n, R.filter(x => x.sentir === h.k).length])
+              .filter(x => x[1])
+              .map(([n, q]) => n + ' ' + q)
+              .join(', ') || 'sem dado'),
+          'Pensamentos: ' + contagem(R.flatMap(x => [x.vel, x.pens])),
+          'Atividades físicas: ' + contagem(R.flatMap(x => x.ativ || [])),
           'Energia média (1 a 5): ' + um1(R.map(x => x.energia).filter(Boolean)),
           'Irritabilidade média (1 a 5): ' + um1(R.map(x => x.irrit).filter(Boolean)),
           'Sono médio (h): ' +
@@ -2010,10 +2910,7 @@ function Monitor({s, up, d, setD}) {
               .slice(0, 6)
               .map(x => x.n + ' (' + x.dias + ' dias, intensidade ' + x.int + ')')
               .join('; ') || 'nenhum'),
-          'Gatilhos: ' +
-            (Object.entries(gat)
-              .map(([k, v]) => k + ' (' + v + ')')
-              .join('; ') || 'nenhum'),
+          'Gatilhos: ' + contagem(R.flatMap(x => x.gat || [])),
           'Dias com fluxo menstrual registrado: ' + dias.filter(k => s.log[k]?.fluxo).length,
           'Último lítio nos exames: ' +
             (li ? li.li + ' em ' + br_(li.date) + (li.liobs ? ' (' + li.liobs + ')' : '') : 'não informado'),
@@ -2032,7 +2929,8 @@ function Monitor({s, up, d, setD}) {
   return html`<div class="space-y-4"><h2 class="text-4xl">Monitor de <i class="text-[#C9184A]">bipolaridade</i></h2>
  <p class="text-sm card">Este registro não dá diagnóstico nem muda remédio. Em risco ou vontade de se machucar: CVV 188 ou SAMU 192. Tremor forte, vômito, diarreia, confusão ou falta de equilíbrio podem ser excesso de lítio: procure urgência.</p>
  ${alertas(s, d).map(a => html`<p key=${a} role="status" class="text-sm rounded-2xl bg-[#FFF0F3] p-3">${a}</p>`)}
- <${Card} t=${'Registro de ' + br_(d)}>${r.ex && html`<p class="text-xs mb-2">Este dia é um exemplo. Ao marcar algo, ele é substituído pelo seu registro.</p>`}<${Estados} s=${s} up=${up} d=${d}/><div class="space-y-2 my-3">${nivel('energia', 'Energia')}${nivel('irrit', 'Irritabilidade')}</div>
+ <${CheckIn} key=${d} s=${s} up=${up} d=${d}/>
+ <${Card} t=${'Estado e sintomas de ' + br_(d)}>${r.ex && html`<p class="text-xs mb-2">Este dia é um exemplo. Ao marcar algo, ele é substituído pelo seu registro.</p>`}<${Estados} s=${s} up=${up} d=${d}/><div class="space-y-2 my-3">${nivel('irrit', 'Irritabilidade')}</div>
   ${[
     ['Sintomas mentais', MENTAIS],
     ['Sintomas físicos', FISICOS],
@@ -2048,8 +2946,7 @@ function Monitor({s, up, d, setD}) {
   <p class="text-sm my-1">Gatilhos e contexto</p><div class="flex flex-wrap gap-2">${GAT.map(g => {
     const on = r.gat?.includes(g);
     return html`<button key=${g} class=${'chip text-sm ' + (on ? 'on' : '')} aria-pressed=${!!on} onClick=${() => set('gat', on ? r.gat.filter(y => y !== g) : [...(r.ex ? [] : r.gat || []), g])}>${g}</button>`;
-  })}</div>
-  <textarea class="in w-full mt-2" rows="2" placeholder="Observações" value=${r.ex ? '' : r.nota || ''} onChange=${e => set('nota', e.target.value)}></textarea><//>
+  })}</div><//>
  <div class="flex flex-wrap gap-2">${[7, 30, 90, '2027'].map(
    v =>
      html`<button key=${v} class=${'chip ' + (p === v ? 'on' : '')} onClick=${() => {

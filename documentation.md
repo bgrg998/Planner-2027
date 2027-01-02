@@ -183,6 +183,21 @@ Nos dados: `roda` (áreas), `sent` (palavras) e `pct`, em cada meta. As áreas e
 
 As metas de exemplo "Treinar 4x por semana" e "Rotina de skincare constante" eram rotinas e saem sozinhas ao abrir o planner (`semRotinas`, em `js/dados/salvar.js`). Se o nome ou os passos foram mudados, a meta fica.
 
+## Bipolaridade
+
+No alto da aba fica o check-in com o polvinho. Abaixo continuam estado, irritabilidade, sintomas, gatilhos, os gráficos anteriores e o resumo para consulta.
+
+- **Check-in:** quatro passos: sentimento, energia e pensamentos; atividades; sono; texto livre. Só o sentimento é obrigatório.
+- **Salvar:** grava em **Salvar**, **Registrar e fechar** ou **Pular e fechar**. O **X** descarta. **Pular** mantém o que já estava salvo.
+- **Polvinho:** o rosto, os braços e o movimento seguem o sentimento (com raiva treme, muito triste chora e soluça, muito feliz pula de braços para cima). A cor do corpo é sempre a mesma. Com energia baixa os olhos pesam, e com energia muito ativa ele brilha. No passo do sono, segue a qualidade da noite.
+- **Sono:** é o mesmo registro da aba **Sono**.
+- **Gráficos:** humor, energia, sono e atividades, em 7, 30 ou 90 dias. Raiva não tem nível: aparece como um losango.
+- **Resumo para consulta:** inclui sentimentos, pensamentos e atividades.
+
+O sentimento do check-in não muda o **estado** (Depressão, Estável, Hipomania...), que é marcado à parte e é o que vale para os avisos.
+
+No código: `check-in.js` (passos e listas de opções), `polvo.js` (desenho e humores) e `graficos-humor.js`, em `js/componentes/`. Nos dados, cada dia de `bip` pode ter `sentir`, `vel`, `pens` e `ativ`, todos opcionais. Não mudar as chaves dos humores (`raiva`, `mtriste`, `triste`, `normal`, `feliz`, `mfeliz`).
+
 ## Google Calendar
 
 O menu **Calendário** tem uma tela só: a semana (ou o mês) e, ao lado, o dia escolhido. Em tela estreita, o dia fica embaixo.
@@ -290,6 +305,7 @@ Ficam em `%USERPROFILE%\.claude\commands\`, só neste computador. Para usar em o
 - Metas com a conta real: ver se as duas rotinas de exemplo sumiram e colar o check-in do mês em uma conversa do Claude.
 - Hábitos com a conta real: marcar no celular e ver a fita, o mês e as marcações antigas no computador.
 - Água com a conta real: marcar no Início e ver em Hábitos, no computador e no celular.
+- Check-in com a conta real: registrar no celular e ver o polvinho e os gráficos no computador.
 
 ## Ideias para depois
 

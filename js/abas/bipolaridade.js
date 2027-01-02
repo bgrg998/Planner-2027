@@ -3,6 +3,8 @@ import {HOJE, add, br_, byDate, now, periodo} from '../base/datas.js';
 import {um1} from '../base/formatos.js';
 import {h, html, useState} from '../base/react.js';
 import {Card, isM} from '../componentes/basicos.js';
+import {CheckIn} from '../componentes/check-in.js';
+import {HUMORES} from '../componentes/polvo.js';
 import {horas, phase} from '../dados/calculos.js';
 
 export const ESTADOS = ['Depressão', 'Misto', 'Estável', 'Hipomania', 'Mania'],
@@ -128,14 +130,28 @@ export function Monitor({s, up, d, setD}) {
   const copiar = async () => {
     const reais = dias.filter(k => s.bip[k] && !s.bip[k].ex),
       R = reais.map(k => s.bip[k]);
-    const gat = {};
-    R.forEach(x => (x.gat || []).forEach(g => (gat[g] = (gat[g] || 0) + 1)));
+    const contagem = l => {
+      const o = {};
+      l.filter(Boolean).forEach(x => (o[x] = (o[x] || 0) + 1));
+      return (
+        Object.entries(o)
+          .map(([k, v]) => k + ' (' + v + ')')
+          .join('; ') || 'nenhum'
+      );
+    };
     const t = !R.length
       ? 'Sem registros reais neste período (os exemplos não entram no resumo).'
       : [
           'Resumo de humor: ' + br_(dias[0]) + ' a ' + br_(dias[dias.length - 1]),
           'Dias registrados: ' + R.length,
           'Estados: ' + ESTADOS.map(e => e + ' ' + R.filter(x => x.estado === e).length).join(', '),
+          'Sentimentos: ' +
+            (HUMORES.map(h => [h.n, R.filter(x => x.sentir === h.k).length])
+              .filter(x => x[1])
+              .map(([n, q]) => n + ' ' + q)
+              .join(', ') || 'sem dado'),
+          'Pensamentos: ' + contagem(R.flatMap(x => [x.vel, x.pens])),
+          'Atividades físicas: ' + contagem(R.flatMap(x => x.ativ || [])),
           'Energia média (1 a 5): ' + um1(R.map(x => x.energia).filter(Boolean)),
           'Irritabilidade média (1 a 5): ' + um1(R.map(x => x.irrit).filter(Boolean)),
           'Sono médio (h): ' +
@@ -151,10 +167,7 @@ export function Monitor({s, up, d, setD}) {
               .slice(0, 6)
               .map(x => x.n + ' (' + x.dias + ' dias, intensidade ' + x.int + ')')
               .join('; ') || 'nenhum'),
-          'Gatilhos: ' +
-            (Object.entries(gat)
-              .map(([k, v]) => k + ' (' + v + ')')
-              .join('; ') || 'nenhum'),
+          'Gatilhos: ' + contagem(R.flatMap(x => x.gat || [])),
           'Dias com fluxo menstrual registrado: ' + dias.filter(k => s.log[k]?.fluxo).length,
           'Último lítio nos exames: ' +
             (li ? li.li + ' em ' + br_(li.date) + (li.liobs ? ' (' + li.liobs + ')' : '') : 'não informado'),
@@ -173,7 +186,8 @@ export function Monitor({s, up, d, setD}) {
   return html`<div class="space-y-4"><h2 class="text-4xl">Monitor de <i class="text-[#C9184A]">bipolaridade</i></h2>
  <p class="text-sm card">Este registro não dá diagnóstico nem muda remédio. Em risco ou vontade de se machucar: CVV 188 ou SAMU 192. Tremor forte, vômito, diarreia, confusão ou falta de equilíbrio podem ser excesso de lítio: procure urgência.</p>
  ${alertas(s, d).map(a => html`<p key=${a} role="status" class="text-sm rounded-2xl bg-[#FFF0F3] p-3">${a}</p>`)}
- <${Card} t=${'Registro de ' + br_(d)}>${r.ex && html`<p class="text-xs mb-2">Este dia é um exemplo. Ao marcar algo, ele é substituído pelo seu registro.</p>`}<${Estados} s=${s} up=${up} d=${d}/><div class="space-y-2 my-3">${nivel('energia', 'Energia')}${nivel('irrit', 'Irritabilidade')}</div>
+ <${CheckIn} key=${d} s=${s} up=${up} d=${d}/>
+ <${Card} t=${'Estado e sintomas de ' + br_(d)}>${r.ex && html`<p class="text-xs mb-2">Este dia é um exemplo. Ao marcar algo, ele é substituído pelo seu registro.</p>`}<${Estados} s=${s} up=${up} d=${d}/><div class="space-y-2 my-3">${nivel('irrit', 'Irritabilidade')}</div>
   ${[
     ['Sintomas mentais', MENTAIS],
     ['Sintomas físicos', FISICOS],
@@ -189,8 +203,7 @@ export function Monitor({s, up, d, setD}) {
   <p class="text-sm my-1">Gatilhos e contexto</p><div class="flex flex-wrap gap-2">${GAT.map(g => {
     const on = r.gat?.includes(g);
     return html`<button key=${g} class=${'chip text-sm ' + (on ? 'on' : '')} aria-pressed=${!!on} onClick=${() => set('gat', on ? r.gat.filter(y => y !== g) : [...(r.ex ? [] : r.gat || []), g])}>${g}</button>`;
-  })}</div>
-  <textarea class="in w-full mt-2" rows="2" placeholder="Observações" value=${r.ex ? '' : r.nota || ''} onChange=${e => set('nota', e.target.value)}></textarea><//>
+  })}</div><//>
  <div class="flex flex-wrap gap-2">${[7, 30, 90, '2027'].map(
    v =>
      html`<button key=${v} class=${'chip ' + (p === v ? 'on' : '')} onClick=${() => {
